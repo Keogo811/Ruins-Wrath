@@ -20,12 +20,13 @@ export const MOBS={
  arrache:{dur:1.25,touche:9,k:[[0,{de:'statue'}],[.36,{b:[26,0,0],t:[38,0,0],h:[-20,0,0],c:[0,-.34,.04],pl:[.22,0,.24,14,0],pr:[.22,0,-.16,20,0],ml:[-.02,-.66,.72],mr:[-.02,-.66,.72]}],[.62,{c:[0,-.38,.0],t:[42,0,0]}],[.86,{b:[4,0,0],t:[10,0,0],h:[0,0,0],c:[0,-.12,-.02],ml:[.02,-.10,.86],mr:[.02,-.10,.86]}],[1.10,{b:[-8,0,0],t:[-14,0,0],h:[4,0,0],c:[0,-.04,-.05],ml:[.10,.84,.16],mr:[.10,.84,.16]}],[1.25,{}]]},
  jet:{dur:1.30,touche:.42,k:[[0,{de:'statue',b:[-8,0,0],t:[-14,0,0],h:[4,0,0],c:[0,-.04,-.05],ml:[.10,.84,.16],mr:[.10,.84,.16]}],[.28,{b:[-14,0,0],t:[-28,0,0],h:[14,0,0],c:[0,-.12,-.12],ml:[.10,.80,-.24],mr:[.10,.80,-.24],pl:[.20,.10,.30,10,-10]}],[.42,{w:[0,.25,0],pl:[.20,0,.44,10,0],b:[16,0,0],t:[16,0,0],h:[-14,0,0],c:[0,-.18,.10],ml:[.02,.40,.86],mr:[.02,.40,.86]}],[.56,{b:[24,0,0],t:[40,0,0],ml:[.0,-.40,.86],mr:[.0,-.40,.86],c:[0,-.24,.14]}],[1.10,{de:'statue',w:[0,.25,0]}],[1.30,{de:'statue',w:[0,.25,0]}]]}};
 for(const n in MOBS){const c=MOBS[n];if(!c.k[0][1].de)c.k[0][1].de='statue';compiler(c,GARDES)}
+ENNEMI.arrache=MOBS.arrache;ENNEMI.jet=MOBS.jet;
 const melange=(p,q,L)=>{const r={...p};for(const k of L)r[k]=q[k];return r},BRAS=['ml','mr','ol','or','el','er'];
 /** Statue féminine : elle tourne autour de sa proie, s'envole, enchaîne deux coups. */
 export class Danseuse extends Ennemi{
  constructor(X,i){super(X,i,'danseuse');this.pvs=62;this.fen=.44;this.ann=.95;this.sens=1;const c=(k,o)=>this.corps.onduler(t=>direct(M[k](t)),o.T,.4);this.onde=[c('pasK',O.pasK),c('courseK',O.courseK)]}
  naitre(x,z){super.naitre(x,z,false);this.ech=al(1.0,1.06);this.g.scale.setScalar(this.ech);this.ph=Math.random();this.v=0;this.esqt=0}
- agir(dt,J,h,D,cap){const v=J.ecole?.rythme||J.dif.v;
+ agir(dt,J,h,D,cap){const v=J.ecole?.rythme||J.dif.v;if(this.etat=='lance'||this.jeter(J,h,D))return this.lancer(dt,J,h,D,cap);
   if(this.esqt>0){this.esqt-=dt;this.pos.addScaledVector(this.ed,dt*9*Math.max(.2,this.esqt/.26));this.tourner(cap,20,dt);const u=1-this.esqt/.26,p=lire(MOBS.toupie,.40);p.w=[0,0,(u*360)%360-360];for(const k of['pl','pr'])p[k]=[...p[k]];return p}
   if(this.etat=='marche'){this.att-=dt;if((this.ch=(this.ch||0)-dt)<0){this.ch=al(.8,2.2);if(Math.random()<.5)this.sens*=-1}
    const but=J.ecole?1.4:this.att<.35?1.5:3.6,a=D>but+1?0:D<but-.8?Math.PI:Math.PI/2*this.sens*(this.att<.3?0:1),fin=Math.abs(D-but)<.35&&this.att<.3,vb=fin?0:D>7?6.2:a==0?4.4:2.6;this.v+=(vb-this.v)*(1-Math.exp(-7*dt));this.tourner(cap,8,dt);const g=this.cap+a;this.da=(this.da||0)+angle(this.da||0,a)*(1-Math.exp(-8*dt));this.pos.x+=Math.sin(this.cap+this.da)*this.v*dt;this.pos.z+=Math.cos(this.cap+this.da)*this.v*dt;

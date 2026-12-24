@@ -34,6 +34,19 @@ Extraits découpés par le projet Conquest (https://github.com/hoffspot/conquest
 
 Repris de la banque de Low Ruins (https://github.com/Keogo811/Low-Ruins, `sons/SOURCES.md`), toute en CC0 : Fresh Meat (Paul Wortmann), Zomby sfx pack (saturn91), Insect sounds, SkeletonSFXShortPack, RPG Audio (Kenney). Le fusil des soldats vient du Mosin-Nagant de la Free Firearms SFX Library.
 
+## Voix
+
+`voix.ogg` est monté par `outils/voix.py`. Les enregistrements de départ sont en CC0, publiés sur OpenGameArt et repris de ces copies : https://github.com/zuujis-cc0/opengameart-sound-effect-8, `-10` et `-11`.
+
+| Combattant | Source | Auteur | Page |
+|---|---|---|---|
+| Brother | Male Grunt/Yelling sounds, passées dans un masque à gaz | HaelDB | https://opengameart.org/content/male-gruntyelling-sounds |
+| Rogue Cuman | Orc Voice, Demon Voice, passées dans un heaume | Tim Rockk | https://opengameart.org/content/orc-voice, https://opengameart.org/content/demon-voice |
+| Red Kitsune, efforts et blessures | Female RPG Voice Starter Pack, Voice Clip Packs for Visual Novels and RPGs | cicifyre | https://opengameart.org/content/female-rpg-voice-starter-pack |
+| Red Kitsune, répliques | Voix de synthèse Kokoro-82M, voix `bf_emma` (`outils/voix_kitsune.py`) | hexgrad, licence Apache 2.0 | https://github.com/thewh1teagle/kokoro-onnx |
+
+Le souffle dans les masques est synthétisé par `outils/voix.py`.
+
 ## Refaire la banque
 
 ```

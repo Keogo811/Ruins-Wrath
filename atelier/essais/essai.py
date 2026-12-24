@@ -13,8 +13,11 @@ def ouvrir(p,n,W=960,H=540):
     g.goto(f'http://127.0.0.1:{sv.server_port}/jeu/index.html');g.wait_for_timeout(300)
     g.screenshot(path='out/j_choix.png');g.evaluate('window.requestAnimationFrame=()=>0');g.click(f'[data-n={n}]');g.wait_for_function('window.G&&G.heros&&!document.getElementById("pause").hidden',timeout=200000,polling=400);g.screenshot(path='out/j_pause.png')
     g.evaluate('''()=>{document.getElementById('pause').hidden=true;G.e.actif=true;window.av=(s)=>{const n=Math.round(s*60);for(let i=0;i<n;i++)G.pas(1/60)};window.cmd=(q,o)=>G.e.file.push({q,t:G.e.t,...o});G.regler('haute');}''');return g
+DIAG='''()=>{const s=G.J.scene,V=[],ess=()=>{try{G.rendre();return null}catch(e){return e.message}};s.overrideMaterial=null;const a=ess();if(!a)return null;s.traverse(o=>{if(o.isMesh&&o.visible)V.push(o)});for(const o of V)o.visible=false;const R=[];if(ess())return 'sans maillage '+a;for(const o of V){o.visible=true;s.overrideMaterial=null;if(ess()){const m=o.material;R.push([o.name,o.type,o.geometry.type,m.type,m.uniforms?Object.entries(m.uniforms).map(([k,v])=>k+':'+(v.value?.constructor?.name||typeof v.value)):m.color?.constructor?.name].join())}o.visible=false}for(const o of V)o.visible=true;return a+JSON.stringify(R.slice(0,4))}'''
 def vue(g,nom):
-    g.evaluate('G.rendre()');q=Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88)));ImageDraw.Draw(q).text((400,6),nom,fill='yellow');return q
+    d=g.evaluate(DIAG)
+    if d:print('RENDU',nom,d)
+    q=Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88)));ImageDraw.Draw(q).text((400,6),nom,fill='yellow');return q
 def planche(R,cols,out):
     w,h=R[0].size;o=Image.new('RGB',(w*cols,h*(-(-len(R)//cols))))
     for i,q in enumerate(R):o.paste(q,(i%cols*w,i//cols*h))
