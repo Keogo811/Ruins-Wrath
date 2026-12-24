@@ -22,18 +22,18 @@ Puis ouvrir `http://localhost:8000`. Three.js 0.170 est chargé depuis jsDelivr.
 | Maj, maintenu | Courir |
 | Souris | Regarder, viser |
 | Espace | Saut, double saut |
-| Même direction, deux fois | Esquive |
+| Même direction, deux fois | Élan propre au combattant ; vers l'avant, face à un ennemi : charge |
 | R | Recharger (automatique quand le chargeur de dix balles est vide) |
 | Clic gauche | Tir |
-| Clic droit | Enchaînement, plongeon en l'air |
+| Clic droit | Enchaînement, parade au bon moment, plongeon en l'air |
 | Les deux clics | Exécution d'une statue à genoux, sinon attaque spéciale |
 | Échap, M | Pause, couper le son |
 
-## Esquive parfaite et contre
+## Parade, esquive parfaite et contre
 
-1. Une statue qui attaque porte un cercle qui se referme sur elle.
-2. Quand il devient jaune, il reste une demi-seconde : double-tape une direction, ou saute.
-3. Le temps ralentit. Un clic droit lance la contre-attaque.
+1. Une statue qui attaque porte un cercle qui se referme sur elle. Quand il devient jaune, il reste une demi-seconde.
+2. De près : clic droit, ou élan vers elle. La parade est parfaite et le contre part aussitôt.
+3. Sinon : double-tape une autre direction, ou saute. Le temps ralentit, puis un clic droit lance le contre.
 
 L'écran de pause propose un entraînement sans dégâts.
 
@@ -45,16 +45,19 @@ L'écran de pause propose un entraînement sans dégâts.
 | `src/heros.js` | Combattant du joueur, réglages par personnage (`REGLAGES`) |
 | `src/ennemi.js` | Statues et géants |
 | `src/mouvements.js` | Toutes les animations, écrites sous forme de partitions |
+| `src/duels.js` | Élans, charges, contres à deux et appuis en l'air de chaque combattant |
 | `src/corps.js` | Squelette, cinématique inverse, inertie des tissus et des armes |
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/monde.js` | Arène, colonnes destructibles |
 | `src/rendu3d.js`, `src/rendu.js` | Rendu dessin animé, contours, encre |
 | `src/effets.js`, `src/sons.js`, `src/entrees.js` | Impacts, lecture des sons, clavier et souris |
+| `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
+| `atelier/musique/` | Partitions et orchestre qui génèrent les musiques |
 
 ## Auteurs
 
 Hugo Kingkeomanivong (Keogo811) et Claude.
 
-La morphologie de base des personnages vient de MakeHuman (CC0). Les armes viennent de Low Ruins. Les sons sont tous en CC0, voir `sons/SOURCES.md`.
+La morphologie de base des personnages vient de MakeHuman (CC0). Les armes viennent de Low Ruins. Les sons sont tous en CC0, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`.

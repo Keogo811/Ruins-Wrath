@@ -7,6 +7,8 @@ export const lisse=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 export function mix(a,b,k){if(k<=0)return a;if(k>=1)return b;const r={tr:b.tr};for(const c of TAB){const A=a[c],B=b[c],n=Math.max(A.length,B.length);r[c]=Array.from({length:n},(_,i)=>(A[i]||0)+((B[i]||0)-(A[i]||0))*k)}for(const c of SCA)r[c]=a[c]+(b[c]-a[c])*k;for(const c of['ol','or'])r[c]=a[c].clone().slerp(b[c],k);return r}
 /** Retire le déplacement de la partition : c'est le jeu qui déplace le combattant. Renvoie aussi ce déplacement. */
 export function locale(p){const[x,z,a]=p.w,n=Math.round(a/360)*360,r={...p,w:[0,0,a-n]};for(const c of['pl','pr']){r[c]=[...p[c]];r[c][0]-=x;r[c][2]-=z;r[c][3]-=n}return{p:r,x,z}}
+/** Pose de scène ramenée sur le personnage lui-même : place et cap retirés, pieds à son échelle. */
+export function tourne(p,m=1){const[x,z,a]=p.w,c=Math.cos(-a*D),s=Math.sin(-a*D),r={...p,w:[0,0,0]};for(const k of['pl','pr']){const f=[...p[k]],X=(f[0]-x)*m,Z=(f[2]-z)*m;f[0]=X*c+Z*s;f[2]=-X*s+Z*c;f[3]-=a;r[k]=f}return r}
 /** Tourne les jambes vers la direction de marche, le buste gardant son cap. */
 export function pivoter(p,a){if(!a)return p;const c=Math.cos(a),s=Math.sin(a),r={...p,b:[...p.b],t:[...p.t]};for(const k of['pl','pr']){const f=[...p[k]],x=f[0],z=f[2];f[0]=x*c+z*s;f[2]=-x*s+z*c;f[3]+=a/D;r[k]=f}r.b[1]+=a/D*.75;r.t[1]-=a/D*.75;return r}
 /** Le haut du corps vise, les jambes continuent de courir. */

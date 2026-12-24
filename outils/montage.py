@@ -67,6 +67,10 @@ B['brise']=[brise(i,1.5,1.,16,1.) for i in range(3)];B['geant']=[brise(i,3.0,.55
 B['pasgeant']=[fin(sat(norme(mord(mel(.9,(vite(N(pasg,i),.8),1.,0),(grave(80,28,.4),1.,0)),.5,2.2,2.5),1.6),1.3),.9,.3) for i in range(3)]
 # ---- signaux d'esquive, réception, pas
 B['alerte']=[fin(norme(f(vite(N(cloche,0),2.6),'high',900),.8),.42,.3)]
+verre=fam(K+'impact_glass_heavy_*.ogg');verl=fam(K+'impact_glass_light_*.ogg');verm=fam(K+'impact_glass_medium_*.ogg')
+B['miroir']=[fin(sat(norme(mord(mel(.95,(vite(N(verl,i),1.3),.35,0),(vite(N(mou,i),.9),.5,.075),(vite(N(verre,i),.92),1.,.10),(vite(N(verm,i),.8),.7,.13),*[(vite(N(verl,int(rg.integers(5))),rg.uniform(1.1,1.8)),rg.uniform(.12,.4),.16+rg.random()**1.5*.55) for _ in range(9)]),.6,1.2,1.1),1.5),1.3),.95,.3) for i in range(4)]
+B['parade']=[fin(sat(norme(mord(mel(.9,(f(N(choc,i),'high',500),1.1,0),(vite(N(metal,i),1.15),1.,0),(vite(N(metal,i+2),1.9),.5,.002),(env(vite(N(cloche,i),2.2),.30),.45,.004),(vite(N(poing,i),1.),.8,0)),.5,1.5,1.6),1.9),1.6),.9,.4) for i in range(3)]
+B['tranche']=[fin(sat(norme(mord(mel(.7,(norme(f(vite(S[i%len(S)],1.25),'high',500)),.8,0),(env(f(N(choc,i),'high',1400),.16),.8,.05),(vite(N(mine,i),1.25),.7,.05),(vite(N(pierre,i),.8),.6,.09)),.5,1.4,1.8),1.6),1.4),.7,.2) for i in range(3)]
 B['parfait']=[fin(norme(mel(1.5,(vite(N(cloche,1),.72),1.,0),(vite(N(cloche,2),1.08),.5,.02),(grave(210,36,.9),1.1,0),(norme(vite(S[0][::-1],.6)),.45,0)),1.),1.5,.8)]
 B['touche']=[fin(sat(norme(mord(mel(.4,(vite(N(poing,i),.9),1.,0),(N(fam(C+'hit-mail-*.mp3'),i),.55,.004),(grave(140,50,.18),.9,0)),.4,1.7,2.),1.9),1.5),.4) for i in range(3)]
 B['sol']=[fin(norme(mel(.35,(vite(N(mou,i),.9),1.,0),(grave(110,48,.12),.2,0)),.9),.35) for i in range(3)]
