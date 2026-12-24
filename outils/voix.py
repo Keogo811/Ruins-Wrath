@@ -36,13 +36,27 @@ def souffle(d,h0,h1,g,rage=0): # respiration dans le filtre
 def respire(a,b,ga,gb,rage=0):return fondu(np.concatenate([souffle(a,700,4200,ga,rage*.4),clapet(.10+.1*rage),np.zeros(int(.05*SR)),souffle(b,260,1700,gb,rage),clapet(.07)]),.02,.05)
 Y=lambda n:lire(tr('male-gruntyelling-sounds/**/'+n+'.wav'));O=lambda n:lire(tr('orc-voice/all_orc_commander_audio_files_0/'+n+'.wav'));L=lambda n:lire(tr('demon-voice/all_demon_lord_audio_files_0/DL '+n+'.wav'));C=lambda t,n:lire(tr(f'female-rpg-voice-starter-pack/**/Type {t}/{n}.wav'));N=lambda n:lire(tr('voice-clip-packs-for-visual-novels-and-rpgs/**/noises/'+n+'.wav'))
 B={}
-# ---- Brother : jamais un mot, seulement la colère et le souffle
-B['brother:effort']=[masque(Y(n),.86) for n in('yell3','yell6','yell8','1yell6','2yell9','3yell7')]
-B['brother:rage']=[masque(Y(n),.84,2.4) for n in('yell1','yell2','yell5','yell11','3yell9','3yell10')]
-B['brother:mal']=[masque(Y(n),.86,1.4) for n in('yell7','3yell5','1yell8')]
-B['brother:mort']=[masque(Y('3yell16'),.84,1.6)]
-B['brother:souffle']=[respire(.95+.1*i,1.15+.12*i,.045,.055) for i in range(3)]
-B['brother:halete']=[respire(.42+.05*i,.50+.06*i,.085,.12,1.) for i in range(4)]
+# ---- Brother : aucune voix. Le masque à gaz seul : air forcé dans le filtre, caoutchouc, clapets
+def air(d,att,h0,h1,rale=0,dec=1.6,vib=29): # un souffle : attaque nette, puis l'air se vide ; rale : clapet qui bat
+    n=int(d*SR);t=np.linspace(0,1,n);a=max(.004,att)/d;e=np.minimum(1,t/a)*np.clip((1-t)/(1-a),0,1)**dec;y=f(bruit(n),'band',h0,h1)*e
+    if rale:q=2*np.pi*np.cumsum(vib+5*np.sin(t*7+d*9))/SR;y=y*(1-.75*rale*(.5+.5*np.sin(q))**2)+f(bruit(n),'band',110,360)*e*.8*rale
+    return y/(np.sqrt((y**2).mean())+1e-9)
+reel=lire(tr('breathing-tired/breathing tired.wav'));reel=f(reel,'high',150,o=3);REEL=[coupe(reel[int(a*SR):int(b*SR)],.08) for a,b in((.25,.95),(1.1,1.75),(1.85,2.65))]
+def gaz(L,g,dur=1.2,cl=.2): # L : [instant, souffle, force] ; tout passe dans la cartouche et le caoutchouc
+    n=max(int(t*SR)+len(x) for t,x,_ in L);y=np.zeros(n+int(.06*SR))
+    for t,x,v in L:y[int(t*SR):int(t*SR)+len(x)]+=x*v
+    y=f(f(y,'high',150),'low',3600);y=pic(pic(pic(y,470,2.4,8),1180,3,7),2450,4,5);y=peigne(y,2.3,.34);y=norme(y,.2);y=np.tanh(y*(1+dur))/np.tanh(1+dur)*.85
+    for t,x,v in L:
+        a=int(t*SR);
+        for b,k in((a,.6),(min(len(y)-1,a+len(x)),1.)):c=clapet(cl*k)[:max(0,len(y)-b)];y[b:b+len(c)]+=c
+    return fondu(norme(y,g),.003,.04)
+rn=lambda i:REEL[i]/(np.sqrt((REEL[i]**2).mean())+1e-9)
+B['brother:effort']=[gaz([(0,air(d,.010,260,2600),1),(0,haut(rn(i%3),1.0+.12*(i%4))[:int(d*SR)]*np.linspace(1,0,min(len(haut(rn(i%3),1.0+.12*(i%4))),int(d*SR))),.7)],.17,1.6) for i,d in enumerate((.17,.22,.19,.26,.21,.24))]
+B['brother:rage']=[gaz([(0,air(a,a*.6,900,4600,.15,1.),.55),(a+.05,air(b,.015,190,2300,.85,1.1,v),1)],.20,2.4,.3) for a,b,v in((.26,.78,27),(.22,.66,31),(.30,.92,24),(.20,.58,34),(.28,.84,29))]
+B['brother:mal']=[gaz([(0,air(.13,.004,300,2400),1.1),(.13+g,air(.34,.20,1100,5200,.3,1.2),.8)],.19,1.8,.32) for g in(.10,.16,.07)]
+B['brother:mort']=[gaz([(0,air(.16,.004,300,2400),1.1),(.34,air(.5,.3,1000,4800,.4,1.2),.6),(1.0,air(1.5,.05,170,1500,.9,1.3,17),.9),(2.75,air(.9,.1,150,900,.8,1.6,11),.35)],.18,1.4,.25)]
+B['brother:souffle']=[gaz([(0,air(.95+.1*i,.55,800,4300,.06,1.2),.6),(1.12+.1*i,air(1.2+.12*i,.12,240,1700,.12,1.5),1)],.052,.6,.10) for i in range(4)]
+B['brother:halete']=[gaz([(0,air(.40+.04*i,.22,900,4600,.25,1.2),.6),(.46+.04*i,air(.52+.05*i,.02,200,2100,.6,1.3,26+i),1)],.115,1.8,.22) for i in range(4)]
 # ---- Kitsune : souffle bref, répliques posées
 r=lambda n:masque(lire(f'{KI}/{n}.wav'),.985,.35,.03,.12)
 B['kitsune:effort']=[masque(C(t,n),.84,.3,.03,.10) for t,n in((3,'attack1'),(3,'attack2'),(3,'jump3'),(2,'attack1'),(2,'attack3'),(3,'attack3'))]

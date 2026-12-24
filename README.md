@@ -2,7 +2,11 @@
 
 Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants masqués affrontent des statues, des soldats pétrifiés, des golems et des ombres dans un monde en ruines.
 
+![Ruins Wrath](img/accueil.jpg)
+
 Prototype. Clavier et souris.
+
+**Commencer** lance l'ouverture, jouable avec Brother. **Arène** propose des vagues d'ennemis avec les trois combattants.
 
 ## Jouer en local
 
@@ -40,6 +44,24 @@ L'écran de pause propose un entraînement sans dégâts : parades, enchaînemen
 Chaque combattant possède dix enchaînements, dix contres et dix exécutions, tirés au sort sans répétition.
 
 Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup reçu coupe l'enchaînement. La parade renvoie les balles au tireur et fend les blocs lancés par les golems.
+
+## L'ouverture
+
+Suite de la bonne fin de Low Ruins. Brother tombe du ciel dans une ville encore en vie, et la ville se change en pierre derrière lui. Un seul chemin, sept étapes, environ six minutes.
+
+Rien n'est annoncé comme un apprentissage. Chaque étape demande une seule chose nouvelle, puis la mélange avec les précédentes :
+
+| Étape | Situation | Ce que le joueur découvre |
+|---|---|---|
+| Le réveil | Une ombre penchée sur lui, le temps retenu | Frapper |
+| La rue | La pierre avance derrière, deux ombres hors de portée | Courir, tirer |
+| Le passage | Un couloir, une statue qui encaisse tout | Parer |
+| La place | Les statues de la foule se réveillent | Exécuter, la fureur, puis la peur |
+| Le vide | La rue s'est effondrée | Sauter, courir sur les murs, grimper |
+| La terrasse | L'oeil se lève au-dessus de la ville | Rien : on regarde |
+| Le parvis | Un colosse cuirassé, sauf à la nuque | Tout, sur le dos d'un géant |
+
+Une touche ne se dessine à l'écran que si le joueur tarde. L'interface apparaît morceau par morceau. Le fantôme de la soeur et ses rubans rouges montrent le chemin. Entrée passe une scène.
 
 ## Parcours
 
@@ -88,12 +110,17 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `src/justesse.js` | Corrections mesurées pour que chaque coup touche (générées par `atelier/essais/juste.py`) |
 | `src/corps.js` | Squelette, cinématique inverse, inertie des tissus et des armes |
 | `src/poses.js` | Fondus, visée, saut, esquive |
-| `src/monde.js` | Arène, murs, colonnes destructibles, trajets des ennemis |
+| `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
+| `src/ville.js` | La ville du chapitre I et sa pétrification |
+| `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |
+| `src/terrain.js` | Règles communes aux décors : sols, vides, murs, trajets des ennemis, caméra |
+| `src/monde.js` | L'arène |
 | `src/rendu3d.js`, `src/rendu.js` | Rendu dessin animé, contours, encre |
 | `src/effets.js`, `src/sons.js`, `src/entrees.js` | Impacts, lecture des sons, clavier et souris |
 | `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
+| `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
 | `atelier/essais/` | Essais automatiques et mesure des contacts (Playwright), à lancer depuis un dossier qui contient le jeu sous `jeu/` |
 | `atelier/musique/` | Partitions et orchestre qui génèrent les musiques |
@@ -102,4 +129,4 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 
 Hugo Kingkeomanivong (Keogo811) et Claude.
 
-La morphologie de base des personnages vient de MakeHuman (CC0). Les armes viennent de Low Ruins. Les enregistrements sont tous en CC0 et les répliques de Red Kitsune viennent d'une voix de synthèse libre, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`.
+La morphologie de base des personnages vient de MakeHuman (CC0). Les armes, la petite soeur et l'oeil géant viennent de Low Ruins. Les enregistrements sont tous en CC0 et les répliques de Red Kitsune viennent d'une voix de synthèse libre, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`.

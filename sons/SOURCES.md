@@ -40,12 +40,16 @@ Repris de la banque de Low Ruins (https://github.com/Keogo811/Low-Ruins, `sons/S
 
 | Combattant | Source | Auteur | Page |
 |---|---|---|---|
-| Brother | Male Grunt/Yelling sounds, passées dans un masque à gaz | HaelDB | https://opengameart.org/content/male-gruntyelling-sounds |
+| Brother | Aucune voix. Bruits de masque à gaz synthétisés, avec le souffle de Breathing Tired | mikeask | https://opengameart.org/content/breathing-tired |
 | Rogue Cuman | Orc Voice, Demon Voice, passées dans un heaume | Tim Rockk | https://opengameart.org/content/orc-voice, https://opengameart.org/content/demon-voice |
 | Red Kitsune, efforts et blessures | Female RPG Voice Starter Pack, Voice Clip Packs for Visual Novels and RPGs | cicifyre | https://opengameart.org/content/female-rpg-voice-starter-pack |
 | Red Kitsune, répliques | Voix de synthèse Kokoro-82M, voix `bf_emma` (`outils/voix_kitsune.py`) | hexgrad, licence Apache 2.0 | https://github.com/thewh1teagle/kokoro-onnx |
 
 Le souffle dans les masques est synthétisé par `outils/voix.py`.
+
+## Ouverture
+
+`recit.ogg` est monté par `outils/recit.py`, à partir d'enregistrements en CC0 : Ambient Bird Sounds (isaiah658), Park Ambiences (Thimras), Heartbeat et Ghost breath (qubodup) (OpenGameArt, copies `-8`, `-10` et `-12` de https://github.com/zuujis-cc0), et Impact Sounds de Kenney pour le verre et la pierre. Les grondements, la chute et le timbre du fantôme sont synthétisés.
 
 ## Refaire la banque
 

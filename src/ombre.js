@@ -25,6 +25,8 @@ export class Ombre extends Ennemi{
  /** Prise de peur, elle fond dans le sol et s'éloigne. */
  paniquer(J,T_){if(this.scene||!this.vivant)return;this.peur=T_*.7;this.cran+=26;this.etat='marche';this.duo=null;this.mur=null;this.vole=false;this.y=0;this.fin=null;this.mo='flaque';this.piege=false;this.absente=true;this.t1=this.peur;this.att=this.peur+1;son('ombre',{v:.6,h:1.3});J.part.encre(this.pos,14,.8);J.part.spectre(this.pos,1.7*this.ech,.4)}
  fuite(dt,J,h,D){this.t1-=dt;this.mo='flaque';this.absente=true;this.y=0;if(D<13){const x=this.pos.x-h.pos.x,z=this.pos.z-h.pos.z,l=Math.hypot(x,z)||.01;this.pos.x+=x/l*8*dt;this.pos.z+=z/l*8*dt;this.cap=Math.atan2(x,z)}if(this.peur<=.05){this.t1=.1;this.piege=false}return this.poser(dt,J)}
+ /** Accrochée à une paroi, elle guette sans bouger. */
+ percher(p,y){this.absente=false;this.mo='mur';this.mur=p;this.y=y;this.t1=1e9;this.pos.set(p.p.x,0,p.p.z);this.etat='marche'}
  cap2(a){return V(Math.sin(a),0,Math.cos(a))}
  maj(dt,J){if(!this.vivant||this.scene)return;this.proc=this.etat!='pris'&&this.etat!='sonne';this.reposE-=dt;super.maj(dt,J)}
  /** Choisit une ruse selon la distance et le décor. */

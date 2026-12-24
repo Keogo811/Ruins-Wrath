@@ -1,0 +1,10 @@
+# passages entre accueil, histoire, mort, pause et arène
+from rq import *
+with sync_playwright() as p:
+    g=recit(p,800,450);E=g.evaluate;R=[];E("document.getElementById('jouer').click()");g.wait_for_timeout(300);E(BOT);E('av(3)')
+    g.keyboard.press('Enter');E('av(.2)');print('passer',E('[G.recit.etape,!!G.recit.cine]'));E('av(5.5)');E("cmd('coup')");E('av(6)')
+    aller(E,'place');E('jouer(3)');E('()=>{const q=G.EN.find(q=>q.vivant)||G.EN[0];G.heros.inv=0;G.heros.tesq=G.heros.tsaut=9;G.heros.pv=3;G.J.subir(q,{l:0,port:3,sur:true,deg:50,recul:.1,dir:G.heros.pos.clone().set(0,0,1)})}');print('mort',E('G.heros.vivant'));E('av(2.6)');print('reprise',E('[G.recit.etape,G.heros.vivant,G.heros.pv,G.heros.pos.toArray()]'))
+    E('()=>{G.heros.pos.set(0,-9,118)}');E("G.recit.aller('pont',true)");E('av(.5)');E('()=>{G.heros.pos.set(0,0,118);G.heros.air=true}');E('av(2.4)');print('chute',E('[G.recit.chutes,G.heros.pos.toArray().map(x=>+x.toFixed(1)),G.heros.pv]'))
+    g.keyboard.press('Escape');g.wait_for_timeout(100);print('pause',E("[G.pause,document.getElementById('pause').hidden,document.getElementById('pt').hidden]"));R.append(vue(g,'pause'));E("document.getElementById('pt').click()");E('av(1)');g.keyboard.press('Escape');E("document.getElementById('acc').click()");R.append(vue(g,'accueil'))
+    E("document.getElementById('arene').click()");E("document.querySelector('[data-n=kitsune]').click()");g.wait_for_function('!document.getElementById("pause").hidden',timeout=200000,polling=300);E("document.getElementById('go').click()");E('av(4)');R.append(vue(g,'arène'));print('arène',E('[G.recit,G.J.monde.arene,G.EN.filter(q=>q.vivant).length,G.m.U.recit.value]'))
+    g.keyboard.press('Escape');E("document.getElementById('chg').click();document.getElementById('retour').click()");E("document.getElementById('jouer').click()");g.wait_for_function('G.recit&&G.recit.cine',timeout=200000,polling=300);E('av(6)');R.append(vue(g,'histoire à nouveau'));g.wait_for_timeout(1900);R.append(vue(g,'apres'));print('retour',E('[G.recit.etape,G.heros.nom,document.getElementById("accueil").hidden]'),g.err);planche(R,2,'out/ru.jpg')
