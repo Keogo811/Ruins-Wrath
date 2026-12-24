@@ -10,7 +10,7 @@ def ouvrir(p,n,W=960,H=540):
         if 'three@0.170.0/' in u:r.fulfill(path='/home/claude/rw/node_modules/three/'+u.split('three@0.170.0/')[1],content_type='text/javascript')
         else:r.abort()
     g.route(lambda u:'127.0.0.1' not in u,rt)
-    g.goto(f'http://127.0.0.1:{sv.server_port}/jeu/index.html');g.wait_for_timeout(300)
+    g.goto(f'http://127.0.0.1:{sv.server_port}/jeu/index.html');g.wait_for_timeout(1800)
     g.screenshot(path='out/j_choix.png');g.evaluate('window.requestAnimationFrame=()=>0');g.evaluate("document.getElementById('arene').click()");g.click(f'[data-n={n}]');g.wait_for_function('window.G&&G.heros&&!document.getElementById("pause").hidden',timeout=200000,polling=400);g.screenshot(path='out/j_pause.png')
     g.evaluate('''()=>{document.getElementById('pause').hidden=true;G.e.actif=true;window.av=(s)=>{const n=Math.round(s*60);for(let i=0;i<n;i++)G.pas(1/60)};window.cmd=(q,o)=>G.e.file.push({q,t:G.e.t,...o});G.regler('haute');}''');return g
 DIAG='''()=>{const s=G.J.scene,V=[],ess=()=>{try{G.rendre();return null}catch(e){return e.message}};s.overrideMaterial=null;const a=ess();if(!a)return null;s.traverse(o=>{if(o.isMesh&&o.visible)V.push(o)});for(const o of V)o.visible=false;const R=[];if(ess())return 'sans maillage '+a;for(const o of V){o.visible=true;s.overrideMaterial=null;if(ess()){const m=o.material;R.push([o.name,o.type,o.geometry.type,m.type,m.uniforms?Object.entries(m.uniforms).map(([k,v])=>k+':'+(v.value?.constructor?.name||typeof v.value)):m.color?.constructor?.name].join())}o.visible=false}for(const o of V)o.visible=true;return a+JSON.stringify(R.slice(0,4))}'''

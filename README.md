@@ -47,21 +47,24 @@ Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup
 
 ## L'ouverture
 
-Suite de la bonne fin de Low Ruins. Brother tombe du ciel dans une ville encore en vie, et la ville se change en pierre derrière lui. Un seul chemin, sept étapes, environ six minutes.
+Suite de la bonne fin de Low Ruins. Brother tombe du ciel dans une ville encore en vie, et la ville se change en pierre derrière lui. Un seul chemin, sept étapes.
 
-Rien n'est annoncé comme un apprentissage. Chaque étape demande une seule chose nouvelle, puis la mélange avec les précédentes :
+Chaque étape demande une seule chose nouvelle. Une consigne courte donne la touche, le geste et sa raison ; elle devient dorée quand c'est réussi.
 
-| Étape | Situation | Ce que le joueur découvre |
+| Étape | Situation | Consignes |
 |---|---|---|
-| Le réveil | Une ombre penchée sur lui, le temps retenu | Frapper |
-| La rue | La pierre avance derrière, deux ombres hors de portée | Courir, tirer |
-| Le passage | Un couloir, une statue qui encaisse tout | Parer |
-| La place | Les statues de la foule se réveillent | Exécuter, la fureur, puis la peur |
-| Le vide | La rue s'est effondrée | Sauter, courir sur les murs, grimper |
-| La terrasse | L'oeil se lève au-dessus de la ville | Rien : on regarde |
-| Le parvis | Un colosse cuirassé, sauf à la nuque | Tout, sur le dos d'un géant |
+| La cour | Une ombre penchée sur lui, puis une statue hors de portée | Frappe, avance, fonce |
+| La rue | La pierre avance plus vite qu'un marcheur et prend de la vie, deux ombres en hauteur | Cours, tire |
+| Le passage | Quatre duels, un seul adversaire à la fois | Pare deux fois, esquive et contre deux fois |
+| La place | Une onde de pierre lui prend la moitié de sa vie, puis la foule se réveille | Achève pour reprendre de la vie, attaque spéciale, enchaîne les exécutions |
+| Le vide | La rue s'est effondrée | Saute, cours sur le mur, rebondis, grimpe |
+| La terrasse | L'oeil se lève au-dessus de la ville | Aucune : on regarde |
+| Le parvis | Un colosse cuirassé, sauf à la nuque | Saute sur lui, frappe sa nuque, saute quand il se secoue |
 
-Une touche ne se dessine à l'écran que si le joueur tarde. L'interface apparaît morceau par morceau. Le fantôme de la soeur et ses rubans rouges montrent le chemin. Entrée passe une scène.
+- La première fois, le temps s'arrête jusqu'au bon geste. La deuxième, il ralentit. Ensuite, plus d'aide.
+- Deux coups reçus de suite : l'aide revient pour l'attaque suivante. Deux morts à la même étape : les ennemis passent en facile jusqu'à la suivante.
+- Des lycoris rouges poussent devant le joueur, sur le chemin et sur les murs qui portent, puis tombent en poussière derrière lui. Une touffe marque la nuque du colosse.
+- Entrée passe une scène.
 
 ## Parcours
 
@@ -112,18 +115,19 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
+| `src/lycoris.js` | Fleurs qui montrent le chemin |
 | `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |
 | `src/terrain.js` | Règles communes aux décors : sols, vides, murs, trajets des ennemis, caméra |
 | `src/monde.js` | L'arène |
 | `src/rendu3d.js`, `src/rendu.js` | Rendu dessin animé, contours, encre |
 | `src/effets.js`, `src/sons.js`, `src/entrees.js` | Impacts, lecture des sons, clavier et souris |
-| `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés |
+| `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés ; `lycoris` est le thème de l'ouverture, en trois couches réglées par l'action |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
 | `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
 | `atelier/essais/` | Essais automatiques et mesure des contacts (Playwright), à lancer depuis un dossier qui contient le jeu sous `jeu/` |
-| `atelier/musique/` | Partitions et orchestre qui génèrent les musiques |
+| `atelier/musique/` | Partitions et orchestre qui génèrent les musiques ; `couches.py` pour le thème de l'ouverture |
 
 ## Auteurs
 

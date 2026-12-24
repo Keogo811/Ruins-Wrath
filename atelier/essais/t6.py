@@ -3,7 +3,7 @@ import random
 quoi=sys.argv[1:] or ['brother','kitsune','cuman']
 with sync_playwright() as p:
     for n in quoi:
-        g=ouvrir(p,n,400,260);E=g.evaluate;g.on('requestfailed',lambda r:print('ECHEC',r.url) if '127.0.0.1' in r.url else 0)
+        g=ouvrir(p,n,700,450);E=g.evaluate;g.on('requestfailed',lambda r:print('ECHEC',r.url) if '127.0.0.1' in r.url else 0)
         E('''()=>{window.net=(ec)=>{for(const q of G.EN){q.lache();q.vivant=false;q.g.visible=false;q.scene=null;q.arr=0}G.J.proj.vider();const h=G.heros;h.raz();h.pos.set(0,0,-10);G.J.camCap=0;h.pv=100;window.S=[];const J=G.J;if(!J.s0){J.s0=J.subir;J.subir=(k,o)=>{const r=J.s0(k,o);S.push(r);return r}}}}''')
         # chaque ennemi : parade au bouton, esquive puis contre, coup reçu, mise à mort à l'arme blanche et au pistolet
         for c,z in (('s',-7),('f',-7),('t',-1),('o',-6),('g',-1)):
