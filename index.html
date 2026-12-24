@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruins Wrath, prototype</title>
+<meta name="claude:search" content="Playable prototype of Ruins Wrath, a third-person 3D action game in a cel-shaded ruined world. Pick Brother, Red Kitsune or Rogue Cuman and fight waves of stone statues and giants with blade combos, pistol shots, double jumps, perfect dodges, counters and executions. Keyboard and mouse.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--c:#b3222a}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#26313b;color:#fff;font:500 18px/1.35 "Saira Condensed","Arial Narrow",sans-serif;overflow:hidden;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:#fff}button{background:#2a2e33;border:0;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}button:hover{background:#3b4047}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* choix du combattant */
+#choix{position:fixed;inset:0;background:#101214;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#choix header{padding:16px 26px 12px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}h1{margin:0;font-size:46px;font-weight:800;line-height:.95}#choix header p{margin:0;color:#c8ccd0}
+#trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.p{position:relative;overflow:hidden;padding:0;min-height:0;background:#26313b;display:block;text-align:left}.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.55) brightness(.72);transition:filter .16s,transform .3s}
+.p:hover img,.p:focus-visible img{filter:none;transform:scale(1.03)}.p:focus-visible{outline-offset:-4px}
+.p span{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 16px;background:linear-gradient(#10121400,#101214e6);display:block}.p b{display:block;font-size:38px;font-weight:800;line-height:1}.p i{font-style:normal;font-size:18px;color:#e4e6e8}
+.p::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--k)}
+#choix footer{padding:10px 26px 14px;color:#c8ccd0;min-height:46px}
+/* interface de jeu */
+#hud{position:fixed;inset:0;pointer-events:none}
+#vis{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px}#vis::before,#vis::after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #0009}#vis::before{left:10px;top:0;width:2px;height:22px;clip-path:polygon(0 0,100% 0,100% 7px,0 7px,0 15px,100% 15px,100% 100%,0 100%,0 15px,0 7px)}#vis::after{top:10px;left:0;height:2px;width:22px;clip-path:polygon(0 0,7px 0,7px 100%,0 100%,0 0,15px 0,100% 0,100% 100%,15px 100%,15px 0)}
+#jauges{position:absolute;left:26px;bottom:24px;width:min(330px,38vw)}#jauges b{font-size:22px;font-weight:800;text-shadow:0 1px 4px #000}
+.j{height:14px;background:#101214cc;margin-top:6px;transform:skewX(-18deg);overflow:hidden}.j div{height:100%;width:100%;transform-origin:0 50%;background:#f2f2f2}.j.f{height:8px;width:78%}.j.f div{background:var(--c)}.j.f.ok{outline:1px solid #ffffffb0}
+#serie{position:absolute;right:30px;top:36%;text-align:right;font-weight:800;text-shadow:0 2px 6px #000a}#serie b{font-size:76px;line-height:.85;display:block}#serie.bat b{animation:bat .12s}@keyframes bat{from{transform:scale(1.35)}}
+#score{position:absolute;right:26px;top:18px;font-weight:600;text-shadow:0 1px 4px #000}
+#annonce{position:absolute;left:0;right:0;top:20%;text-align:center;text-shadow:0 3px 14px #000b;opacity:0;transition:opacity .25s}#annonce.on{opacity:1}#annonce b{display:block;font-size:74px;font-weight:800;line-height:.95}#annonce span{font-size:26px}
+#msg{position:absolute;left:0;right:0;bottom:21%;text-align:center;font-size:24px;font-weight:600;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .2s}#msg.on{opacity:1}
+#rep{position:absolute;transform:translate(-50%,-100%);padding:2px 12px 4px;background:var(--c);font-weight:600;font-size:19px;white-space:nowrap}
+#nfo{position:absolute;left:26px;top:16px;font-size:15px;color:#e4e6e8;text-shadow:0 1px 3px #000}
+/* munitions */
+#mun{position:absolute;right:26px;bottom:24px;display:flex;align-items:flex-end;gap:14px;text-shadow:0 1px 4px #000}#mun b{font-size:54px;font-weight:800;line-height:.8;min-width:1.1em;text-align:right}#mun i{display:flex;gap:4px;transform:skewX(-18deg)}#mun i u{width:7px;height:26px;background:#f2f2f2;box-shadow:0 0 0 1px #0007}#mun i u.v{background:#10121499}#mun.bas b{color:#ffc93c}#mun.rech b{font-size:24px;line-height:1.1}
+/* esquive : le cercle se referme sur l'attaquant et devient jaune quand il faut partir */
+.cer{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.cer::before,.cer::after{content:"";position:absolute;border-radius:50%}.cer::before{width:58px;height:58px;left:-29px;top:-29px;border:3px solid #ffffffd0;box-shadow:0 0 0 1px #0008}.cer::after{width:58px;height:58px;left:-29px;top:-29px;border:3px solid #fff;box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0008;transform:scale(var(--s))}
+.cer.ok::before{background:#ffc93c55;border-color:#ffc93c;border-width:6px}.cer.ok::after{border-color:#ffc93c;border-width:6px}.cer span{position:absolute;top:calc(-29px*var(--s) - 42px);left:0;transform:translateX(-50%);font-size:24px;font-weight:800;white-space:nowrap;text-shadow:0 1px 5px #000,0 0 2px #000;visibility:hidden}.cer.ok span{color:#ffc93c}#hud.aide .cer span{visibility:visible}
+#msg.parfait{color:#ffc93c;font-size:34px;font-weight:800}#msg.tot,#msg.tard,#msg.rien{font-size:28px;color:#ffd9d4}
+#ecole{position:absolute;left:26px;top:16%;width:min(350px,40vw);background:#101214d9;padding:14px 18px 16px}#ecole b{font-size:26px;font-weight:800;display:block;margin-bottom:6px}#ecole ol{margin:0;padding-left:22px;display:grid;gap:7px;color:#c8ccd0}#ecole li.on{color:#fff;font-weight:600}#ecole em{font-style:normal;color:#ffc93c;font-weight:600}#ecole p{margin:10px 0 0;font-weight:600}
+/* pause */
+#pause{position:fixed;inset:0;background:#101214e0;display:grid;place-items:center;padding:20px;overflow:auto}#pause>div{width:min(760px,100%)}#pause h2{margin:0 0 14px;font-size:52px;font-weight:800;line-height:1}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 20px;margin:0 0 20px}dt{font-weight:800}dd{margin:0;color:#dfe2e5}
+.l{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}.l label{display:flex;gap:10px;align-items:center}select{background:#2a2e33;border:0;min-height:44px;padding:0 12px}input[type=range]{accent-color:var(--c);width:150px}
+#go{background:var(--c);font-size:24px;font-weight:800;padding:0 28px;min-height:54px}
+#charge{position:fixed;inset:0;display:grid;place-items:center;background:#101214;font-size:26px;font-weight:600;text-align:center;padding:20px}
+@media(max-width:760px){h1{font-size:34px}#trio{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}.p b{font-size:28px}.p span{padding:30px 16px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Arène de Ruins Wrath"></canvas>
+<div id="hud" hidden><p id="nfo" style="margin:0"></p><div id="score"></div><div id="vis"></div><div id="serie" hidden><b></b>coups</div><div id="annonce"><b></b><span></span></div><div id="msg" role="status"></div><div id="rep" hidden>Clic gauche + clic droit</div>
+<div id="cercles"></div><div id="ecole" hidden></div><div id="mun"><i></i><b></b></div>
+<div id="jauges"><b id="qui"></b><div class="j" role="img" aria-label="Vie"><div id="pv"></div></div><div class="j f" id="jf" role="img" aria-label="Fureur"><div id="fu"></div></div></div></div>
+<div id="choix"><header><h1>Ruins Wrath</h1><p>Prototype. Choisis ton combattant.</p></header><div id="trio"></div><footer id="note">Clavier et souris. La 3D demande une carte graphique : sur un PC portable, choisis la qualité « Légère » dans la pause.</footer></div>
+<div id="pause" hidden><div><h2>Pause</h2><dl>
+<dt>Z Q S D, flèches</dt><dd>Marcher. Maintenir Maj pour courir</dd><dt>Souris</dt><dd>Regarder et viser</dd><dt>Espace</dt><dd>Sauter, une deuxième fois en l’air pour le double saut</dd><dt>Même direction, deux fois</dt><dd>Esquiver. Un cercle se referme sur la statue qui attaque : pars quand il devient jaune pour une esquive parfaite, puis clic droit pour contrer</dd><dt>Clic gauche</dt><dd>Tirer, dix balles. Rester appuyé pour enchaîner. Rechargement automatique, ou touche R</dd><dt>Clic droit</dt><dd>Frapper. Répéter pour l’enchaînement. En l’air : plongeon</dd><dt>Les deux clics</dt><dd>Exécuter une statue à genoux, sinon attaque spéciale (barre de fureur)</dd><dt>Échap, M</dt><dd>Pause, couper le son</dd></dl>
+<div class="l"><button id="go">Combattre</button><button id="ent">S’entraîner à l’esquive</button><button id="chg">Changer de combattant</button></div>
+<div class="l"><label>Qualité <select id="qual"><option value="auto">Automatique</option><option value="haute">Haute</option><option value="legere">Légère</option></select></label><label>Sensibilité <input id="sens" type="range" min=".3" max="2.4" step=".05" value="1"></label></div></div></div>
+<div id="charge" hidden role="status">Chargement…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+const $=i=>document.getElementById(i),QUI=[['brother','Brother','Sale, militaire, sans pitié. Au plus près.','#b3222a'],['kitsune','Red Kitsune','Longue portée, coupes très rapides.','#d02a36'],['cuman','Rogue Cuman','Coups de pied, poing armé, coups de tête.','#a4692a']];
+$('trio').innerHTML=QUI.map(q=>`<button class="p" data-n="${q[0]}" style="--k:${q[3]}"><img src="img/${q[0]}.jpg" alt=""><span><b>${q[1]}</b><i>${q[2]}</i></span></button>`).join('');
+let G=null,tm=0,ta=0,sens=1,son,ouvert=false;const txt=(e,t)=>{if(e.textContent!=t)e.textContent=t};
+try{sens=+localStorage.rw_sens||1;$('qual').value=localStorage.rw_q||'auto'}catch{}$('sens').value=sens;
+const ui={sensib:()=>sens,message(t,k=''){$('msg').className=(t?'on ':'')+k;if(t)txt($('msg'),t);clearTimeout(tm);tm=setTimeout(()=>$('msg').classList.remove('on'),k?2100:1500)},
+ annonce(a,b){const n=$('annonce');txt(n.children[0],a);txt(n.children[1],b||'');n.classList.add('on');clearTimeout(ta);ta=setTimeout(()=>n.classList.remove('on'),1900)},
+ serie(n){const s=$('serie');s.hidden=n<2;if(n>1){txt(s.firstChild,n);s.classList.remove('bat');void s.offsetWidth;s.classList.add('bat')}},score:n=>txt($('score'),n+(n>1?' statues brisées':' statue brisée')),
+ repere(p){const r=$('rep');r.hidden=!p;if(p){r.style.left=p[0]*100+'%';r.style.top=p[1]*100+'%'}},jauges(p,f,c){$('pv').style.transform=`scaleX(${p/100})`;$('fu').style.transform=`scaleX(${f/100})`;$('jf').classList.toggle('ok',f>=35)},munitions(n,r){const m=$('mun');if(m.n===n&&m.r===(r>0))return;m.n=n;m.r=r>0;m.className=r>0?'rech':n<4?'bas':'';txt(m.lastChild,r>0?'Recharge':n);[...m.firstChild.children].forEach((u,i)=>u.className=i<n?'':'v')},
+ cercle(i,x,y,k,ok,g){const c=CER[i];if(!c)return;c.hidden=false;const z=g?1.6:1;c.style.transform=`translate(${x*innerWidth}px,${y*innerHeight}px) scale(${z})`;c.style.setProperty('--s',(1+k*2.6).toFixed(3));if(c.ok!==ok){c.ok=ok;c.classList.toggle('ok',ok);c.firstChild.textContent=ok?'Esquive !':'Attends…'}},cercles(n,aide){for(let i=n;i<CER.length;i++)if(!CER[i].hidden)CER[i].hidden=true;$('hud').classList.toggle('aide',aide)},
+ ecole(c,q){const n=$('ecole');n.hidden=!c;$('score').hidden=!!c;if(!c)return;const e=q=='parfait'?3:q=='contre'?1:2,t={tot:'Trop tôt. Attends le jaune.',tard:'Trop tard. Pars dès le jaune.',rien:'Touché. Aucune esquive au bon moment.',parfait:'Parfait ! Contre maintenant.',contre:'Contre réussi.'}[q]||'';n.innerHTML=`<b>Esquive et contre</b><ol><li class="${q?'':'on'}">Reste près de la statue. Un cercle se referme sur elle.</li><li class="${e==2?'on':''}">Quand il devient <em>jaune</em>, double-tape une direction, ou saute.</li><li class="${e==3?'on':''}">Le temps ralentit : <em>clic droit</em> pour contrer.</li></ol><p>${t||'Aucun dégât ici.'} Contres : ${c.contre} sur 3</p>`},images(n,r){txt($('nfo'),n+' images/s')}};
+$('mun').firstChild.innerHTML='<u></u>'.repeat(10);$('cercles').innerHTML='<div class="cer" hidden><span></span></div>'.repeat(4);const CER=[...$('cercles').children];
+const pause=()=>{if(!G||!ouvert)return;G.pauser();$('pause').hidden=false;$('go').focus();txt($('go'),'Reprendre');txt($('ent'),G.J.ecole?'Rejoindre l’arène':'S’entraîner à l’esquive')},jouer=()=>{$('pause').hidden=true;G.reprendre()};
+async function lancer(n){const q=QUI.find(x=>x[0]==n);document.documentElement.style.setProperty('--c',q[3]);$('charge').hidden=false;txt($('charge'),`${q[1]} arrive…`);
+ try{if(!G){const m=await import('./src/jeu.js');son=await import('./src/sons.js');G=await m.jeu($('c'),ui);window.G=G;G.e.pause=pause;if($('qual').value!='auto')G.regler($('qual').value)}await G.choisir(n);ui.ecole(null);txt($('ent'),'S’entraîner à l’esquive');$('qui').textContent=q[1];$('choix').hidden=true;$('hud').hidden=false;$('charge').hidden=true;ouvert=true;txt($('go'),'Combattre');$('pause').hidden=false;$('pause').querySelector('h2').textContent='Commandes';$('go').focus()}
+ catch(e){console.error(e);txt($('charge'),'Le jeu ne démarre pas ici : '+e.message)}}
+$('trio').onclick=e=>{const b=e.target.closest('.p');if(b)lancer(b.dataset.n)};
+const depart=()=>{jouer();$('pause').querySelector('h2').textContent='Pause'};$('go').onclick=depart;$('ent').onclick=()=>{G.mode(!G.J.ecole);depart()};$('chg').onclick=()=>{ouvert=false;$('pause').hidden=true;$('hud').hidden=true;$('choix').hidden=false};
+$('qual').onchange=()=>{G?.regler($('qual').value);try{localStorage.rw_q=$('qual').value}catch{}};$('sens').oninput=()=>{sens=+$('sens').value;try{localStorage.rw_sens=sens}catch{}};
+$('c').addEventListener('mousedown',()=>{if(G&&!G.pause&&!G.e.verrou)G.e.verrouiller()});
+addEventListener('keydown',e=>{if(e.code=='Escape'&&G&&!G.pause)pause();if(e.code=='KeyM'||e.key=='m')son?.couper()});addEventListener('blur',()=>{if(G&&!G.pause)pause()});
+</script></body></html>
