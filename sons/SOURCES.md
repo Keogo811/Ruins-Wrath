@@ -30,13 +30,18 @@ Extraits découpés par le projet Conquest (https://github.com/hoffspot/conquest
 | Electricity Game Sound Pack (deathboom) | faxcorp | https://opengameart.org/content/electricity-game-sound-pack | CC0 |
 | Bag of chainmail chunks | kermite607 | https://freesound.org/people/kermite607/sounds/361798/ | CC0 |
 
+## Ombres et golems
+
+Repris de la banque de Low Ruins (https://github.com/Keogo811/Low-Ruins, `sons/SOURCES.md`), toute en CC0 : Fresh Meat (Paul Wortmann), Zomby sfx pack (saturn91), Insect sounds, SkeletonSFXShortPack, RPG Audio (Kenney). Le fusil des soldats vient du Mosin-Nagant de la Free Firearms SFX Library.
+
 ## Refaire la banque
 
 ```
 git clone https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
 git clone https://github.com/Boyquotes/kenney-impact-sounds-for-godot
 git clone https://github.com/hoffspot/conquest
-python outils/montage.py DOSSIER_DES_TROIS_COPIES
+git clone https://github.com/Keogo811/Low-Ruins
+python outils/montage.py DOSSIER_DES_COPIES
 ```
 
 Il faut Python avec numpy et scipy, et ffmpeg.

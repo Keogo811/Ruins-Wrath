@@ -1,5 +1,5 @@
 """Monte sons/banque.ogg et sons/banque.json à partir d'enregistrements CC0 (voir sons/SOURCES.md).
-Usage : python outils/montage.py DOSSIER   (DOSSIER contient les trois dépôts cités dans SOURCES.md)"""
+Usage : python outils/montage.py DOSSIER   (DOSSIER contient les dépôts cités dans SOURCES.md, Low-Ruins compris)"""
 import sys,subprocess,json,glob,os
 import numpy as np
 from scipy.signal import butter,sosfilt,resample_poly
@@ -76,6 +76,16 @@ B['touche']=[fin(sat(norme(mord(mel(.4,(vite(N(poing,i),.9),1.,0),(N(fam(C+'hit-
 B['sol']=[fin(norme(mel(.35,(vite(N(mou,i),.9),1.,0),(grave(110,48,.12),.2,0)),.9),.35) for i in range(3)]
 B['pas']=[fin(norme(f(x,'high',90),.8),.24) for x in map(debut,fam(K+'footstep_concrete_*.ogg'))]
 B['saut']=[fin(norme(f(vite(x,.9),'high',180),.6),.28) for x in KI[:3]]
+# ---- ombres, tireurs, golems
+LR=D+'/Low-Ruins/';lb=lire(LR+'sons/banque.ogg');lx=json.load(open(LR+'src/banque.json'));Z=lambda n,i:(lambda q:norme(lb[int(q[0]*SR):int((q[0]+q[1])*SR)]))(lx[n][i%len(lx[n])])
+B['ombre']=[fin(norme(mel(.8,(vite(Z('insecte',i),1.5),.7,0),(f(vite(G[i%4][::-1],1.1),'high',200),.9,.02),(vite(Z('machoire',i),1.4),.5,.08)),.8),.8,.3) for i in range(3)]
+B['surprise']=[fin(sat(norme(mel(1.,(vite(Z('machoire',i),.9),1.,0),(vite(Z('grogne',i),1.55),.9,0),(f(vite(Z('machoire',i+1),1.5),'high',700),.9,.03),(grave(170,40,.3),.4,0)),1.5),1.4),1.,.4) for i in range(3)]
+B['encre']=[fin(sat(norme(mord(mel(.95,(vite(Z('gargouille',i),1.7),.8,.05),(vite(N(mou,i),.7),1.,0),(vite(N(broie,i),1.1),.6,0),(vite(Z('insecte',i),2.1),.5,.06),(grave(150,36,.25),1.,0)),.5,1.6,1.6),1.8),1.4),.95,.4) for i in range(3)]
+mos=[x[i-60:] for n_ in sorted(glob.glob(F+'Prepared SFX/Mosin Nagant/*.wav'))[:6] for x in(lire(n_),) for i in coups(x)[:1]]
+B['fusil']=[fin(sat(norme(mord(mel(1.3,(f(norme(vite(mos[i%len(mos)],1.)[:SR]),'high',110),1.,0),(f(norme(loin[i%len(loin)][:2*SR]),'low',3800),.9,.02),(grave(140,46,.2),.6,0)),.4,1.5,1.2),2.1),1.6),1.3,.5) for i in range(3)]
+B['roc']=[fin(sat(norme(mord(mel(1.3,(vite(Z('eboulis',i),1.25),1.,0),(vite(G[i],.55),.8,.0),(vite(N(mine,i),.6),.9,0),(grave(90,30,.4),.6,0)),.35,2.2,2.6),1.7),1.4),1.3,.4) for i in range(2)]
+B['renvoi']=[fin(sat(norme(mord(mel(.7,(f(N(choc,i),'high',900),1.2,0),(vite(N(cloche,i),2.9),.5,.0),(vite(N(pierre,i),1.7),.5,.03),(vite(N(metal,i),1.8),.9,0)),.5,1.4,1.9),1.8),1.5),.7,.3) for i in range(3)]
+B['feu']=[fin(norme(f(vite(x,.7),'low',1500),.7),.5,.3) for x in G[:2]]
 # ---- écriture
 tout=[];ix={};t=.05;tout.append(np.zeros((int(t*SR),2)))
 for n,L in B.items():

@@ -33,7 +33,7 @@ export class Corps{
   const F={};for(const e of'LR'){const f=p[e=='L'?'pl':'pr'],t=f[4]*D,y=this.cheville+f[1]*U+(f[4]>0?Math.sin(Math.min(1.35,t))*this.pied:Math.sin(-t)*.055*(f[1]<.02?1:0));F[e]={p:V(f[0]*U,y,f[2]*U),q:new T.Quaternion().setFromEuler(new T.Euler(t,f[3]*D,(f[5]||0)*D,'YXZ'))}}
   const la=R.upperleg01_L.distanceTo(R.lowerleg01_L),lb=R.lowerleg01_L.distanceTo(R.foot_L),hc={L:R.upperleg01_L.clone().sub(R.root),R:R.upperleg01_R.clone().sub(R.root)};
   // le bassin descend juste assez pour que chaque pied porteur atteigne le sol, sans à-coup quand un pied quitte l'appui
-  {let bas=0;const m=(la+lb)*.9985;for(const e of'LR'){const y=p[e=='L'?'pl':'pr'][1],u=T.MathUtils.clamp(1-y/.16,0,1),v=hc[e].clone().applyQuaternion(Qr).add(pr).sub(F[e].p),x=v.y-Math.sqrt(Math.max(m*m-v.x*v.x-v.z*v.z,.16*m*m)),n=.5*(x+Math.sqrt(x*x+.0004))*u*u*(3-2*u);bas=bas+n-(bas*n)/(bas+n+1e-6)}pr.y-=bas}
+  {let bas=0;const m=(la+lb)*.9985;for(const e of'LR'){const y=p[e=='L'?'pl':'pr'][1],u=T.MathUtils.clamp(1-y/.16,0,1),v=hc[e].clone().applyQuaternion(Qr).add(pr).sub(F[e].p),x=v.y-Math.sqrt(Math.max(m*m-v.x*v.x-v.z*v.z,.16*m*m)),n=.5*(x+Math.sqrt(x*x+.0004))*u*u*(3-2*u);bas=bas+n-(bas*n)/(bas+n+1e-6)}this.bas=bas;pr.y-=bas}
   P.root.copy(pr);W.root.copy(Qr);
   const part=[.30,.35,.35],tq=[p.t[0]+x.t.x*g*.1,p.t[1]+x.t.y*g*.1,p.t[2]+x.t.z*g*.1];let q=Qr.clone();['spine05','spine03','spine01'].forEach((k,i)=>{q=q.clone().multiply(eul(tq.map(a=>a*part[i])));set(k,q)});const Qc=W.spine01.clone(),ec=new T.Euler().setFromQuaternion(Qc,'YXZ'),Qm=new T.Quaternion().setFromEuler(new T.Euler(ec.x*.22,ec.y,ec.z*.5,'YXZ'));
   const hq=[p.h[0]+x.h.x*g*.1,p.h[1]+x.h.y*g*.1,p.h[2]+x.h.z*g*.1];q=Qc.clone().multiply(eul(hq.map(a=>a*.42)));set('neck01',q);set('head',q.clone().multiply(eul(hq.map(a=>a*.58))));
@@ -77,6 +77,8 @@ export class Corps{
   if(this.B.armeL)this.B.armeL.position.copy(P.armeL).sub(P.wrist_L).applyQuaternion(tmp.copy(W.wrist_L).invert());
   for(const e of'LR'){const h=this.H[e],po=(this.nom=='brother')==(e=='R')&&this.nom!='statue'&&!(p.deux>.5)?GACH:DOIGTS,f=p.f?p.f[e=='L'?0:1]:1;for(let i=2;i<6;i++)po[i==2?0:1].forEach((a,j)=>this.B[`finger${i}-${j+1}_${e}`].quaternion.setFromAxisAngle(h.ax,a*f*D));const u=V(...h.up);[[20,35],[0,30],[0,35]].forEach(([a,b],j)=>this.B[`finger1-${j+1}_${e}`].quaternion.setFromAxisAngle(u,(e=='L'?-1:1)*-b*f*D).multiply(new T.Quaternion().setFromAxisAngle(h.ax,a*f*D)))}
   this.temps=(this.temps||0)+dt;for(const c of this.ch)c.pas(dt)}
+ /** Courbe de bassin d'un cycle : l'enveloppe lissée de ce que les jambes demandent, pour que le corps ne tressaute jamais. */
+ onduler(cycle,T,plat=0,N=72){const b=[];for(let i=0;i<N;i++){this.poser(cycle(i/N*T),0);b.push(this.bas/this.U)}const F=(L,f)=>L.map((_,i)=>f(k=>L[((i+k)%N+N)%N])),R=Math.round(N*.075);let e=F(b,g=>{let m=0;for(let k=-R;k<=R;k++)m=Math.max(m,g(k));return m});for(let n=0;n<2;n++)e=F(e,g=>{let s=0,w=0;for(let k=-R;k<=R;k++){const q=1+Math.cos(Math.PI*k/(R+1));s+=g(k)*q;w+=q}return s/w});{const m=Math.max(...e)+(plat?.004:0);e=e.map(x=>m-(m-x)*(1-plat))}return f=>{const x=((f%1)+1)%1*N,i=Math.floor(x);return e[i%N]+(e[(i+1)%N]-e[i%N])*(x-i)}}
  point(k,q){const w=k.replace('.','_');return V(...q).sub(this.R[w]).applyQuaternion(this.W[w]).add(this.P[w])}
  lame(){const l=this.pts.lame;return l&&[this.point(l[0],l[1]),this.point(l[0],l[2])]}
  canon(){const c=this.pts.canon;return c&&{p:this.point(c[0],c[1]),d:V(...c[2]).applyQuaternion(this.W[c[0].replace('.','_')])}}

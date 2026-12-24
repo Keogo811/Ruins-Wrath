@@ -33,7 +33,7 @@ const O={
  marcheB:{T:1.04,S:.27,appui:.62,x:.13,av:.02,yaw:9,leve:.075,talon:14,pointe:26,bal:.020,bas:-.185,bob:.006,dph:.6,pen:9,yawB:5,roul:1,buste:17,yawT:1,roulT:0,tete:-21},
  courseB:{T:.56,S:.52,appui:.36,x:.09,av:-.05,yaw:5,leve:.30,arr:.7,fouet:.5,talon:6,pointe:52,bal:.012,bas:-.115,bob:.032,dph:.86,pen:18,yawB:9,roul:3,buste:17,yawT:9,roulT:1,tete:-28},
  marcheK:{T:1.10,S:.33,appui:.60,ecart:.075,x:.026,av:.0,yaw:2,leve:.065,talon:5,pointe:42,bal:.020,bas:-.030,bob:.007,dph:.6,pen:2,yawB:10,roul:5.5,buste:-5,yawT:3,roulT:1.2,tete:3},
- pasK:{T:.84,S:.62,appui:.455,ecart:.10,x:-.012,av:.045,yaw:0,leve:.080,arr:.95,fouet:.10,talon:-6,pointe:60,bal:.026,bas:-.060,bob:.013,dph:.80,pen:1,yawB:17,roul:7.5,buste:-5,yawT:9,roulT:3.5,tete:4},
+ pasK:{T:.84,S:.575,appui:.455,ecart:.10,x:-.012,av:.045,yaw:0,leve:.080,arr:.95,fouet:.10,talon:-6,pointe:60,bal:.026,bas:-.060,bob:.004,dph:.80,pen:1,yawB:17,roul:7.5,buste:-5,yawT:9,roulT:3.5,tete:4},
  courseK:{T:.50,S:.53,appui:.33,ecart:.05,x:.045,av:-.07,yaw:1,leve:.27,arr:.72,fouet:.5,talon:0,pointe:60,bal:.006,bas:-.155,bob:.018,dph:.86,pen:30,yawB:9,roul:3,buste:25,yawT:2,roulT:.5,tete:-46},
  marcheC:{T:1.22,S:.36,appui:.62,x:.16,av:.0,yaw:20,leve:.085,talon:20,pointe:30,bal:.045,bas:-.050,bob:.012,dph:.6,pen:-3,yawB:8,roul:3,buste:-10,yawT:7,roulT:2.5,tete:7},
  courseC:{T:.62,S:.54,appui:.36,x:.12,av:-.04,yaw:10,leve:.28,arr:.7,fouet:.45,talon:8,pointe:50,bal:.018,bas:-.10,bob:.036,dph:.86,pen:14,yawB:10,roul:3,buste:12,yawT:7,roulT:1.5,tete:-21}};

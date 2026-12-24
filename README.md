@@ -1,6 +1,6 @@
 # Ruins Wrath
 
-Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants masqués affrontent des statues et des géants de pierre dans un monde en ruines.
+Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants masqués affrontent des statues, des soldats pétrifiés, des golems et des ombres dans un monde en ruines.
 
 Prototype. Clavier et souris.
 
@@ -39,13 +39,32 @@ L'écran de pause propose un entraînement sans dégâts : parades, enchaînemen
 
 Chaque combattant possède dix enchaînements, dix contres et dix exécutions, tirés au sort sans répétition.
 
+Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup reçu coupe l'enchaînement. La parade renvoie les balles au tireur et fend les blocs lancés par les golems.
+
+## Ennemis
+
+| Ennemi | Façon de se battre |
+|---|---|
+| Statue | Écrase, balaie, bondit pour fermer la distance |
+| Danseuse | Tourne autour du joueur, coups de pied, toupies, grands sauts |
+| Soldat | Garde ses distances, vise d'un trait rouge, tire vite ; crosse et baïonnette de près. Les colonnes protègent des balles |
+| Ombre | Reprise de Low Ruins. Esquive, se cache derrière les colonnes, s'accroche aux murs, fond dans le sol et ressort dans le dos |
+| Golem | Arrache une colonne ou un bloc du sol et le lance |
+| Colosse | Géant, frappe tout ce qui l'entoure |
+
+Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nombre d'attaquants et la durée du jaune.
+
 ## Organisation
 
 | Fichier | Rôle |
 |---|---|
 | `src/jeu.js` | Boucle, règles de combat, vagues, caméra |
 | `src/heros.js` | Combattant du joueur, réglages par personnage (`REGLAGES`) |
-| `src/ennemi.js` | Statues et géants |
+| `src/ennemi.js` | Base commune des ennemis, statues et colosse |
+| `src/mobs.js` | Danseuse, soldat, golem |
+| `src/ombre.js` | Les ombres : ruses, cachettes, dessin gribouillé |
+| `src/projectiles.js` | Balles et blocs lancés |
+| `src/particules.js` | Étincelles, encre, fumée, douilles, fissures, cendres |
 | `src/mouvements.js` | Toutes les animations, écrites sous forme de partitions |
 | `src/duels.js` | Élans, charges, contres à deux et appuis en l'air de chaque combattant |
 | `src/arts.js` | Techniques de chaque combattant, et ses 30 chorégraphies |
