@@ -35,7 +35,9 @@ Puis ouvrir `http://localhost:8000`. Three.js 0.170 est chargé depuis jsDelivr.
 2. De près : clic droit, ou élan vers elle. La parade est parfaite et le contre part aussitôt.
 3. Sinon : double-tape une autre direction, ou saute. Le temps ralentit, puis un clic droit lance le contre.
 
-L'écran de pause propose un entraînement sans dégâts.
+L'écran de pause propose un entraînement sans dégâts : parades, enchaînements et exécutions à volonté, avec le nom de chaque mouvement. Une case permet d'afficher ces noms aussi dans l'arène.
+
+Chaque combattant possède dix enchaînements, dix contres et dix exécutions, tirés au sort sans répétition.
 
 ## Organisation
 
@@ -46,6 +48,9 @@ L'écran de pause propose un entraînement sans dégâts.
 | `src/ennemi.js` | Statues et géants |
 | `src/mouvements.js` | Toutes les animations, écrites sous forme de partitions |
 | `src/duels.js` | Élans, charges, contres à deux et appuis en l'air de chaque combattant |
+| `src/arts.js` | Techniques de chaque combattant, et ses 30 chorégraphies |
+| `src/choregraphe.js` | Assemble les techniques : appuis, distances, réactions de la statue |
+| `src/justesse.js` | Corrections mesurées pour que chaque coup touche (générées par `atelier/essais/juste.py`) |
 | `src/corps.js` | Squelette, cinématique inverse, inertie des tissus et des armes |
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/monde.js` | Arène, colonnes destructibles |
@@ -54,6 +59,7 @@ L'écran de pause propose un entraînement sans dégâts.
 | `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
+| `atelier/essais/` | Essais automatiques et mesure des contacts (Playwright), à lancer depuis un dossier qui contient le jeu sous `jeu/` |
 | `atelier/musique/` | Partitions et orchestre qui génèrent les musiques |
 
 ## Auteurs

@@ -33,7 +33,7 @@ const O={
  marcheB:{T:1.04,S:.27,appui:.62,x:.13,av:.02,yaw:9,leve:.075,talon:14,pointe:26,bal:.020,bas:-.185,bob:.006,dph:.6,pen:9,yawB:5,roul:1,buste:17,yawT:1,roulT:0,tete:-21},
  courseB:{T:.56,S:.52,appui:.36,x:.09,av:-.05,yaw:5,leve:.30,arr:.7,fouet:.5,talon:6,pointe:52,bal:.012,bas:-.115,bob:.032,dph:.86,pen:18,yawB:9,roul:3,buste:17,yawT:9,roulT:1,tete:-28},
  marcheK:{T:1.10,S:.33,appui:.60,ecart:.075,x:.026,av:.0,yaw:2,leve:.065,talon:5,pointe:42,bal:.020,bas:-.030,bob:.007,dph:.6,pen:2,yawB:10,roul:5.5,buste:-5,yawT:3,roulT:1.2,tete:3},
- pasK:{T:.80,S:.64,appui:.43,ecart:.06,x:.03,av:.03,yaw:1,leve:.115,arr:.85,fouet:.25,talon:7,pointe:54,bal:.010,bas:-.105,bob:.016,dph:.84,pen:9,yawB:14,roul:3.5,buste:3,yawT:6,roulT:1,tete:-10},
+ pasK:{T:.84,S:.62,appui:.455,ecart:.10,x:-.012,av:.045,yaw:0,leve:.080,arr:.95,fouet:.10,talon:-6,pointe:60,bal:.026,bas:-.060,bob:.013,dph:.80,pen:1,yawB:17,roul:7.5,buste:-5,yawT:9,roulT:3.5,tete:4},
  courseK:{T:.50,S:.53,appui:.33,ecart:.05,x:.045,av:-.07,yaw:1,leve:.27,arr:.72,fouet:.5,talon:0,pointe:60,bal:.006,bas:-.155,bob:.018,dph:.86,pen:30,yawB:9,roul:3,buste:25,yawT:2,roulT:.5,tete:-46},
  marcheC:{T:1.22,S:.36,appui:.62,x:.16,av:.0,yaw:20,leve:.085,talon:20,pointe:30,bal:.045,bas:-.050,bob:.012,dph:.6,pen:-3,yawB:8,roul:3,buste:-10,yawT:7,roulT:2.5,tete:7},
  courseC:{T:.62,S:.54,appui:.36,x:.12,av:-.04,yaw:10,leve:.28,arr:.7,fouet:.45,talon:8,pointe:50,bal:.018,bas:-.10,bob:.036,dph:.86,pen:14,yawB:10,roul:3,buste:12,yawT:7,roulT:1.5,tete:-21}};
@@ -44,7 +44,7 @@ const M={
   p.mr=[-.30,-.12+q*.07,.78];p.or=[[-.10,-.14+q*.14,1],[0,1,.14]];p.er=[.75,-.8,-.2];p.appui=[1];p.el=[.55,-.9,-.1]}),
  courseB:loco('brother',O.courseB,(p,c)=>{const L=balance(0-33*c,80-7*c,.12,.16),R=balance(0+33*c,80+7*c,.12,.16);p.ml=L.m;p.ol=L.o;p.mr=R.m;p.or=R.o;p.el=p.er=COU}),
  marcheK:loco('kitsune',O.marcheK,(p,c,s,f)=>{const c2=C(f*TAU-.5),s2=S(f*TAU*2-.6);p.mr=[.25,-.945,.03+.045*c2];p.or=[[.05,-.70,.70],[.66,-.55+.02*s2,-.48]];p.er=[.30,-.1,-1];const L=balance(-3-15*c2,16-7*c2,.17,.04);p.ml=L.m;p.ol=L.o;p.el=[.45,-.1,-1]}),
- pasK:loco('kitsune',O.pasK,(p,c,s,f)=>{const c2=C(f*TAU-.5),s2=S(f*TAU*2-.6);p.mr=[.24,-.90,-.20+.07*c2];p.or=[[.05,.10,.90],[.50,-.62+.03*s2,-.70]];p.er=[.25,.0,-1];p.g=[.5];const L=balance(-6-24*c2,22-10*c2,.17,.05);p.ml=L.m;p.ol=L.o;p.el=[.45,-.1,-1]}),
+ pasK:loco('kitsune',O.pasK,(p,c,s,f)=>{const c2=C(f*TAU-.6),s2=S(f*TAU*2-.7);p.mr=[.23,-.955,-.10+.10*c2];p.or=[[.04,-.18,.95],[.42,-.72+.02*s2,-.62]];p.er=[.25,.0,-1];p.g=[.35];const L=balance(-7-19*c2,12-7*c2,.16,.04);p.ml=L.m;p.ol=L.o;p.el=[.40,-.1,-1];p.h[1]+=1.5*s;p.h[2]-=1.5*s}),
  courseK:loco('kitsune',O.courseK,(p,c,s,f)=>{const s2=S(f*TAU*2-.4);p.mr=[.20+.02*c,-.50+.014*s2,-.83];p.or=[[.05,.74,-.66],[.24,-.65+.03*s2,-.72]];p.er=[.25,.2,-1];p.g=[1];const L=balance(-32-27*c,80-8*c,.17,.08);p.ml=L.m;p.ol=L.o;p.el=COU}),
  marcheC:loco('cuman',O.marcheC,(p,c,s,f)=>{const c2=C(f*TAU-.5);p.mr=[.17,-.88,-.37+.09*c2];p.or=[[.0,.42,-.90],[.16,-.89,-.40+.05*c2]];p.er=[.15,.1,-1];p.g=[1];
   p.ml=[.16,-.08+.012*C(f*TAU*2-1),.27];p.ol=[[.02,.80,-.60],[.0,-.60,-.80]];p.el=[.35,-1,.1];p.h[1]+=9*s;p.h[2]+=3+3*s}),
