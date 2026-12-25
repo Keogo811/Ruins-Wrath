@@ -1,5 +1,5 @@
 // Ennemis de pierre : base commune (apparition, prise, blessure, mort), statues et colosse.
-import * as T from 'three';import{Acteur,angle}from'./acteur.js';import{lire,compiler,direct}from'./corps.js';import{ENNEMI,GARDES,M,O}from'./mouvements.js';import{locale,tourne,mix,lisse}from'./poses.js';import{TON}from'./effets.js';import{son}from'./sons.js';
+import{chasser}from'./civils.js';import * as T from 'three';import{Acteur,angle}from'./acteur.js';import{lire,compiler,direct}from'./corps.js';import{ENNEMI,GARDES,M,O}from'./mouvements.js';import{locale,tourne,mix,lisse}from'./poses.js';import{TON}from'./effets.js';import{son}from'./sons.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);export const al=(a,b)=>a+(b-a)*Math.random();
 /** Bond en avant, poings joints : la statue ferme la distance d'un coup. */
 ENNEMI.assaut={dur:1.5,touche:.60,sol:1,k:[[0,{de:'statue'}],[.26,{b:[16,0,0],t:[10,0,0],c:[0,-.30,-.12],h:[-10,0,0],ml:[.10,-.40,-.30],mr:[.10,-.40,-.30]}],[.36,{b:[20,0,0],t:[8,0,0],c:[0,-.30,-.02]}],
@@ -49,7 +49,7 @@ export class Ennemi extends Acteur{
   // un mur entre eux deux : elle en fait le tour
   if((this.tch-=dt)<0){this.tch=.12+Math.random()*.06;this.dev=J.ecole?null:J.monde.chemin(this.pos,h.pos)}const q=this.dev,A=q?q.cap:cap,L=q?Math.max(D,q.d):D;
   this.peur-=dt;this.sursaut-=dt;if(J.effroi>40&&!this.geant&&!this.fier&&this.etat=='marche'&&this.att>0&&!J.ecole)this.att+=dt*.5*Math.min(1,(J.effroi-40)/45);
-  let p=this.monte&&this.etat=='marche'||this.clip===ENNEMI.secoue&&this.etat=='frappe'?this.secouer(dt,J):this.geant&&J.tterr>0&&this.etat=='marche'?this.ramper(dt,J,h,D):this.peur>0&&this.etat=='marche'?this.fuite(dt,J,h,D):this.agir(dt,J,h,L,A,d);
+  let p=this.proie&&this.naissance>=this.dt0?chasser(this,dt,J):null;p=p||(this.monte&&this.etat=='marche'||this.clip===ENNEMI.secoue&&this.etat=='frappe'?this.secouer(dt,J):this.geant&&J.tterr>0&&this.etat=='marche'?this.ramper(dt,J,h,D):this.peur>0&&this.etat=='marche'?this.fuite(dt,J,h,D):this.agir(dt,J,h,L,A,d));
   if(p&&this.type!='ombre'&&!this.fier){const f=this.peur>0?1:this.sursaut>0?.9:J.effroi>40&&this.etat=='marche'&&!this.geant?.45:0;if(f){const k=()=>(Math.random()-.5)*f;p={...p,t:[p.t[0]+k()*5,p.t[1]+k()*4,p.t[2]+k()*4],h:[p.h[0]+k()*7,p.h[1]+k()*7,p.h[2]+k()*5]};if(this.sursaut>0&&!(this.peur>0)&&!this.geant)this.pos.addScaledVector(this.avant(),-1.7*dt)}}
   // ils s'écartent les uns des autres et du décor
   for(const o of J.ennemis)if(o!=this&&o.vivant&&!o.absente){const x=this.pos.x-o.pos.x,z=this.pos.z-o.pos.z,l=Math.hypot(x,z)||.01,m=(this.rayon+o.rayon)*1.35;if(l<m){const k=(m-l)*(o.geant&&!this.geant?1:this.geant?.05:.5);this.pos.x+=x/l*k;this.pos.z+=z/l*k}}
@@ -78,13 +78,13 @@ export class Ennemi extends Acteur{
   this.t+=dt;this.tmonte+=dt;if(this.tmonte>2.6&&!J.ecole){this.tmonte=0;this.attaquer(ENNEMI.secoue,.2)}else if(this.tmonte>6){this.tmonte=0;this.attaquer(ENNEMI.secoue,.2)}this.passer('porte',.3);const p=direct(ENNEMI.attente(this.t)),s=Math.sin(this.t*5.2);return{...p,b:[p.b[0],p.b[1]+s*7,p.b[2]],t:[p.t[0]-4,p.t[1]+s*12,p.t[2]+s*5],h:[p.h[0]-10,p.h[1]+s*22,p.h[2]],mr:[.30,.62,-.05+.2*s],ml:[.30,.50,.20-.2*s]}}
  // ---------------------------------------------------------------- briques de comportement
  /** Lance une attaque : clip avec `touche`, l'instant de l'impact. */
- attaquer(clip,f=.12){this.etat='frappe';this.clip=clip;this.t=0;this.touche=false;this.lueur=false;this.x0=null;this.reste=9;const J=this.J,s=clip!==ENNEMI.secoue&&!this.lecon&&J?.corse;this.rg=!!(s&&clip.rouge&&Math.random()<J.dif.peril);this.ret=s&&Math.random()<J.dif.fein?al(.18,.42):0;if(this.rg)this.rougir(J);this.passer('frappe'+Math.random(),f)}
+ attaquer(clip,f=.12){this.etat='frappe';this.clip=clip;this.t=0;this.touche=false;this.lueur=false;this.x0=null;this.reste=9;const J=this.J,s=clip!==ENNEMI.secoue&&!this.lecon&&J?.corse;this.rg=!!(s&&clip.rouge&&(clip.rouge>1||Math.random()<J.dif.peril));this.ret=s&&Math.random()<J.dif.fein?al(.18,.42):0;if(this.rg)this.rougir(J);this.passer('frappe'+Math.random(),f)}
  /** Le signal d'une attaque imparable. */
  rougir(J){const p=this.os('head');J.fx.eclat(p,1.1*Math.sqrt(this.ech),['#ffffff','#ff2418'],.30);J.part.etincelles(p,V(0,1,0),18,'#ff2418',1.2);son('surprise',{v:.75,h:.62})}
  /** Joue l'attaque en cours ; renvoie null quand elle est finie. */
  jouerFrappe(dt,J,cap,v,tour=6,o={}){const c=this.clip;/* la feinte : le geste reste suspendu juste avant le jaune, et le cercle avec lui */if(this.ret>0&&!this.touche&&(c.touche-this.t)/v<=this.fen+.07){this.ret-=dt;dt*=.05;this.tourner(cap,tour,dt*12)}this.t+=dt*v;if(this.t<c.touche-.20)this.tourner(cap,tour,dt);
   this.reste=(c.touche-this.t)/v+(this.touche?0:Math.max(0,this.ret));if(!this.lueur&&this.reste<=this.fen){this.lueur=true;const q=o.main?this.os(o.main):this.os('wrist_R').add(this.os('wrist_L')).multiplyScalar(.5);J.fx.eclat(q,.62*Math.sqrt(this.ech),this.rg?['#ffffff','#ff2418']:TON.pierre,.30);J.part.etincelles(q,V(0,1,0),6);son('alerte')}
-  if(!this.touche&&this.t>=c.touche){this.touche=true;J.coupRecu(this,o)}const q=lire(c,Math.min(this.t,c.dur-.001)),l=locale(q);if(this.x0!==null)this.pos.addScaledVector(this.avant(),(l.z-this.x0)*this.U*(o.pas??1));this.x0=l.z;return this.t>=c.dur?null:l.p}
+  if(!this.touche&&this.t>=c.touche){this.touche=true;this.res=J.coupRecu(this,o)}const q=lire(c,Math.min(this.t,c.dur-.001)),l=locale(q);if(this.x0!==null)this.pos.addScaledVector(this.avant(),(l.z-this.x0)*this.U*(o.pas??1));this.x0=l.z;return this.t>=c.dur?null:l.p}
  /** États communs : sonnée, à genoux. */
  subir(dt){if(this.etat=='sonne'){this.sonne-=dt;this.t+=dt;this.passer('attente',.12);if(this.sonne<=0){this.etat='marche';this.att=Math.max(this.att,al(.05,.45))}return direct(ENNEMI.attente(this.t))}
   this.t+=dt;this.faible-=dt;this.passer('genou',.28);if(this.faible<=0){this.etat='marche';this.pv=this.pv0*.45;this.att=.6}return direct(ENNEMI.genou(this.t))}

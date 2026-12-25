@@ -1,4 +1,4 @@
-# Le Champion : roi déchu en harnois gothique d'acier poli, grande cape noire doublée de pourpre, couronne de lames, épée à deux mains.
+# Le Champion : roi déchu en harnois gothique d'acier poli, grande cape noire doublée de pourpre, heaume fermé à étrave, épée à deux mains.
 from kit import *
 from corps import *
 M='macrodetails/'
@@ -134,55 +134,73 @@ nappe(garde,np.linspace(-1,1,36),np.linspace(0,1,8),'acier','clavicle.L',.0048,2
 # ---- gorgerin
 for i in range(4):
     r0,r1,y0,y1=.150-.020*i,.128-.018*i,yn-.062+.026*i,yn-.024+.026*i;nappe(lambda a,v,r0=r0,r1=r1,y0=y0,y1=y1,i=i:A([math.sin(math.radians(a))*(r0+(r1-r0)*v)*1.02,y0+(y1-y0)*v-.022*max(0,1-abs(a)/40)*(1-v),ZC*.35+.010+.004*i+math.cos(math.radians(a))*(r0+(r1-r0)*v)*.92]),np.linspace(-180,180,60),(0,.5,1),'acier','neck01' if i>1 else 'spine01',.004,30,1,True)
-# ---- heaume : crâne fuyant, visage d'acier sévère, fente en V, couronne de lames
-def crane(P):
-    x=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1);d=S.ell(x,(0,.022,-.014),(.094,.116,.120));d=smin(d,S.ell(x,(0,-.085,-.030),(.080,.080,.080)),.05);d=smin(d,S.cap(x,(0,.075,.095),(0,.142,-.030),.010,.010),.040);d=smin(d,S.cap(x,(0,.142,-.030),(0,.060,-.142),.010,.012),.035);d=smin(d,S.cap(x,(.040,-.130,-.100),(.0,-.128,-.128),.020,.020),.05);return np.maximum(np.maximum(d,-d-.007),-.150-P[...,1])
-MC=sdf(crane,(-.13,-.16,-.18),(.13,.18,.13),.0050,.34);head(MC,'acier',1,28)
-def masque(P):
-    x=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1);d=S.ell(x,(0,.002,.004),(.101,.110,.114));d=smin(d,S.cap(x,(0,.060,.090),(0,-.040,.140),.012,.014),.040);d=smin(d,S.cap(x,(0,-.040,.140),(0,-.135,.098),.014,.012),.036)
-    d=smin(d,S.cap(x,(.018,.032,.124),(.088,.062,.052),.011,.009),.016)          # arcades : elles descendent vers le nez
-    d=smin(d,S.cap(x,(.060,-.020,.086),(.020,-.112,.098),.012,.008),.022)          # joues creusées
-    d=np.maximum(d,-d-.0062);d=smax(d,-S.cap(x*A([1,1,0]),(.010,.0055,0),(.082,.0360,0),.0050,.0088)-.05*(P[...,2]<.0),.0015)
-    return np.maximum(np.maximum(d,-(P[...,2]+.004+.35*np.clip(-.02-x[...,1],0,.2))),np.maximum(x[...,1]-.074,-.152-x[...,1]))
-MV=sdf(masque,(-.12,-.165,-.03),(.12,.09,.18),.0032,.30);head(MV,'acier',1,26);on=surface_(MV)
-head(sdf(lambda P:S.ell(P,(0,-.004,-.004),(.086,.104,.094)),(-.11,-.13,-.12),(.11,.12,.11),.012,.6),'noir')
-MS=surface_(sdf(lambda P:masque(P)*0+S.ell(np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1),(0,.002,.004),(.101,.110,.114)),(-.12,-.13,-.13),(.12,.13,.14),.006,.6))
-for s in(1,-1): # braise au fond de la fente
-    q=[]
-    for x in np.linspace(.018,.066,12):
-        try:q.append(MS(s*x,.0075+.0305*(x-.010)/.072,-.0075))
-        except TypeError:pass
-    if len(q)>3:head(sweep(q,.0034*np.sin(np.linspace(.35,2.6,len(q))),.0030,6,up=(0,1,0)),'lueur',1,80)
-    for k in range(6):
-        q=[]
-        for v in np.linspace(0,1,8):
-            try:q.append(on(s*(.020+.0118*k-.007*v),-.036-.0035*k-(.062-.0055*k)*v,.0004))
-            except TypeError:pass
-        if len(q)>3:q=[A(p) for p in gaussian_filter(A(q),(2.2,0),mode='nearest')+(A(q)-gaussian_filter(A(q),(2.2,0),mode='nearest')).mean(0)]
-        if len(q)>3:head(sweep(q,.0024*np.sin(np.linspace(.3,2.84,len(q))),.0012,5,up=(1,0,0)),'noir',1,80);head(sweep([p+A([s*.0036,0,-.0004]) for p in q],.0011,n=4,up=(1,0,0)),'acier',1,80)
-    q=[]
-    for x in np.linspace(.004,.090,16):
-        try:q.append(on(s*x,.0155+.42*x*1.02,.0012))
-        except TypeError:pass
-    if len(q)>3:head(sweep(q,.0026,n=6,up=(0,1,0)),'or',1,70)
-q=[]
-for y in np.linspace(-.146,.070,30):
-    try:q.append(on(0,y,.0010))
-    except TypeError:pass
-head(sweep(q,.0042,.0030,6,up=(1,0,0)),'acier',1,50)
-q=[A([math.sin(a)*.0985,-.146-.004*math.cos(a),math.cos(a)*(.106 if math.cos(a)<0 else .098)-.018*(math.cos(a)<0)]) for a in np.linspace(0,2*math.pi,49)];head(sweep(q,.0050,n=6),'or',1,70)
-# couronne : bandeau et sept lames couchées vers l'arrière
-ban=lambda a,e=0.:A([math.sin(a)*(.0985+e),.066+.016*math.cos(a),-.012+math.cos(a)*(.119+e)])
-V,F=strap([ban(a,.004) for a in np.linspace(-math.pi,math.pi,61)],.022,.007,A([[math.sin(a),0,math.cos(a)] for a in np.linspace(-math.pi,math.pi,61)]));head((V,F),'or',1,50)
-for a in np.linspace(-math.pi,math.pi,41)[:-1]:p=ban(a,.009);v,f_=ball(.0028,6,5);head((v+p,f_),'or',1,80)
-for i,(dg,hh,w) in enumerate(((0,.155,.021),(27,.125,.018),(-27,.125,.018),(56,.102,.016),(-56,.102,.016),(88,.084,.014),(-88,.084,.014),(122,.066,.012),(-122,.066,.012))):
-    a=math.radians(dg);p=ban(a,.003);n=A([math.sin(a),0,math.cos(a)]);t=np.linspace(0,1,12);Q=[p+A([0,hh*u,0])+n*(.010*math.sin(u*2.4)-.030*u*u)+A([0,0,-.050*u*u*math.cos(a)*(1 if math.cos(a)>0 else .3)]) for u in t];head(sweep(Q,w*(1-t**1.7)*(.78+.35*np.sin(np.minimum(1,t*2.6)*math.pi))+.0004,.0042*(1-t)+.0008,4,up=n,shape=None),'acier',1,20)
+# ---- heaume : grand casque fermé à étrave, plaques franches, fente en V sous une visière qui surplombe, croix de laiton rivée
+zc_=-.012;rad=math.radians
+def prof(T,y):return float(np.interp(y,T[0],T[1]))
+AY=([-.170,-.150,-.105,-.05,.0,.035,.070,.105,.135,.158,.174],[.080,.072,.080,.0905,.0965,.099,.098,.090,.073,.049,.004])   # demi-largeur
+FY=([-.170,-.150,-.105,-.05,-.01,.035,.070,.105,.135,.158,.174],[.106,.116,.150,.176,.164,.141,.132,.116,.090,.054,.004])   # étrave
+BY=([-.170,-.150,-.105,-.05,.0,.035,.070,.105,.135,.158,.174],[.100,.092,.098,.108,.117,.122,.123,.115,.094,.062,.004])    # nuque
+KY=([-.170,-.105,-.03,.035,.10,.174],[.16,.32,.38,.27,.14,0])                                                              # tranchant de l'étrave
+def cas(d,y,e=0.):
+    a=rad(d);sa,ca=math.sin(a),math.cos(a);w=prof(AY,y);f=prof(FY,y)if ca>0 else prof(BY,y);pl=prof(KY,y)*abs(math.sin(2*a))if ca>0 else .05*abs(math.sin(2*a));r=1-pl*.62
+    z=zc_-.034*max(0,y-.05)/.12;y=y-.030*max(0,ca)**5*float(1-ss(-.17,-.11,y));return A([sa*(w+e)*(1-pl*.10),y,z+ca*(f+e)*r])
+def cn(d,y):h=.004;return nz(np.cross(cas(d+2,y)-cas(d-2,y),cas(d,y+h)-cas(d,y-h))*-1.)
+fente=lambda d:-.0010+.036*min(1,abs(d)/64.)**.95      # axe de la fente : un V tendu, qui remonte aux tempes
+ouv=lambda d:.0072*float(1-ss(50,63,abs(d)))*(1-.30*float(1-ss(0,9,abs(d))))
+TH=np.unique(np.r_[np.linspace(-180,-60,31),np.linspace(-60,60,61),np.linspace(60,180,31)])
+def plaque(f,us,vs,mat='acier',ep=.0045,cr=26,c=1.,ferme=False,b_=.0012):
+    V=A([f(u,v) for u in us for v in vs]);m=len(vs);F=[(i*m+q,(i+1)*m+q,(i+1)*m+q+1,i*m+q+1) for i in range(len(us)-1) for q in range(m-1)]
+    if ferme:V,F=weld(V,F)
+    V,F=bl(V,F,[sol(ep)]+([bev(b_,1)] if b_ else []));head((V,F),mat,c,cr)
+# le bas : mentonnière à étrave ; son bord haut est le dessous de la fente
+plaque(lambda d,v:cas(d,-.150+(fente(d)-ouv(d)+.150)*v),TH,np.linspace(0,1,15),ferme=True)
+# le timbre : il coiffe la mentonnière, en surplomb au-dessus de la fente
+plaque(lambda d,v:cas(d,(fente(d)+ouv(d))+(.1735-fente(d)-ouv(d))*v**.92,.0050+(.0125-.0035*abs(d)/60)*float(1-ss(0,.16,v))*float(1-ss(52,84,abs(d)))),TH,np.linspace(0,1,19),ferme=True)
+# base évasée et colletin
+plaque(lambda d,v:cas(d,-.146-.024*v,.003+.013*v*v),TH[::2],np.linspace(0,1,5),ferme=True)
+# couvre-nuque articulé : quatre lames qui filent vers l'arrière
+for k in range(4):plaque(lambda u,v,k=k:cas(180+u*(78-5*k),-.030-.030*k-.036*v,.007+.0055*k+.010*v+.020*v*k/3.*math.cos(rad(u*70))),np.linspace(-1,1,25),np.linspace(0,1,4),c=.92)
+# dedans : la nuit, et la braise au fond de la fente
+head(sdf(lambda P:S.ell(P,(0,.0,-.008),(.084,.120,.108)),(-.11,-.14,-.13),(.11,.14,.12),.012,.6),'noir')
+for s in(1,-1):
+    q=[cas(s*d,fente(d)-.0005,-.0075) for d in np.linspace(7,47,14)];head(sweep(q,.0038*np.sin(np.linspace(.35,2.75,14)),.0030,6,up=(0,1,0)),'lueur',1,80)
+# arête du timbre : une lame basse, du front à la nuque
+q=[cas(0,y,.004) for y in np.linspace(.060,.172,14)]+[cas(180,y,.004) for y in np.linspace(.168,-.020,18)];n_=[A([0,.35,1])]*3+[None]*(len(q)-6)+[A([0,.2,-1])]*3
+t=np.linspace(0,1,len(q));V=[];F=[]
+for i,p in enumerate(q):
+    o=nz(p-A([0,.015,-.030]));hh=.0165*math.sin(min(1,t[i]*3.2)*math.pi/2)*(1-float(ss(.72,1,t[i])))+.0015;ta=nz(q[min(i+1,len(q)-1)]-q[max(i-1,0)]);V+=[p-o*.004+A([.0062,0,0]),p+o*hh*.55+A([.0036,0,0]),p+o*hh,p+o*hh*.55-A([.0036,0,0]),p-o*.004-A([.0062,0,0])]
+for i in range(len(q)-1):
+    for j in range(4):F.append((i*5+j,i*5+j+1,(i+1)*5+j+1,(i+1)*5+j))
+head((A(V),F),'acier',1,20)
+# la croix : bande d'étrave et bandes sous la fente, laiton rivé
+def bande(P,N,w,mat='or',t=.0036):V,F=strap(P,w,t,A(N));head((V,F),mat,1,34)
+ys=np.linspace(-.146,fente(0)-ouv(0)-.002,20)
+for s in(1,-1):bande([cas(s*2.6,y,.0066) for y in ys],[cn(s*4,y) for y in ys],.0125)
+head(sweep([cas(0,y,.0085) for y in ys],.0030,.0042,6,up=(1,0,0)),'or',1,50)
+for s in(1,-1):
+    D_=np.linspace(3,74,26);bande([cas(s*d,fente(d)-ouv(d)-.0066,.0062) for d in D_],[cn(s*d,fente(d)) for d in D_],.0088)
+    for d in(12,26,40,54,68):v,f_=ball(.0027,6,5);head((v+cas(s*d,fente(d)-ouv(d)-.0066,.0086),f_),'or',1,80)
+    for y in(-.128,-.098,-.068,-.038):v,f_=ball(.0026,6,5);head((v+cas(s*5.0,y,.0088),f_),'or',1,80)
+    # pivot de la visière : rosace à huit pans
+    p=cas(s*88,.026,.010);nr=nz(A([s,.04,.06]));v,f_=lathe([(.026,-.007),(.026,.0),(.021,.0045),(.013,.0055),(.010,.010),(.0015,.012)],8);head((place(v,p,y=nr),f_),'or',1,18)
+    # évents : cinq fentes obliques, de plus en plus courtes
+    for k in range(5):
+        d0=16+9.*k;y0=-.034-.0010*k;y1=-.112+.0100*k;q=[cas(s*(d0-5.5*v),y0+(y1-y0)*v,.0030) for v in np.linspace(0,1,9)];q=[p_+cn(s*d0,(y0+y1)/2)*.0030 for p_ in q];head(sweep(q,.0056*np.sin(np.linspace(.4,2.74,9))**.5,.0030,5,up=(1,0,0)),'noir',1,80);head(sweep([p_+A([s*.0068,0,-.0026]) for p_ in q],.0022,n=4,up=(1,0,0)),'acier',1,80)
+# bourrelet de surplomb, ourlet de laiton au bord de la visière et à la base
+D_=np.linspace(-82,82,61);head(sweep([cas(d,fente(d)+ouv(d)+.0006,.0225-.0035*min(1,abs(d)/60)-.0115*float(ss(52,84,abs(d)))) for d in D_],.0026,n=6),'or',1,60)
+head(sweep([cas(d,-.169,.0165) for d in np.linspace(-180,180,73)],.0040,n=6),'or',1,60)
+# cercle royal : bas, serré, sept pointes courtes posées à plat sur l'acier
+cy=lambda d:.063+.012*math.cos(rad(d));D_=np.linspace(-180,180,73);bande([cas(d,cy(d),.0092) for d in D_],[cn(d,cy(d))*A([1,.4,1]) for d in D_],.0135,t=.0042)
+for d,h_,w in((0,.108,.0185),(24,.066,.0135),(-24,.066,.0135),(48,.056,.0125),(-48,.056,.0125),(74,.044,.0110),(-74,.044,.0110),(104,.034,.0100),(-104,.034,.0100)):
+    t=np.linspace(0,1,9);q=[cas(d,cy(d),.0125)+A([0,h_*u,0])-nz(A([math.sin(rad(d)),0,math.cos(rad(d))]))*h_*(.10*u+.42*u*u) for u in t];head(sweep(q,w*(1-t**1.25)*(.75+.45*np.sin(np.minimum(1,t*2.2)*math.pi))+.0004,.0028*(1-t)+.0006,4,up=cn(d,cy(d))),'or',1,20)
+v,f_=lathe([(.0085,-.003),(.0085,.002),(.004,.0055),(.0004,.0065)],8);head((place(v,cas(0,cy(0),.0125),y=(0,.1,1)),f_),'rune',1,20)
 # crinière noire et pourpre, qui jaillit derrière la couronne
 ct=H([0,.120,-.095]);ex=os_armes(b,.033,.03)+robe_os(yb,.62,ZC-RZ)+[('crin1','head',ct),('crin2','crin1',ct+A([0,-.14,-.13]))]
-for i in range(95):
-    a=R1.uniform(0,6.28);sp=R1.uniform(0,1)**.6;Lc=R1.uniform(.42,.66);q=[]
-    for v in np.linspace(0,1,12):q.append(A([math.cos(a)*(.004+.050*sp*math.sin(min(1,v*1.6)*1.6))+.018*math.sin(v*5+a)*v,.128+.030*math.sin(min(1,v*4)*3.14)-Lc*v**1.45,-.080-.115*math.sin(min(1,v*1.4)*1.57)-.045*v+math.sin(a)*(.004+.026*sp*math.sin(v*2.2))]))
-    t=np.linspace(0,1,12);w=R1.uniform(.0060,.0105)*(1-t**2.6)*np.minimum(1,t*6+.4)+.0004;V,F=sweep(H(q),w,w*.5,4,up=(0,1,.2));b.add(V,F,'crin_p' if i%4==0 else 'crin',lambda P,W,ix:(W.__setitem__((slice(None),ix['crin1']),ss(ct[1]-.26,ct[1]-.06,P[:,1])+1e-3),W.__setitem__((slice(None),ix['crin2']),1-ss(ct[1]-.26,ct[1]-.06,P[:,1]))),.7+.35*R1.rand(),80)
+for i in range(120):
+    a=R1.uniform(0,6.28);sp=R1.uniform(0,1)**.6;Lc=R1.uniform(.50,.80);k0=R1.uniform(0,1);q=[]
+    for v in np.linspace(0,1,14):
+        u_=min(1,v*3.4);q.append(A([math.cos(a)*(.003+.046*sp*math.sin(min(1,v*1.5)*1.6))+.022*math.sin(v*5+a)*v,.170-.050*(1-k0)**3-.014*k0*k0+(.050+.070*(1-(2*k0-1)**2)**.5-.02*k0)*math.sin(u_*1.9)-Lc*max(0,v-.12)**1.35,.022-.112*k0-.175*math.sin(min(1,v*1.5)*1.57)*(1-.35*k0)-.055*v+math.sin(a)*(.003+.026*sp*math.sin(v*2.2))]))
+    t=np.linspace(0,1,14);w=R1.uniform(.0062,.0110)*(1-t**2.6)*np.minimum(1,t*6+.4)+.0004;V,F=sweep(H(q),w,w*.5,4,up=(0,1,.2));b.add(V,F,'crin_p' if i%5<3 else 'crin',lambda P,W,ix:(W.__setitem__((slice(None),ix['crin1']),ss(ct[1]-.26,ct[1]-.06,P[:,1])+1e-3),W.__setitem__((slice(None),ix['crin2']),1-ss(ct[1]-.26,ct[1]-.06,P[:,1]))),.7+.35*R1.rand(),80)
 # ---- la cape : lourde, à grands plis, jusqu'au sol, bord en lambeaux ; noire dehors, pourpre dedans
 nx,ny=96,44;yT=yn+.030;yF=.035;ZB=ZC-RZ-.05;yc=(yn-.01,yS-.20,yb-.42)
 def cp(u,t,e=0.):

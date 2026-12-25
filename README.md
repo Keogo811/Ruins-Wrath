@@ -129,9 +129,26 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
 | Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
-| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver |
+| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute |
 
 La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arène.
+
+## Civils (prototype)
+
+Vagues 1, 4, 5, 7, 9 et 18. Ils fuient, se cachent, se figent. Les statues les chassent et les changent en pierre. Quand la phalange est là, elle se place entre eux et le danger.
+
+- **Brother** et **Rogue Cuman** peuvent les abattre : la fureur et la peur montent, mais ceux qui les gardent chargent.
+- **Red Kitsune** ne les blesse jamais. La phalange se bat alors à ses côtés.
+
+## Duels
+
+| Adversaire | Tempérament |
+|---|---|
+| Brother | Colle, encaisse, tire à bout portant et en avançant |
+| Red Kitsune | Glisse autour du joueur ou par-dessus, frappe de flanc et dans le dos, repart |
+| Rogue Cuman | Pare presque tout, feinte, sème des grenades à mèche (une balle les fait sauter), se moque, fait semblant de fléchir. Le frapper pendant qu'il nargue déclenche une riposte rouge |
+
+Tous parent une partie des balles ; Red Kitsune et le Cuman en renvoient. Chaque combattant a ses attaques imparables, les mêmes pour le joueur (les deux clics, un cran de fureur) et pour l'ordinateur.
 
 ## Décors de l'arène
 
@@ -157,7 +174,12 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/parcours.js` | Course sur les murs, montée, rétablissement, escalade des géants |
 | `src/ennemi.js` | Base commune des ennemis, peur et fuite, statues et colosse |
 | `src/mobs.js` | Danseuse, soldat, golem |
-| `src/champion.js` | Le Champion : gestes, garde, enchaînements |
+| `src/champion.js` | Le Champion : garde, enchaînements, vies |
+| `src/gestes.js` | Écrire un coup par le poids, les appuis et la lame ; poignets, regard et pieds posés se déduisent |
+| `src/champion-gestes.js` | Les coups du Champion |
+| `src/imparables.js` | Les attaques imparables de chaque combattant |
+| `src/morgue.js`, `src/pieges.js` | Les provocations et les grenades du Cuman |
+| `src/civils.js` | Les civils, et les statues qui les chassent |
 | `src/rival.js` | L'adversaire des duels : un combattant jouable mené par l'ordinateur, avec ses propres enchaînements, tirs, esquives et parades. Son tempérament se règle dans `CARAC` |
 | `src/percer.js` | Ce que la caméra traverse, ou qui cache le combattant, s'efface en trame |
 | `src/ombre.js` | Les ombres : ruses, cachettes, dessin gribouillé |

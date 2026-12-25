@@ -1,6 +1,6 @@
 # bd.py moi contre dif reussite [img] : duel contre un autre combattant, joué par le joueur simulé
 from essai import *
-a,b,dif,ref=sys.argv[1:5];im=len(sys.argv)>5
+a,b,dif,ref=sys.argv[1:5];im=len(sys.argv)>5 and sys.argv[5]!=''
 with sync_playwright() as p:
     g=ouvrir(p,a,860,484);E=g.evaluate;g.add_style_tag(content='#pause{display:none!important}')
     E("async([a,b,d])=>{G.difficulte(d);await G.choisir(a,b);window.R=G.troupe.x[0]}",[a,b,dif])
@@ -14,4 +14,4 @@ with sync_playwright() as p:
         for i in range(40):E('joue(%s)'%(sys.argv[7] if len(sys.argv)>7 else '.45'));E('G.rendre()');R.append(vue(g,E("R.etat+' '+(R.run?.clip.titre||'')")))
         planche([q for q in R[8:]],4,f'out/bd_{a}_{b}.jpg')
     else:E('joue(120)')
-    J=E('JR');print('\n'.join(J[:int(sys.argv[6]) if len(sys.argv)>6 else 60]));print(a,'contre',b,dif,E('JSON.stringify(ST)'),'fin',[x for x in J if 'mort' in x][:2],'bilan',E('JSON.stringify(G.bilan())'),'faux',E('nan'),g.err)
+    J=E('JR');print('\n'.join(J[:int(sys.argv[6]) if len(sys.argv)>6 else 60]));print('pièges',E('R.pieges?.n'));print(a,'contre',b,dif,E('JSON.stringify(ST)'),'fin',[x for x in J if 'mort' in x][:2],'bilan',E('JSON.stringify(G.bilan())'),'faux',E('nan'),g.err)
