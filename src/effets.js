@@ -37,6 +37,8 @@ export function effets(s,cam,m){
   entaille(){const n=22,p=[],ix=[];for(let i=0;i<=n;i++){const u=i/n*2-1,a=u*1.25,e=.010*(1-u*u)**.7+.0006,x=Math.sin(a)*.176,z=Math.cos(a)*.142+.012;for(const q of[-e,e])p.push(x,q,z);if(i<n)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);const o=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide,color:'#fff'}));o.t=9;return o},
   miroir(p,dir,cap){const o=MI[im++%3];o.t=0;o.visible=true;o.position.copy(p);o.position.y-=.015;const n=V(0,1,0);if(dir)n.addScaledVector(dir,.38).normalize();o.quaternion.setFromUnitVectors(V(0,1,0),n);o.rotateY(cap+al(-.2,.2));o.material.uniforms.gr.value=al(0,9)},
   souffle(p){const e=ON[io++%5];e.position.copy(p);e.t=0;e.g=.30;e.d=.16;for(let i=0;i<5;i++){const m=PO[ip++%60],a=al(0,6.28);m.position.copy(p).add(V(Math.cos(a)*.12,0,Math.sin(a)*.12));m.t=.12;m.g=.05;m.v.set(Math.cos(a)*1.3,-1.1,Math.sin(a)*1.3)}},
+  /** Même matière, pour un maillage sans squelette. */
+  neuve(x){const b=r.matieres.get(x);return b&&PI?PI.mat(b.clone()):null},
   /** Prépare les moitiés de statue : mêmes matières, coupées par un plan. */
   pierre(L,clone,mat){PI={clone,mat};for(const st of L){const c=clone(st.x);c.traverse(o=>{if(o.isMesh){o.material=mat(st.brut[o.name].clone());o.material.side=T.DoubleSide;o.material.clippingPlanes=[new T.Plane(V(0,1,0),50)]}});c.position.y=-40;s.add(c)}},
   /** Tranche la statue : deux moitiés glissent l'une sur l'autre, puis éclatent. */

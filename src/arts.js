@@ -1,6 +1,6 @@
 // Le vocabulaire de chaque combattant et ses chorégraphies : dix enchaînements, dix contres, dix exécutions chacun.
 // Technique : d distance à l'impact · a pied qui avance · l lame · u une main · k [durée, pose, impact] · impact [type, zone, sens, force, réaction, recul]
-import{composer}from'./choregraphe.js';import{CLIPS,COUPS}from'./mouvements.js';import{DUELS}from'./duels.js';import{JUSTE}from'./justesse.js';
+import{composer}from'./choregraphe.js';import{CLIPS,COUPS}from'./mouvements.js';import{DUELS}from'./duels.js';import{JUSTE}from'./justesse.js';import{brutales,partager,SCENES}from'./brutal.js';
 const G1=[-1,.2,0],D1=[1,.2,0],AV=[0,1,0],BAS=[0,-1,0];
 // ================================================================ BROTHER — couteau à gauche, pistolet à droite
 const couAv=[[0,-.86,.5],[0,.5,.86]],pic=[[0,.95,.25],[0,.25,-.97]],arme=[[-.12,.02,1],[0,1,0]];
@@ -116,13 +116,14 @@ const cC=[['Botte, gifle, sabre',['botte','gifle','sabre_d','taille']],['Danse d
 C.gifle_r={...C.poing,d:1.04,k:[[.085,{b:[2,18,0],t:[0,22,0],ml:[.64,.10,.20],ol:[[.5,.1,.85],[0,1,0]],el:[.9,-.2,-.2],c:[0,-.08,.04]}],[.05,{b:[0,-6,0],t:[0,-8,0],ml:[-.02,.18,.90],ol:[[.2,.1,1],[-.9,.3,.1]],el:[.9,-.2,0],c:[0,-.08,.12]},['coup','tete',D1,1.2,'tete_d',.03]],[.08,{b:[-2,-20,0],t:[-4,-26,0],ml:[-.52,.12,.50],ol:[[-.7,.1,.7],[-.3,.9,.2]],c:[0,-.07,.10]}]]};
 C.botte_k={...C.botte,k:C.botte.k.map((k,i)=>i==1?[k[0],k[1],['gros','torse',AV,1.8,'renverse',.45]]:k)};
 // ================================================================ répertoire : la première entrée de chaque liste est la chorégraphie d'origine
-export const TECHNIQUES={brother:B,kitsune:K,cuman:C};
+export const TECHNIQUES={brother:B,kitsune:K,cuman:C};brutales(TECHNIQUES);partager(TECHNIQUES);
+for(const[n,L]of[['brother',eB],['kitsune',eK],['cuman',eC]])L.push(...SCENES[n].exec);
 const faire=(n,lib,L,genre)=>L.map(([titre,S,o],i)=>composer(n,lib,S,{genre,titre,j:JUSTE[n]?.[genre]?.[i],...o}));
 // ce qui frappe : lame par défaut pour les techniques l, sinon la partie du corps
 const ARMES={'brother':{'p_crosse':'mainR','p_saisie':'mainR','crosse':'mainR','crosse_rev':'mainR','coude':'coude','epaule':'ep','botte':'piedR','botte_k':'piedR','genou':'genou','tir_ventre':'tir','tir_double':'tir','tir_tete':'tir','balayette':'piedR','casse_genou':'piedR','front':'tete','empoigne':'mainL','projette':'mainL','talon':'piedR','tir_sol':'tir'},'kitsune':{'pommeau':'mainR','pied':'piedR','pied_k':'piedR','tir_grace':'tir'},'cuman':{'p_balaie':'mainL','p_pied':'piedR','botte':'piedR','botte_k':'piedR','poing':'mainL','crochet':'mainL','gifle':'mainL','gifle_r':'mainL','garde_poing':'mainR','tete':'tete','genou':'genou','haut':'piedR','retourne':'piedR','hache':'piedR','fauche':'piedR','chasse':'piedR','nuque':'mainL','jette':'mainL','pied_poitrine':'piedR','tir_sol':'tir'}};
-for(const n in TECHNIQUES)for(const k in TECHNIQUES[n]){const x=TECHNIQUES[n][k];x.w=x.l?'lame':ARMES[n][k]||(k.startsWith('p_')?'lame':'mainL');x.main=x.w=='lame'?(n=='brother'?'ml':'mr'):x.w=='tir'?(n=='brother'?'mr':'ml'):{mainL:'ml',mainR:'mr',coude:'mr',piedR:'pr',genou:'pr'}[x.w]}
-export const LISTES={brother:{combo:cB,contre:kB,exec:eB},kitsune:{combo:cK,contre:kK,exec:eK},cuman:{combo:cC,contre:kC,exec:eC}};
-const rep=(n,lib,c,k,e,t)=>{const o=CLIPS[n].combo;o.titre=t[0];o.seg=COUPS[n];o.orig=1;DUELS[n].contre.titre=t[1];CLIPS[n].exec.titre=t[2];return{combo:[o,...faire(n,lib,c,'combo')],contre:[DUELS[n].contre,...faire(n,lib,k,'contre')],exec:[CLIPS[n].exec,...faire(n,lib,e,'exec')]}};
+for(const n in TECHNIQUES)for(const k in TECHNIQUES[n]){const x=TECHNIQUES[n][k];x.w=x.w||(x.l?'lame':ARMES[n][k]||(k.startsWith('p_')?'lame':'mainL'));x.main=x.w=='lame'?(n=='brother'?'ml':'mr'):x.w=='tir'?(n=='brother'?'mr':'ml'):{mainL:'ml',mainR:'mr',coude:'mr',piedR:'pr',genou:'pr',tete:null}[x.w]}
+export const LISTES={brother:{combo:cB,contre:kB,exec:eB},kitsune:{combo:cK,contre:kK,exec:eK},cuman:{combo:cC,contre:kC,exec:eC}};for(const n in LISTES)for(const q of['ecu','maree'])LISTES[n][q]=SCENES[n][q];
+const rep=(n,lib,c,k,e,t)=>{const o=CLIPS[n].combo;o.titre=t[0];o.seg=COUPS[n];o.orig=1;DUELS[n].contre.titre=t[1];CLIPS[n].exec.titre=t[2];return{combo:[o,...faire(n,lib,c,'combo')],contre:[DUELS[n].contre,...faire(n,lib,k,'contre')],exec:[CLIPS[n].exec,...faire(n,lib,e,'exec')],ecu:faire(n,lib,SCENES[n].ecu,'exec'),maree:faire(n,lib,SCENES[n].maree,'exec')}};
 export const ARTS={brother:rep('brother',B,cB,kB,eB,['Acharnement','Sous le menton','Cloué au sol']),kitsune:rep('kitsune',K,cK,kK,eK,['Quatre saisons','Au travers','Un seul trait']),cuman:rep('cuman',C,cC,kC,eC,['Encore !','Front et sabre','Non, non'])};
 /** Tirage sans répétition : chaque chorégraphie passe avant qu'une autre ne revienne. */
 export class Tirage{constructor(L){this.L=L;this.s=[];this.der=null}

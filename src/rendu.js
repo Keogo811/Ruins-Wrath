@@ -46,7 +46,7 @@ const TON=new Map();
 export function jeuMat(m){if(TON.has(m))return TON.get(m);const u=m.userData,k=u.k;let o;
  if(u.lueur||m.emissive.r+m.emissive.g>0)o=new T.MeshBasicMaterial({color:new T.Color(1.5,.045,.03)});
  else{const c=m.color.clone(),l=c.r*.3+c.g*.59+c.b*.11,g=l<.03?1.22:1.25;c.multiplyScalar(g).addScalar(.003);if(l>.6)c.set('#ffffff').lerp(m.color,.25);
-  o=new T.MeshToonMaterial({color:c,vertexColors:true,gradientMap:l>.45?GC:GR,side:m.side});if(k=='poil'&&l>.6){o.emissive.set('#d9dde8');o.emissiveIntensity=.34}const metal=m.metalness>.3||k=='laque'||k=='gomme',us=k=='metal';
+  o=new T.MeshToonMaterial({color:c,vertexColors:true,gradientMap:l>.45?GC:GR,side:m.side});if(k=='poil'&&l>.6){o.emissive.set('#d9dde8');o.emissiveIntensity=.34}const poli=k=='poli',metal=!poli&&(m.metalness>.3||k=='laque'||k=='gomme'),us=k=='metal';
   o.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float _wear;varying float vW;varying vec3 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=_wear;vQ=position;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vW;varying vec3 vQ;'+N).replace('#include <color_fragment>',`#include <color_fragment>
     {float a=dot(vColor.rgb,vec3(.333));vec3 q=vQ;diffuseColor.rgb/=max(vColor.rgb,vec3(.02));diffuseColor.rgb*=mix(${k=='poil'&&l>.6?'.80':'.42'},1.,smoothstep(.34,.40,a)*.45+smoothstep(.60,.66,a)*.55);
@@ -54,6 +54,7 @@ export function jeuMat(m){if(TON.has(m))return TON.get(m);const u=m.userData,k=u
     ${k=='tissu'?'diffuseColor.rgb*=1.-.16*step(.56,f3(q*vec3(20.,9.,20.)));':''}${k=='poil'||k=='fourrure'?'diffuseColor.rgb*=1.-.13*step(.55,n3(q*vec3(170.,5.,170.)));':''}
     ${k=='maille'?'vec2 g=vec2(atan(q.x,q.z-.055)*17.,q.y*92.);g.x+=.5*floor(mod(g.y,2.));vec2 o2=fract(g)-.5;float dd=length(o2);diffuseColor.rgb*=mix(.34,1.25,step(.24,dd)*step(dd,.46));':''}}`)
     .replace('#include <opaque_fragment>',`{vec3 nn=normalize(normal),vv=normalize(vViewPosition);float r=1.-max(dot(nn,vv),0.);vec3 ll=normalize(vec3(-.55,.5,-.35));outgoingLight+=diffuseColor.rgb*.75*step(.66,r)*step(.25,dot(nn,ll));
+    ${poli?`vec3 n2=normalize(nn+(vec3(n3(vQ*26.),n3(vQ*26.+9.),n3(vQ*26.+17.))-.5)*.16);vec3 rr=inverseTransformDirection(reflect(-vv,n2),viewMatrix);float y=rr.y+.10*rr.x,ao=dot(vColor.rgb,vec3(.333));vec3 b=diffuseColor.rgb;vec3 re=mix(b*.46+vec3(.012,.010,.012),b*.16,step(-.22,y));re=mix(re,b*.74,step(.06,y));re=mix(re,b*1.5+.035,step(.42,y));re=mix(re,b*2.6+.26,step(.93,y));re*=mix(.40,1.,smoothstep(.30,.52,ao));float ec=step(.84,vW+n3(vQ*60.)*.10);re=mix(re,b*2.2+.12,ec*.9);float ra=step(.80,n3(vQ*vec3(24.,210.,24.)))*step(.60,n3(vQ*7.+3.));re=mix(re,re*1.5+.02,ra*.6);outgoingLight=mix(outgoingLight*.55,re,.80)*mix(.62,1.,step(.10,dot(outgoingLight,vec3(.333))/max(.02,dot(b,vec3(.333)))-.35));`:''}
     ${metal?'float sp=max(dot(nn,normalize(vv+normalize(vec3(.35,.75,.55)))),0.);outgoingLight+=(diffuseColor.rgb*.8+.06)*step('+(k=='laque'?'.985':'.972')+',sp);':''}}
-    #include <opaque_fragment>`)};o.customProgramCacheKey=()=>'j'+k+metal}
+    #include <opaque_fragment>`)};o.customProgramCacheKey=()=>'j'+k+metal+(l>.6)}
  TON.set(m,o);return o}

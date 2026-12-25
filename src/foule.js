@@ -33,7 +33,7 @@ export class Pantin{
  os(k,o=V()){return o.set(this.pos.x,this.pos.y+(HOS[k]??1.2)*this.ech*(this.etat=='terre'?.6:1),this.pos.z)}centre(o=V()){return this.os('spine03',o)}a(y,o=V()){return o.set(this.pos.x,Math.max(.25,Math.min(y,1.55)),this.pos.z)}
  avant(o=V()){return o.set(Math.sin(this.cap),0,Math.cos(this.cap))}tourner(a,v,dt){this.cap+=angle(this.cap,a)*(1-Math.exp(-v*dt))}
  lache(){}surprendre(){}saisir(){}passer(){}afficher(){}esquiver(){return false}lame(){return null}
- naitre(x,z,cap=0){this.pos.set(x,0,z);this.vit.set(0,0,0);this.cap=cap;this.ech=al(.97,1.05);this.vivant=true;this.g.visible=false;this.scene=null;this.etat='fuit';this.peur=0;this.reste=0;this.pv=10;this.t=al(0,3);this.ph=Math.random();this.naissance=9;this.absente=false;this.rang=null;this.arme=false;this.pvb=0;this.chef=null;this.mere=null;this.tf=0;this.af=cap;this.rot=0;this.trem=0;this.tours=0;this.seul=null;this.pose=null;this.sonne=0;this.aarmer=0;this.pietine=0;this.casq=false;this.casse=false;return this}
+ naitre(x,z,cap=0){this.hoplite=false;this.pos.set(x,0,z);this.vit.set(0,0,0);this.cap=cap;this.ech=al(.97,1.05);this.vivant=true;this.g.visible=false;this.scene=null;this.etat='fuit';this.peur=0;this.reste=0;this.pv=10;this.t=al(0,3);this.ph=Math.random();this.naissance=9;this.absente=false;this.rang=null;this.arme=false;this.pvb=0;this.chef=null;this.mere=null;this.tf=0;this.af=cap;this.rot=0;this.trem=0;this.tours=0;this.seul=null;this.pose=null;this.sonne=0;this.aarmer=0;this.pietine=0;this.casq=false;this.casse=false;return this}
  /** Un corps projeté : il vole, roule, puis se relève et s'enfuit. */
  jeter(p,v,cap){this.naitre(p.x,p.z,cap);this.pos.y=p.y;this.vit.copy(v);this.etat='tombe';this.absente=true;this.wr=al(-7,7);return this}
  paniquer(J,T_){if(!this.vivant||this.scene)return;if(this.chef){this.chef.rompre();return}this.peur=Math.max(this.peur,T_)}
@@ -58,13 +58,13 @@ export class Pantin{
  /** Parade ou contre : s'il tient encore le rang, c'est toute la ligne qui s'ouvre. */
  repondre(h,J){if(this.seul){this.seul=null;this.reste=0;this.desarmer(J);this.sonne=2;return true}if(this.etat=='rang'&&this.chef){this.chef.ouvrir(J,h);return true}return false}
  /** Pour une exécution, il cède sa place à une vraie statue, au même endroit. */
- incarner(J){const q=J.incarner(this);if(!q)return null;this.vivant=false;this.desarmer(J);this.casq=false;const c=this.chef;this.rang=null;this.chef=null;c?.perdu(this,J);return q}
+ incarner(J){const q=J.incarner(this);if(!q)return null;q.hoplite=!!this.hoplite;this.vivant=false;this.desarmer(J);this.casq=false;const c=this.chef;this.rang=null;this.chef=null;c?.perdu(this,J);return q}
 }
 /** Tout ce qui se dessine par lots : pantins, armes tombées, équipement. */
 export async function foule(J,s,n=44){const P=await chargerFoule(),lot=new Lot(s,P,n),eq=equipement(),mv=mat('#ffffff',{vertexColors:true}),arm=new Lot(s,eq,Math.max(n,60),mv),L=Array.from({length:n},()=>new Pantin()),M=new T.Matrix4(),N=new T.Matrix4(),q=new T.Quaternion(),S=V(),EP=[];
  // place des armes dans chaque pose
  const K={};for(const k in P){const o=P[k];K[k]={casque:new T.Matrix4().compose(o.t,o.q,UN),ecu:new T.Matrix4().compose(o.gauche.clone().add(V(-.03,.06,.10)),new T.Quaternion(),UN),lance:PENTE.map(r=>new T.Matrix4().compose(o.droite,r,UN))}}
- return{P,pantins:L,troupes:[],libre(){return L.find(p=>!p.vivant)},
+ return{P,eq,mv,pantins:L,troupes:[],libre(){return L.find(p=>!p.vivant)},
   /** Une arme tombe, rebondit et reste au sol un moment. */
   epave(k,p,v){if(EP.length>54)EP.shift();EP.push({k,p:p.clone(),v,q:vers(k=='lance'?V(al(-1,1),al(.2,1),al(-1,1)):V(al(-.5,.5),1,al(-.5,.5))),w:V(al(-6,6),al(-3,3),al(-6,6)),t:0,sol:0})},
   vider(){for(const p of L){p.vivant=false;p.rang=p.chef=null;p.reste=0}for(const t of this.troupes)t.fin=true;this.troupes.length=0;EP.length=0;this.dessiner(0)},

@@ -41,7 +41,24 @@ Puis ouvrir `http://localhost:8000`. Three.js 0.170 est chargé depuis jsDelivr.
 
 L'écran de pause propose un entraînement sans dégâts : parades, enchaînements et exécutions à volonté, avec le nom de chaque mouvement. Une case permet d'afficher ces noms aussi dans l'arène.
 
-Chaque combattant possède dix enchaînements, dix contres et dix exécutions, tirés au sort sans répétition.
+Chaque combattant possède dix enchaînements, dix contres et quatorze exécutions, tirés au sort sans répétition.
+
+## Exécutions brutales
+
+Quatre des quatorze exécutions démembrent, avec caméra et ralentis réglés à la main.
+
+| Brother | Red Kitsune | Rogue Cuman |
+|---|---|---|
+| Tir au pigeon | Trois pétales | But ! |
+| Coup de main | Au bout de la lame | Arrête de te frapper |
+| Échine | Sans un regard | À bout de bras |
+| Semelle | Kaishaku | Les yeux dans les yeux |
+
+- Une tête bottée ou un bouclier lancé frappe les ennemis sur sa trajectoire. Les murs l'arrêtent.
+- Un porteur de bouclier peut finir par le sien ; Kitsune, elle, rend la lance.
+- Quand il ne reste qu'un cinquième de la Marée, les ombres se jettent dans un seul corps à genoux. L'achever les emporte toutes.
+- La Grappe à genoux se fait arracher le cœur.
+- Une statue tuée sans exécution perd parfois sa tête ou un bras.
 
 Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup reçu coupe l'enchaînement. La parade renvoie les balles au tireur et fend les blocs lancés par les golems.
 

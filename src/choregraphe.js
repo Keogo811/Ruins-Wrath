@@ -9,6 +9,10 @@ export const APPUIS={
  genou:{c:[0,-.47,-.02],pl:[.17,0,.34,10,0],pr:[.15,.02,-.50,8,74]},
  genoux:{c:[0,-.60,-.06],pl:[.16,0,-.42,8,72],pr:[.16,0,-.40,8,72]},
  dos:{c:[0,-.87,-.10],b:[-80,0,0],t:[-8,0,0],h:[-14,0,0],pl:[.17,.03,.64,14,-16],pr:[.18,.02,.42,24,0],ml:[.70,-.34,.14],mr:[.66,-.40,.18]},
+ // soulevée du sol, jambes ballantes
+ pendu:{c:[0,.36,0],pl:[.13,.32,.02,16,34],pr:[.14,.38,-.10,24,44]},
+ // l'échine posée sur un genou, en travers
+ echine:{cap:90,c:[0,-.40,.0],b:[-84,0,0],t:[-26,0,0],h:[-44,0,0],pl:[.16,.10,.62,14,-10],pr:[.20,.02,.50,24,0],ml:[.62,-.10,-.40],mr:[.66,-.16,-.36]},
  ventre:{c:[0,-.88,.04],b:[84,0,0],t:[-4,0,0],h:[-24,0,0],pl:[.14,.03,-.62,6,72],pr:[.17,.03,-.56,14,72],ml:[.50,.20,.30],mr:[.62,-.10,.34]}};
 // ---------------------------------------------------------------- réactions : [au choc, une fois l'élan passé, nouvel appui]
 const R=(b,t,h,c,ml,mr)=>({b,t,h,c,ml,mr});
@@ -37,6 +41,18 @@ export const REAC={
  releve:[R([-6,0,0],[-14,0,0],[-24,0,0],[0,.02,-.04],[.12,-.10,.62],[.12,-.10,.62]),R([0,0,0],[2,0,0],[-18,0,0],[0,-.02,-.02],[.10,-.06,.62],[.10,-.06,.62]),'debout'],
  tenu:[R([0,0,0],[8,0,0],[-8,0,0],[0,-.03,-.03],[-.06,-.06,.64],[-.06,-.06,.64]),R([0,0,0],[6,0,0],[-12,0,0],[0,-.03,-.02],[-.06,-.04,.64],[-.06,-.04,.64])],
  fige:[R([0,-2,1],[2,-14,5],[-2,-10,4],[.01,0,0],null,null),R([0,-2,1],[2,-16,6],[-6,-12,4],[.01,0,0],null,null)],
+ // décapitée : le corps recule, cherche, tombe à genoux
+ decolle:[R([-8,4,0],[-26,6,4],[0,0,0],[0,.03,-.10],[.62,.24,.26],[.66,.10,.20]),R([0,0,0],[16,0,0],[0,0,0],[0,.02,-.02],[.30,-.84,.20],[.30,-.84,.20]),'genoux'],
+ decolle_debout:[R([-6,8,0],[-22,16,6],[0,0,0],[0,.02,-.06],[.60,.20,.26],[.70,.0,.10]),R([2,0,2],[10,4,4],[0,0,0],[.02,-.03,-.03],[.34,-.80,.22],[.32,-.84,.18])],
+ decolle_genoux:[R([4,0,0],[26,0,0],[0,0,0],[0,.0,-.02],[.34,-.84,.26],[.34,-.84,.26]),R([0,0,0],[10,0,0],[0,0,0],[0,.02,0],[.30,-.88,.18],[.30,-.88,.18])],
+ pend:[R([0,0,0],[-8,0,0],[-30,0,0],[0,.02,0],[-.04,.14,.50],[-.04,.14,.50]),R([0,0,0],[-4,0,0],[-22,0,0],[0,0,0],[-.04,.12,.50],[-.04,.12,.50]),'pendu'],
+ pend_mou:[R([4,0,0],[30,0,0],[26,0,0],[0,.03,.04],[.20,-.70,.50],[.20,-.70,.50]),R([4,0,0],[22,0,0],[24,0,0],[0,.0,.02],[.22,-.86,.24],[.22,-.86,.24]),'pendu'],
+ secoue_pend:[R([-6,10,8],[-14,20,14],[-30,20,16],[.03,.02,-.02],[.50,-.20,.40],[.60,-.30,.30]),R([0,4,3],[2,8,5],[-10,8,6],[.01,0,0],[.26,-.70,.34],[.30,-.76,.28])],
+ lache:[R([6,0,0],[26,0,0],[20,0,0],[0,.10,0],[.40,-.30,.50],[.40,-.30,.50]),R([4,0,0],[20,0,0],[6,0,0],[0,0,0],[.32,-.76,.38],[.32,-.76,.38]),'genoux'],
+ echine:[R([-84,0,0],[-40,0,0],[-50,0,0],[0,-.36,0],[.60,.10,-.40],[.66,.06,-.36]),null,'echine'],
+ tire_tete:[R([12,0,0],[42,0,0],[-4,0,0],[0,-.10,-.16],[.02,-.10,.62],[.02,-.10,.62]),R([10,0,0],[34,0,0],[-22,0,0],[0,-.07,-.18],[.04,-.02,.66],[.04,-.02,.66])],
+ bras_g:[R([0,-16,0],[12,-26,4],[4,-6,6],[0,-.04,.05],[.06,.0,1.0],[.40,-.50,.30]),R([0,-14,0],[10,-24,4],[-4,-6,6],[0,-.04,.05],[.06,.0,1.0],[.40,-.50,.30])],
+ bras_2:[R([0,0,0],[10,0,0],[-14,0,0],[0,-.03,.04],[.40,.06,.92],[.40,.06,.92]),R([0,0,0],[4,0,0],[-24,0,0],[0,-.03,.04],[.46,.06,.90],[.46,.06,.90])],
  choc_sol:[null,null]};
 const DEV={ // bras de la statue rejetés par la parade
  g:R([-4,26,-6],[-6,34,-12],[-10,28,-8],[-.05,-.02,-.05],[.10,.30,.72],[.86,.36,.06]),d:R([-4,-26,6],[-6,-34,12],[-10,-28,8],[.05,-.02,-.05],[.86,.36,.06],[.10,.30,.72]),
@@ -54,7 +70,7 @@ export function composer(nom,lib,S,o={}){
  const q=S.map(n=>{const x=lib[n];if(!x)throw new Error(`${nom} : technique inconnue ${n}`);return x}),K=[],EV=[],HI=[],seg=[],P=PIEDS[nom];let t=0,Z=0,cap=0,X=0,D=q[0].d+(o.genre=='contre'?.12:.34);const F={L:P.L[0][2],R:P.R[1][2]};const D0=D;
  K.push([0,{de:nom,...(nom=='kitsune'&&o.genre!='combo'?{}:{})}]);
  q.forEach((x,i)=>{const deb=t,iH=x.k.findIndex(k=>k[2]),Zc=D-x.d+(o.j?.[HI.length]?.[0]||0),av=Zc-Z,cote=x.a||(F.L>F.R?'R':'L'),z0=Z;let cum=0;const tot=x.k.slice(0,iH+1).reduce((s,k)=>s+k[0],0);
-  x.k.forEach(([dt,p0,ev],j)=>{t+=dt;cum+=dt;const p={...(j?{}:BASE[nom]),...(x.u&&!j&&nom=='kitsune'?{deux:[0],...(x.u==2?{rg:[0]}:{})}:{}),...p0};ajuste(p,x,ev?o.j?.[HI.length]:j&&x.k[j-1][2]?o.j?.[HI.length-1]:x.k[j+1]?.[2]?o.j?.[HI.length]:0,ev?1:.6);delete p.hx;delete p.tour;delete p.x;
+  x.k.forEach(([dt,p0,ev,plus],j)=>{t+=dt;if(plus)for(const e of plus)EV.push(typeof e[0]=='number'?[+(t+e[0]).toFixed(4),...e.slice(1)]:[+t.toFixed(4),...e]);cum+=dt;const p={...(j?{}:BASE[nom]),...(x.u&&!j&&nom=='kitsune'?{deux:[0],...(x.u==2?{rg:[0]}:{})}:{}),...p0};ajuste(p,x,ev?o.j?.[HI.length]:j&&x.k[j-1][2]?o.j?.[HI.length-1]:x.k[j+1]?.[2]?o.j?.[HI.length]:0,ev?1:.6);delete p.hx;delete p.tour;delete p.x;
    if(j<=iH){const f=j==iH?1:(cum/tot)**1.5*.55;Z=z0+av*f}else if(j>iH&&x.k[j][2]){Z=D-x.d+(o.j?.[HI.length]?.[0]||0)}
    if(p0.x!==undefined)X=p0.x;if(p0.z)Z+=p0.z;if(p0.tour!==undefined)cap+=p0.tour;p.w=[X,Z,cap];
    if(!p0.h){const y=(p.b?.[1]||0)+(p.t?.[1]||0),xx=(p.b?.[0]||0)+(p.t?.[0]||0);p.h=[cl(-xx*.78+(p0.hx||0),-46,30),cl(-y*.94,-66,66),0]}
@@ -63,11 +79,11 @@ export function composer(nom,lib,S,o={}){
    if(an&&!p0.saut)p.ancre=an;else if(an)for(const e of an){const k=e=='L'?'pl':'pr',f=P[e][F[e]>Z?0:1];p[k]=[...f];F[e]=Z+f[2]}delete p.saut;if((ev||j&&x.k[j-1][2])&&x.l)p.tr=1;K.push([+t.toFixed(4),p]);
    if(ev){const te=t+(o.j?.[HI.length]?.[1]??(x.l?RETARD:-.004));HI.push({t:te,D,ev,n:S[i]});const[ty,z,d,f]=ev;EV.push([+te.toFixed(4),ty,z,d,f,x.l?1:0]);D+=ev[5]||0;if(x.son)EV.push([+(t-.003).toFixed(4),x.son])}
   });t+=x.fin??.03;seg.push([+deb.toFixed(4),+t.toFixed(4)])});
- const der=HI[HI.length-1],fin=t;let br=0;if(o.genre!='combo'){br=+(der.t+(o.brise??.004)).toFixed(4);const dv=der.ev[2],lam=o.plan!==null&&lib[der.n].l&&der.ev[4]!='choc_sol'&&(Math.abs(dv[0])>.3||dv[1]<0);EV.push([br,'brise',der.ev[1],o.plan===null?[0,.3,0]:dv,1,lam?1:0])}
+ const der=HI[HI.length-1],fin=t;let br=0;if(o.genre!='combo'){br=+(der.t+(o.brise??.004)).toFixed(4);const dv=o.couper||der.ev[2],lam=o.couper?true:o.plan!==null&&lib[der.n].l&&der.ev[4]!='choc_sol'&&(Math.abs(dv[0])>.3||dv[1]<0);EV.push([br,'brise',der.ev[1],o.plan===null&&!o.couper?[0,.3,0]:dv,1,lam?1:0])}
  K.push([+(Math.max(t,br)+.26).toFixed(4),{de:nom,w:[X,Z,cap],ancre:''}]);K.push([+(Math.max(t,br)+.5).toFixed(4),{de:nom,w:[X,Z,cap]}]);
  // ---- la statue
  const vk=[];let ap=o.debut=='debout'||o.genre!='exec'?'debout':'genou',cur=o.genre=='contre'?null:ap=='genou'?R([8,0,0],[30,0,0],[22,0,0],[0,0,0],[.18,-.55,.62],[.26,-.92,.18]):R([0,0,0],[8,0,0],[-6,0,0],[0,.02,.02],[.24,-.76,.34],[.24,-.76,.34]);
- const pose=(d,r)=>{const A=APPUIS[ap],s={de:'statue',w:[0,d,180],...A};if(ap=='dos'||ap=='ventre')return{...s,...(r||{})};if(!r)return s;const k=ap=='debout'?1:.55;return{...s,b:r.b,t:r.t,h:r.h,c:[A.c[0]+r.c[0],A.c[1]+r.c[1]*k,A.c[2]+r.c[2]*k],...(r.ml?{ml:r.ml}:LIBRE),...(r.mr?{mr:r.mr}:{})}};
+ const pose=(d,r)=>{const A=APPUIS[ap],s={de:'statue',w:[0,d,180+(A.cap||0)],...A};delete s.cap;if(ap=='dos'||ap=='ventre')return{...s,...(r||{})};if(!r)return s;const k=ap=='debout'?1:.55;return{...s,b:r.b,t:r.t,h:r.h,c:[A.c[0]+r.c[0],A.c[1]+r.c[1]*k,A.c[2]+r.c[2]*k],...(r.ml?{ml:r.ml}:LIBRE),...(r.mr?{mr:r.mr}:{})}};
  if(o.genre=='contre'){vk.push([0,{...pose(D0),...FRAPPE[0],de:'statue'}]);vk.push([Math.max(.02,HI[0].t-.004),{...pose(D0-.02),...FRAPPE[1]}])}else vk.push([0,pose(D0,cur)]);
  if(!o.seul)HI.forEach((h,i)=>{const[ty,z,d,f,re,dd]=h.ev,suiv=HI[i+1]?.t??9e9,g=(a,b)=>Math.min(a,suiv-b);if(vk[vk.length-1][0]<h.t-.012&&cur)vk.push([h.t,pose(h.D,cur)]);
   if(ty=='parade'){cur=DEV[re]||DEV.h;vk.push([g(h.t+.05,.02),pose(h.D+(dd||0)*.6,cur)]);if(suiv>h.t+.16){vk.push([g(h.t+.15,.01),pose(h.D+(dd||0),{...cur,t:cur.t.map(a=>a*.6),c:cur.c.map(a=>a*.8)})])}return}
@@ -76,4 +92,4 @@ export function composer(nom,lib,S,o={}){
   const ch=r[2]&&r[2]!=ap;if(!r[1]){const p=pose(h.D+(dd||0)*.4,r[0]);p.c=r[0].c;p.b=r[0].b;vk.push([g(h.t+.10,.05),p]);ap=r[2];cur=null;vk.push([g(h.t+.30,.01),pose(h.D+(dd||0))]);return}
   vk.push([g(h.t+.052,.03),pose(h.D+(dd||0)*.45,r[0])]);if(ch)ap=r[2];cur=r[1];vk.push([g(h.t+(ch?.22:.19),.01),pose(h.D+(dd||0),cur)])});
  vk.push([+(Math.max(t,br)+.5).toFixed(4),{...vk[vk.length-1][1]}]);const mono=vk.filter((a,i)=>!i||a[0]>vk[i-1][0]+.0005).map(([a,p])=>[+a.toFixed(4),p]);
- const c={dur:K[K.length-1][0],dist:D0,k:K,ev:EV.sort((a,b)=>a[0]-b[0]),v:mono,seg,titre:o.titre,genre:o.genre,reel:1,brise:br,lame:nom=='brother'?'L':'R',carte:t=>t,tours:q.map(x=>x.k.some(k=>k[1].tour)),impacts:HI.map((h,i)=>[h.t,h.n,h.ev[0],h.t-(o.j?.[i]?.[1]??(lib[h.n].l?RETARD:-.004)),h.ev[4]])};compiler(c,GARDES);c.V=compiler({k:c.v},GARDES);return c}
+ const c={dur:K[K.length-1][0],dist:D0,k:K,ev:EV.sort((a,b)=>a[0]-b[0]),v:mono,seg,titre:o.titre,genre:o.genre,cam:o.cam,z:o.z,reel:1,brise:br,lame:nom=='brother'?'L':'R',carte:t=>t,tours:q.map(x=>x.k.some(k=>k[1].tour)),impacts:HI.map((h,i)=>[h.t,h.n,h.ev[0],h.t-(o.j?.[i]?.[1]??(lib[h.n].l?RETARD:-.004)),h.ev[4]])};compiler(c,GARDES);c.V=compiler({k:c.v},GARDES);return c}

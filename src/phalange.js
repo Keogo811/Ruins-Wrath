@@ -3,7 +3,7 @@
 import * as T from 'three';import{angle}from'./acteur.js';import{son,parler}from'./sons.js';import{TON}from'./effets.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),al=(a,b)=>a+(b-a)*Math.random(),EX=.94,EZ=1.0;
 export class Phalange{
- constructor(J,x,z,n=20,cols=5){this.J=J;this.cap=Math.atan2(J.heros.pos.x-x,J.heros.pos.z-z);this.c=V(x,0,z);this.cols=cols;this.etat='surgit';this.t=0;this.ph=0;this.att=1.4;this.M=[];this.averti0=0;this.rallie=0;for(let i=0;i<n;i++){const p=J.foule.libre();if(!p)break;p.naitre(x,z,this.cap);p.etat='rang';p.arme=p.casq=true;p.pvb=3;p.sonne=0;p.chef=this;p.col=p.col;p.pas=al(0,.02);p.rang=[i%cols,i/cols|0];this.M.push(p);const q=this.place(p);p.pos.set(q.x,-2-p.rang[1]*.5,q.z);p.absente=true}this.n0=this.M.length;J.foule.troupes.push(this);son('geant',{v:.6})}
+ constructor(J,x,z,n=20,cols=5){this.J=J;this.cap=Math.atan2(J.heros.pos.x-x,J.heros.pos.z-z);this.c=V(x,0,z);this.cols=cols;this.etat='surgit';this.t=0;this.ph=0;this.att=1.4;this.M=[];this.averti0=0;this.rallie=0;for(let i=0;i<n;i++){const p=J.foule.libre();if(!p)break;p.naitre(x,z,this.cap);p.hoplite=true;p.etat='rang';p.arme=p.casq=true;p.pvb=3;p.sonne=0;p.chef=this;p.col=p.col;p.pas=al(0,.02);p.rang=[i%cols,i/cols|0];this.M.push(p);const q=this.place(p);p.pos.set(q.x,-2-p.rang[1]*.5,q.z);p.absente=true}this.n0=this.M.length;J.foule.troupes.push(this);son('geant',{v:.6})}
  get vivants(){return this.M.length}get rangs(){return Math.max(...this.M.map(p=>p.rang[1]),0)+1}
  place(p,o=V()){const[a,b]=p.rang,x=(a-(this.cols-1)/2)*EX,z=-b*EZ,s=Math.sin(this.cap),c=Math.cos(this.cap);return o.set(this.c.x+x*c+z*s,0,this.c.z-x*s+z*c)}
  local(p){const x=p.x-this.c.x,z=p.z-this.c.z,s=Math.sin(this.cap),c=Math.cos(this.cap);return[x*c-z*s,x*s+z*c]}

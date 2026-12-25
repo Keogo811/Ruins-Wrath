@@ -28,7 +28,7 @@ export class Ombre extends Ennemi{
  /** Accrochée à une paroi, elle guette sans bouger. */
  percher(p,y){this.absente=false;this.mo='mur';this.mur=p;this.y=y;this.t1=1e9;this.pos.set(p.p.x,0,p.p.z);this.etat='marche'}
  cap2(a){return V(Math.sin(a),0,Math.cos(a))}
- maj(dt,J){if(!this.vivant||this.scene)return;this.proc=this.etat!='pris'&&this.etat!='sonne';this.reposE-=dt;super.maj(dt,J)}
+ maj(dt,J){if(!this.vivant||this.scene)return;this.proc=this.etat!='faible'&&this.etat!='pris'&&this.etat!='sonne';this.reposE-=dt;super.maj(dt,J)}
  /** Choisit une ruse selon la distance et le décor. */
  ruser(J,h,D){const r=Math.random(),dos=this.derriere(h);if(J.ecole){this.preparer(J,h,'bond');return}
   if(r<.34||D<3.4&&r<.55){this.preparer(J,h,'bond')}
@@ -40,7 +40,7 @@ export class Ombre extends Ennemi{
  preparer(J,h,q){if(!J.jeton(this)){this.mo='rode';this.att=al(.2,.6);return}const v=J.ecole?.8:J.dif.v;this.etat='frappe';this.q=q;this.touche=false;this.lueur=false;this.t=0;this.arm=(q=='bond'?.50:.40)/v;this.volT=q=='bond'?.26:.14;this.reste=this.arm+this.volT;this.vers=null;this.absente=false;this.mo='arme';this.mur=null;son('surprise',{v:.55,h:1.1})}
  sauter(J,vers,T_,h,fin){this.mo='vol';this.dep=this.pos.clone();this.dep.y=this.y;this.vers=vers;this.t1=0;this.T=T_;this.hs=h;this.fin=fin;this.vole=true;this.tourneVers(vers);J.part.encre(this.pos.clone().setY(this.y+.2),5,.5)}
  tourneVers(p){this.cap=Math.atan2(p.x-this.pos.x,p.z-this.pos.z)}
- agir(dt,J,h,D,cap){const v=J.ecole?.8:J.dif.v;this.t+=dt;
+ agir(dt,J,h,D,cap){const v=J.ecole?.8:J.dif.v;this.t+=dt;if(this.etat=='faible'){this.proc=false;this.tourner(cap,3,dt);if(Math.random()<dt*14)J.part.encre(this.centre(),2,.45);return this.subir(dt)}
   if(this.etat=='sonne'){this.mo='rode';this.y=0;this.vole=false;this.absente=false;const p=this.subir(dt);if(this.etat=='marche'){this.att=al(.2,.8);if(!J.ecole&&Math.random()<.6)this.glisser(J,Math.PI+al(-.7,.7))}return p}
   if(this.etat=='frappe'){this.reste=this.arm+this.volT-this.t;if(!this.lueur&&this.reste<=this.fen){this.lueur=true;J.fx.eclat(this.pts[4],.55,TON.pierre,.24);son('alerte',{h:.8})}
    if(this.t<this.arm){this.tourner(cap,14,dt);this.mo='arme';if(D>7.5&&this.t<this.arm*.5&&!J.ecole){this.etat='marche';this.mo='rode';this.att=.2}this.dep=this.pos.clone()}
@@ -73,7 +73,7 @@ export class Ombre extends Ennemi{
  dessiner(E,cam,h){if(!this.vivant){this.sol.visible=this.aura.visible=false;return}const im=Math.floor(performance.now()/110+this.graine),P=this.pts,e=this.ech;let fin=1;{const bx=h.x-cam.x,bz=h.z-cam.z,l2=bx*bx+bz*bz||1,k=((this.pos.x-cam.x)*bx+(this.pos.z-cam.z)*bz)/l2,d=Math.hypot(cam.x+bx*k-this.pos.x,cam.z+bz*k-this.pos.z);if(k>-.1&&k<.92&&d<1.0)fin=.34}
   this.sol.geometry=VS[((im%6)+6)%6];this.sol.visible=!this.mur;this.sol.position.set(this.pos.x,.03,this.pos.z);if(this.mo=='flaque'&&this.proc){this.sol.rotation.set(-Math.PI/2,0,this.cap+Math.PI,'YXZ');this.sol.rotation.set(-Math.PI/2,this.cap+Math.PI,0,'YXZ');this.sol.scale.set(2.8,1.9,1);this.sol.position.x-=Math.sin(this.cap)*-.9;this.sol.position.z-=Math.cos(this.cap)*-.9;this.aura.visible=false;return}
   this.sol.rotation.set(-Math.PI/2,.62,0,'YXZ');this.sol.scale.set(2.0*e,(this.y>.5?1.1:1.9)*e,1);
-  const m=(a,b,r)=>E.membre(P[a],P[b],r*e*fin);m(0,1,.105);m(1,2,.125);m(2,4,.055);const w=V().subVectors(P[6],P[5]).normalize(),ep=[-1,1].map(s=>P[2].clone().addScaledVector(w,s*.14*e)),ha=[-1,1].map(s=>P[0].clone().addScaledVector(w,s*.08*e));for(const i of[0,1]){E.membre(ep[i],P[5+i],.052*e*fin);E.membre(P[5+i],P[7+i],.042*e*fin);E.membre(ha[i],P[9+i],.072*e*fin);E.membre(P[9+i],P[11+i],.052*e*fin)}E.tete(P[4],.125*e*(fin<1?.7:1),cam,this.etat=='frappe'&&!this.touche);
+  const m=(a,b,r)=>E.membre(P[a],P[b],r*e*fin);m(0,1,.105);m(1,2,.125);m(2,4,.055);const w=V().subVectors(P[6],P[5]).normalize(),ep=[-1,1].map(s=>P[2].clone().addScaledVector(w,s*.14*e)),ha=[-1,1].map(s=>P[0].clone().addScaledVector(w,s*.08*e));const pd=this.perdu;for(const i of[0,1]){if(!pd?.includes('upperarm01_'+SQ[5+i].slice(-1))){E.membre(ep[i],P[5+i],.052*e*fin);E.membre(P[5+i],P[7+i],.042*e*fin)}E.membre(ha[i],P[9+i],.072*e*fin);E.membre(P[9+i],P[11+i],.052*e*fin)}if(!pd?.includes('head'))E.tete(P[4],.125*e*(fin<1?.7:1),cam,this.etat=='frappe'&&!this.touche);
   this.aura.geometry=VA[(((im+3)%6)+6)%6];this.aura.visible=!this.mur&&fin==1&&Math.hypot(cam.x-P[0].x,cam.z-P[0].z)>3.4&&(this.etat=='frappe'||this.v>4||this.mo=='vol'||!this.proc);this.aura.position.set(P[0].x,Math.max(0,P[0].y-.62*e),P[0].z);this.aura.rotation.y=Math.atan2(cam.x-P[0].x,cam.z-P[0].z);this.aura.scale.set(1.15*e,1.42*e,1)}
  surgir(){return null}
  surprendre(){this.absente=false;this.mur=null;this.vole=false;this.y=0;this.piege=false}
