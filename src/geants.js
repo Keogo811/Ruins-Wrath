@@ -90,7 +90,7 @@ export function majScene(h,dt,J){const x=h.ex,e=x.e,sc=x.geant;let s=x.s;x.t+=dt
  if(x.apres){x.apres-=dt;const r=GESTE.garde(h,1,dt,s);h.afficher(r[0],dt);h.tr.maj(null,false,dt);if(x.apres<=0){x.apres=0;finir(h,J)}return}
  x.gt+=dt;x.u+=dt/x.d;const u=Math.min(1,x.u);
  // le géant
- if(!sc.vif&&e.vivant){x.gk=Math.min(1,x.gk+dt/(x.gd||.22));const G=GP[x.gn||'genou'](x.gt);e.fk=1;e.afficher(x.gk<1&&x.g0?mix(x.g0,G,lisse(x.gk)):G,dt);if((x.gn=='ventre'||x.gn=='dos')&&x.gk>=1&&!x.boum){x.boum=1;const p=e.pos.clone();J.fx.poussiere(p,16,1,5);J.fx.onde(p,8,.6);J.part.fissure(p,5);J.secouer(.035);son('geant',{v:.8})}}
+ if(!sc.vif&&e.vivant){x.gk=Math.min(1,x.gk+dt/(x.gd||.22));const G=GP[x.gn||'genou'](x.gt);e.fk=1;e.afficher(x.gk<1&&x.g0?mix(x.g0,G,lisse(x.gk)):G,dt);if((x.gn=='ventre'||x.gn=='dos')&&x.gk>=1&&!x.boum){x.boum=1;const p=e.pos.clone();J.fx.poussiere(p,16,1,5);J.creuser(p.clone(),2.4);J.fx.onde(p,8,.6);J.part.fissure(p,5);J.secouer(.035);son('geant',{v:.8})}}
  // le combattant : trajet vers l'ancre, qui bouge avec le géant
  const but=coin(e,s.a||SOL(0,1)),k=s.s?Math.min(1,x.u*x.d/.09):s.passe||s.fendre?u:s.p=='pend'?u*u*(1.6-.6*u):s.p=='course'?u:lisse(u);h.pos.lerpVectors(x.de,but,k);if(s.arc)h.pos.y+=Math.sin(PI*u)*s.arc*e.ech*.55;if(s.a?.[0]=='sol'&&k>=1)h.pos.y=J.monde.sol(h.pos.x,h.pos.z,h.pos.y+.5);
  const cap=e.cap+(s.cap||0)*D;h.cap+=angle(h.cap,cap)*(1-Math.exp(-(s.passe?60:22)*dt));let p,bx=0,ry=0,tr=false;

@@ -84,5 +84,5 @@ export class Golem extends Ennemi{
   return this.subir(dt)}
  afficher(p,dt){super.afficher(p,dt);if(this.tenu)this.porter()}
  arracher(J,c){this.etat='arrache';this.t2=0;this.cible=c;this.col=null;this.passer('arrache'+J.n++,.2);son('pasgeant',{v:.6})}
- prendre(J){const c=this.cible,q=this.os('wrist_L').add(this.os('wrist_R')).multiplyScalar(.5);let o;if(c&&c.pv>0){o=J.monde.arracher(c);o.gros=true}else{o=J.monde.rocher();J.part.fissure(q.clone().setY(0),2.6)}o.incl=Math.PI/2;this.tenu=o;J.scene.add(o);J.fx.poussiere(V(q.x,.1,q.z),10,.5,2.2);J.fx.debris(V(q.x,.3,q.z),V(0,4,0),20,.05,.18,2.5,3);J.secouer(.016);son('brise')}
+ prendre(J){const c=this.cible,q=this.os('wrist_L').add(this.os('wrist_R')).multiplyScalar(.5);let o;if(c&&c.pv>0){o=J.monde.arracher(c);o.gros=true}else{o=J.monde.rocher();J.creuser(q.clone().setY(0),1.15);J.part.fissure(q.clone().setY(0),2.6)}o.incl=Math.PI/2;this.tenu=o;J.scene.add(o);J.fx.poussiere(V(q.x,.1,q.z),10,.5,2.2);J.fx.debris(V(q.x,.3,q.z),V(0,4,0),20,.05,.18,2.5,3);J.secouer(.016);son('brise')}
 }
