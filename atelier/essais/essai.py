@@ -31,6 +31,6 @@ def recit(p,W=960,H=540):
         u=r.request.url
         if 'three@0.170.0/' in u:r.fulfill(path='/home/claude/rw/node_modules/three/'+u.split('three@0.170.0/')[1],content_type='text/javascript')
         else:r.abort()
-    g.route(lambda u:'127.0.0.1' not in u,rt);g.add_init_script('window.requestAnimationFrame=()=>0');g.goto(f'http://127.0.0.1:{sv.server_port}/jeu/index.html')
+    g.route(lambda u:'127.0.0.1' not in u,rt);g.add_init_script('window.requestAnimationFrame=()=>0;');g.goto(f'http://127.0.0.1:{sv.server_port}/jeu/index.html')
     g.wait_for_function('!document.getElementById("jouer").disabled||/pas ici/.test(document.getElementById("jouer").textContent)',timeout=240000,polling=400)
     g.evaluate('''()=>{window.av=(s)=>{const n=Math.round(s*60);for(let i=0;i<n;i++)G.pas(1/60)};window.cmd=(q,o)=>G.e.file.push({q,t:G.e.t,...o});G.regler('haute')}''');return g

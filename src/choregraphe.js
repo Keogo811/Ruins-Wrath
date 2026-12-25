@@ -41,7 +41,7 @@ export const REAC={
 const DEV={ // bras de la statue rejetés par la parade
  g:R([-4,26,-6],[-6,34,-12],[-10,28,-8],[-.05,-.02,-.05],[.10,.30,.72],[.86,.36,.06]),d:R([-4,-26,6],[-6,-34,12],[-10,-28,8],[.05,-.02,-.05],[.86,.36,.06],[.10,.30,.72]),
  h:R([-8,0,0],[-20,0,0],[-16,0,0],[0,0,-.08],[.56,.62,.10],[.56,.62,.10]),b:R([10,0,0],[36,0,0],[-6,0,0],[0,-.12,.08],[.10,-.70,.70],[.10,-.70,.70])};
-const FRAPPE=[{b:[8,0,0],t:[16,0,0],h:[-10,0,0],ml:[-.02,.30,.66],mr:[-.02,.30,.66],c:[0,-.12,.06]},{b:[14,0,0],t:[24,0,0],h:[-12,0,0],ml:[-.06,.02,.80],mr:[-.06,.02,.80],c:[0,-.16,.10]}];
+export const FRAPPE=[{b:[8,0,0],t:[16,0,0],h:[-10,0,0],ml:[-.02,.30,.66],mr:[-.02,.30,.66],c:[0,-.12,.06]},{b:[14,0,0],t:[24,0,0],h:[-12,0,0],ml:[-.06,.02,.80],mr:[-.06,.02,.80],c:[0,-.16,.10]}];
 // ---------------------------------------------------------------- appuis des combattants : devant, derrière
 const PIEDS={brother:{L:[[.14,0,.32,6,0],[.16,0,-.28,28,18]],R:[[.15,0,.30,10,0],[.17,0,-.30,44,18]]},kitsune:{L:[[.02,0,.36,2,0],[.04,0,-.26,30,26]],R:[[.04,0,.40,2,0],[.06,0,-.26,46,26]]},cuman:{L:[[.17,0,.30,18,0],[.17,0,-.26,30,20]],R:[[.16,0,.30,16,0],[.17,0,-.24,40,20]]}};
 const BASE={brother:{el:[.8,-.65,-.1],er:[.9,-.4,-.4],mr:[.12,-.38,.44],or:[[-.38,.0,.93],[0,1,0]],ml:[.20,-.30,.60],ol:[[-.35,-.50,.80],[-.25,.80,.50]],k:[4]},
@@ -69,7 +69,7 @@ export function composer(nom,lib,S,o={}){
  const vk=[];let ap=o.debut=='debout'||o.genre!='exec'?'debout':'genou',cur=o.genre=='contre'?null:ap=='genou'?R([8,0,0],[30,0,0],[22,0,0],[0,0,0],[.18,-.55,.62],[.26,-.92,.18]):R([0,0,0],[8,0,0],[-6,0,0],[0,.02,.02],[.24,-.76,.34],[.24,-.76,.34]);
  const pose=(d,r)=>{const A=APPUIS[ap],s={de:'statue',w:[0,d,180],...A};if(ap=='dos'||ap=='ventre')return{...s,...(r||{})};if(!r)return s;const k=ap=='debout'?1:.55;return{...s,b:r.b,t:r.t,h:r.h,c:[A.c[0]+r.c[0],A.c[1]+r.c[1]*k,A.c[2]+r.c[2]*k],...(r.ml?{ml:r.ml}:LIBRE),...(r.mr?{mr:r.mr}:{})}};
  if(o.genre=='contre'){vk.push([0,{...pose(D0),...FRAPPE[0],de:'statue'}]);vk.push([Math.max(.02,HI[0].t-.004),{...pose(D0-.02),...FRAPPE[1]}])}else vk.push([0,pose(D0,cur)]);
- HI.forEach((h,i)=>{const[ty,z,d,f,re,dd]=h.ev,suiv=HI[i+1]?.t??9e9,g=(a,b)=>Math.min(a,suiv-b);if(vk[vk.length-1][0]<h.t-.012&&cur)vk.push([h.t,pose(h.D,cur)]);
+ if(!o.seul)HI.forEach((h,i)=>{const[ty,z,d,f,re,dd]=h.ev,suiv=HI[i+1]?.t??9e9,g=(a,b)=>Math.min(a,suiv-b);if(vk[vk.length-1][0]<h.t-.012&&cur)vk.push([h.t,pose(h.D,cur)]);
   if(ty=='parade'){cur=DEV[re]||DEV.h;vk.push([g(h.t+.05,.02),pose(h.D+(dd||0)*.6,cur)]);if(suiv>h.t+.16){vk.push([g(h.t+.15,.01),pose(h.D+(dd||0),{...cur,t:cur.t.map(a=>a*.6),c:cur.c.map(a=>a*.8)})])}return}
   const r=REAC[re];if(!r)throw new Error('réaction '+re);
   if(re=='choc_sol'){const A=APPUIS[ap],n=ap=='dos'?1:-1;vk.push([g(h.t+.04,.02),{...pose(h.D),c:[A.c[0],A.c[1]-.02,A.c[2]],t:[A.t[0]+26*n,0,0],h:[A.h[0]+34*n,0,0],ml:[.60,.06,.40],mr:[.60,.02,.40]}]);vk.push([g(h.t+.20,.01),pose(h.D+(dd||0))]);cur=null;return}

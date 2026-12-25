@@ -47,7 +47,7 @@ Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup
 
 ## L'ouverture
 
-Suite de la bonne fin de Low Ruins. Brother tombe du ciel dans une ville encore en vie, et la ville se change en pierre derrière lui. Un seul chemin, sept étapes.
+Suite de la bonne fin de Low Ruins. Brother tombe du ciel dans une ville encore en vie, et la ville se change en pierre derrière lui. Un seul chemin, huit étapes.
 
 Chaque étape demande une seule chose nouvelle. Une consigne courte donne la touche, le geste et sa raison ; elle devient dorée quand c'est réussi.
 
@@ -56,7 +56,8 @@ Chaque étape demande une seule chose nouvelle. Une consigne courte donne la tou
 | La cour | Une ombre penchée sur lui, puis une statue hors de portée | Frappe, avance, fonce |
 | La rue | La pierre avance plus vite qu'un marcheur et prend de la vie, deux ombres en hauteur | Cours, tire |
 | Le passage | Quatre duels, un seul adversaire à la fois | Pare deux fois, esquive et contre deux fois |
-| La place | Une onde de pierre lui prend la moitié de sa vie, puis la foule se réveille | Achève pour reprendre de la vie, attaque spéciale, enchaîne les exécutions |
+| Le souvenir | Le film d'un combat maîtrisé | Aucune : on regarde ce que Brother sait faire |
+| La place | Une onde de pierre lui prend la moitié de sa vie, puis la foule se réveille | Achève pour reprendre de la vie, dirige tes coups, alterne esquive et coup, attaque spéciale, enchaîne les exécutions, ne les lâche pas |
 | Le vide | La rue s'est effondrée | Saute, cours sur le mur, rebondis, grimpe |
 | La terrasse | L'oeil se lève au-dessus de la ville | Aucune : on regarde |
 | Le parvis | Un colosse cuirassé, sauf à la nuque | Saute sur lui, frappe sa nuque, saute quand il se secoue |
@@ -74,6 +75,21 @@ Tout s'enclenche seul, sans touche dédiée.
 - Courir droit dans un mur ou une colonne : montée, puis rétablissement au sommet.
 - Courir vers un obstacle bas : franchissement.
 - Sauter vers un golem ou un colosse : escalade jusqu'aux épaules. Clic droit plante l'arme, clic gauche tire, Espace repart. Le géant finit par s'ébrouer : le cercle jaune prévient.
+
+## Cadence
+
+Alterner esquives et coups sans temps mort fait monter la cadence, jusqu'à six. Chaque palier ajoute 10 % de dégâts et accélère les exécutions. Un coup part avant la fin de l'esquive. La direction tenue choisit la cible : on passe d'un ennemi à l'autre sans s'arrêter. Être touché remet la cadence à zéro.
+
+## Géants
+
+- Élan vers un géant : appui sur sa jambe, coups à hauteur du ventre, salto arrière.
+- Parade ou contre : son bras planté au sol devient un chemin jusqu'à son visage, puis jusqu'à ses épaules.
+- Sur ses épaules : quatre séries de coups à la suite. Les deux clics avec un cran de fureur ouvrent son dos de haut en bas.
+- À genoux : trois exécutions par combattant.
+
+## Projectiles
+
+Un mur ou une plateforme arrête tout. Une balle ou une pierre abîme une colonne, une caisse ou un pan de mur ; un bloc de golem les fait éclater. Seul le projectile suivant peut passer.
 
 ## Fureur et peur
 
@@ -115,6 +131,8 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
+| `src/geants.js` | Scènes sur les géants : exécutions, contre par le bras, assauts, descente |
+| `video/maitrise.mp4` | Film d'un combat, tourné dans le jeu par `atelier/essais/fm.py` |
 | `src/lycoris.js` | Fleurs qui montrent le chemin |
 | `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |
 | `src/terrain.js` | Règles communes aux décors : sols, vides, murs, trajets des ennemis, caméra |
