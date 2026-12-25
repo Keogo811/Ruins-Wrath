@@ -10,6 +10,7 @@ const B={
   [.24,{b:[-10,8,0],t:[-6,0,0],h:[10,0,0],pr:[.03,.48,.52,0,-26],ml:[-.13,.18,.60],mr:[-.13,.18,.60],ol:F,or:FR,c:[.05,-.07,-.02]},null,[[-.12,'ralenti',.34,.30]]],
   [.07,{b:[-18,14,0],t:[-24,8,0],h:[14,0,0],pr:[.03,.40,.62,0,-30],ml:[.10,.30,.42],mr:[-.04,.66,.34],ol:F,or:[[-.2,.9,.4],[-.2,.4,-.9]],c:[.05,-.03,-.06]},['gros','tete',[0,1,-.3],1.8,'decolle',.14],[['arrache',TETE,'R']]],
   [.20,{b:[-6,-10,0],t:[-12,-14,0],h:[-8,10,0],pr:[.17,0,-.28,30,18],ml:[.30,-.50,.10],mr:[.12,.92,.16],or:[[0,1,.1],[0,.1,-1]],c:[0,-.05,-.04]}]]},
+ // (voir aussi arrache_roi, pour un corps à genoux)
  // il la lance en l'air et l'éclate au vol, puis achève le corps sans le regarder
  balltrap:{d:1.35,a:'L',w:'tir',fin:.02,k:[
   [.15,{b:[8,-16,0],t:[12,-14,0],h:[-10,10,0],ml:[.30,-.40,.20],mr:[.12,-.62,.40],or:[[0,-.4,.9],[0,.9,.4]],c:[0,-.24,.0]}],
@@ -100,24 +101,25 @@ const ecartele=(arme)=>({d:1.0,a:'L',w:'mainL',fin:.16,k:[
   [.30,{b:[-20,4,0],t:[-4,0,0],h:[16,0,0],pr:[-.02,.66,.60,0,-40],ml:[.28,-.02,.56],mr:[.28,-.02,.56],ol:[[-.2,0,1],[-.2,.9,0]],or:[[-.2,0,1],[-.2,.9,0]],c:[.05,-.10,-.06]},null,[[-.18,'ralenti',.40,.28]]],
   [.07,{b:[-24,4,0],t:[-22,0,0],h:[6,0,0],pr:[-.02,.76,.76,0,-50],ml:[.86,.16,-.10],mr:[.86,.16,-.10],ol:[[.9,.1,.2],[-.2,.9,0]],or:[[.9,.1,.2],[-.2,.9,0]],c:[.05,-.08,-.08]},['gros','torse',AV,2,'decolle_debout',.25],[['arrache',BR,'L'],['arrache',BL,'R']]],
   [.20,{b:[-6,0,0],t:[-14,0,0],h:[-10,0,0],pr:[.17,0,.16,20,0],ml:[.84,.30,.04],mr:[.84,.30,.04],c:[0,-.10,-.02]}]]});
-export const brutales=T=>{Object.assign(T.brother,B,{ecartele:ecartele()});Object.assign(T.kitsune,K(T.kitsune));Object.assign(T.cuman,C(T.cuman),{ecartele:ecartele()})};
+const roi=(t,re)=>({...t,d:t.d+.16,k:t.k.map(([a,p,e,x])=>e&&re[e[4]]?[a,p,[e[0],e[1],e[2],e[3],re[e[4]],e[5]*.3],x]:x?[a,p,e,x]:e?[a,p,e]:[a,p])});
+export const brutales=T=>{Object.assign(T.brother,B,{ecartele:ecartele(),arrache_roi:roi(B.arrache_tete,{decolle:'decolle_genoux'})});Object.assign(T.kitsune,K(T.kitsune));Object.assign(T.cuman,C(T.cuman),{ecartele:ecartele()});T.cuman.gifle_roi=roi(T.cuman.gifle,{});T.cuman.decapite_roi=roi(T.cuman.decapite_haut,{decolle_debout:'decolle_genoux'})};
 // ================================================================ scènes. cam : [instant, angle autour de la scène, distance, hauteur, du combattant (0) à la statue (1), hauteur visée]
 export const SCENES={brother:{exec:[
   ['Tir au pigeon',['empoigne','genou','arrache_tete','balltrap'],{plan:null,z:[TETE],cam:[[0,150,2.6,1.6,.4,1.2],[.55,62,1.9,1.35,.5,1.35],[1.25,46,2.2,1.0,.35,1.45],[1.75,30,3.1,.55,.15,1.75],[2.05,-34,2.7,1.0,.4,1.2]]}],
   ['Coup de main',['crosse_prise','arrache_bras','massue','massue_fin'],{plan:null,debut:'debout',z:[BL],cam:[[0,-150,2.7,1.6,.5,1.2],[.5,-70,2.0,1.3,.5,1.2],[1.1,-46,2.6,1.2,.5,1.3],[1.8,-110,2.4,.8,.6,1.3]]}],
   ['Échine',['coude','hisse','genou_dos'],{plan:null,couper:[0,-1,0],brise:.16,z:[],cam:[[0,140,2.6,1.5,.5,1.2],[.55,80,2.6,.8,.5,1.25],[1.0,66,2.8,.6,.5,1.35],[1.35,54,2.4,.9,.5,.75]]}],
   ['Semelle',['crosse_nuque','semelle','semelle_fin'],{plan:null,brise:.24,z:[TETE],cam:[[0,-140,2.7,1.5,.5,1.2],[.45,-80,2.3,.45,.45,.7],[1.0,-48,2.0,.35,.4,.7]]}]],
- ecu:[['Son propre bouclier',['prend_ecu','tranche_ecu','disque'],{plan:null,z:[TETE],cam:[[0,150,2.7,1.5,.5,1.2],[.4,96,2.3,1.35,.5,1.35],[.85,150,3.0,1.6,.4,1.2]]}]],maree:[['Écartelée',['ecartele'],{plan:null,brise:.30,z:[BL,BR],cam:[[0,140,2.6,1.5,.5,1.2],[.4,66,2.2,1.2,.5,1.3],[.9,40,2.8,.8,.4,1.3]]}]]},
+ ecu:[['Son propre bouclier',['prend_ecu','tranche_ecu','disque'],{plan:null,z:[TETE],cam:[[0,150,2.7,1.5,.5,1.2],[.4,96,2.3,1.35,.5,1.35],[.85,150,3.0,1.6,.4,1.2]]}]],roi:[['Découronné',['arrache_roi','balltrap'],{plan:null,brise:.10,z:[TETE],cam:[[0,152,3.7,1.8,.5,1.5],[.30,122,3.5,.95,.5,1.45],[.75,112,3.3,.85,.45,1.5],[1.4,136,4.2,.55,.45,1.6]]}]],maree:[['Écartelée',['ecartele'],{plan:null,brise:.30,z:[BL,BR],cam:[[0,140,2.6,1.5,.5,1.2],[.4,66,2.2,1.2,.5,1.3],[.9,40,2.8,.8,.4,1.3]]}]]},
  kitsune:{exec:[
   ['Trois pétales',['bras_un','bras_deux','iai_tete'],{plan:null,debut:'debout',brise:.42,z:[TETE,BL,BR],cam:[[0,150,3.0,1.5,.5,1.2],[.35,70,2.9,1.1,.5,1.25],[.8,36,2.9,.7,.4,1.4]]}],
   ['Au bout de la lame',['embroche','leve_lame','ouvre'],{debut:'debout',brise:.02,z:[],cam:[[0,-150,2.9,1.5,.5,1.2],[.3,-84,2.9,.8,.5,1.3],[.8,-62,3.1,.45,.5,1.6],[1.1,-40,3.0,.8,.5,1.2]]}],
   ['Sans un regard',['kiriage','passe_tete'],{plan:null,brise:.72,z:[TETE],cam:[[0,150,3.0,1.5,.5,1.2],[.32,20,2.7,1.2,.6,1.25],[.7,12,2.5,1.1,.65,1.25]]}],
   ['Kaishaku',['fauche_net','kaishaku'],{plan:null,brise:.55,z:[TETE],cam:[[0,150,2.9,1.5,.5,1.1],[.35,88,3.0,.55,.5,1.1],[.9,84,2.7,.45,.55,.95]]}]],
- ecu:[['Rendue à la ligne',['prend_lance','jet_lance'],{plan:null,brise:.10,z:[],cam:[[0,-150,2.7,1.5,.5,1.2],[.3,-110,2.8,1.3,.5,1.3],[.6,-160,3.2,1.7,.4,1.2]]}]],maree:[['Trois pétales noirs',['bras_un','bras_deux','iai_tete'],{plan:null,debut:'debout',brise:.42,z:[TETE,BL,BR],cam:[[0,150,3.2,1.5,.5,1.2],[.35,70,3.1,1.1,.5,1.25],[.8,36,3.1,.7,.4,1.4]]}]]},
+ ecu:[['Rendue à la ligne',['prend_lance','jet_lance'],{plan:null,brise:.10,z:[],cam:[[0,-150,2.7,1.5,.5,1.2],[.3,-110,2.8,1.3,.5,1.3],[.6,-160,3.2,1.7,.4,1.2]]}]],roi:[['La fin d’un règne',['kaishaku'],{plan:null,brise:.85,z:[TETE],cam:[[0,152,3.7,1.8,.5,1.5],[.22,112,3.5,.95,.5,1.45],[.5,104,3.3,.85,.45,1.5],[1.2,96,4.2,.55,.45,1.6]]}]],maree:[['Trois pétales noirs',['bras_un','bras_deux','iai_tete'],{plan:null,debut:'debout',brise:.42,z:[TETE,BL,BR],cam:[[0,150,3.2,1.5,.5,1.2],[.35,70,3.1,1.1,.5,1.25],[.8,36,3.1,.7,.4,1.4]]}]]},
  cuman:{exec:[
   ['But !',['chasse','decapite_haut','volee','pichenette'],{plan:null,z:[TETE],debut:'debout',cam:[[0,-150,2.7,1.5,.5,1.2],[.4,-80,2.6,1.1,.5,1.3],[.75,-60,3.1,.6,.4,1.6],[1.2,-128,3.0,1.3,.4,1.3]]}],
   ['Arrête de te frapper',['nuque','arrache_main','gifle_bras','gifle_bras_r','jette_bras'],{plan:null,z:[BR],cam:[[0,150,2.6,1.5,.5,1.2],[.5,70,2.1,1.3,.5,1.25],[1.1,40,2.5,1.3,.55,1.3],[1.7,60,2.3,1.2,.5,1.3]]}],
   ['À bout de bras',['gifle','etrangle','perce_haut','rejette'],{plan:null,debut:'debout',z:[],cam:[[0,-150,2.7,1.5,.5,1.2],[.4,-80,2.4,.8,.5,1.5],[.9,-58,2.6,.5,.5,1.6],[1.4,-96,3.2,.9,.5,1.3]]}],
   ['Les yeux dans les yeux',['nuque','jette','pied_dos','arrache_dos','trophee'],{plan:null,z:[TETE],cam:[[0,150,2.7,1.5,.5,1.2],[.55,90,2.4,.6,.4,.7],[1.0,62,2.2,.9,.3,1.0],[1.5,74,1.75,1.55,.15,1.5]]}]],
- ecu:[['Son propre bouclier',['prend_ecu','tranche_ecu','disque'],{plan:null,z:[TETE],cam:[[0,150,2.7,1.5,.5,1.2],[.4,96,2.3,1.35,.5,1.35],[.85,150,3.0,1.6,.4,1.2]]}]],maree:[['Écartelée',['ecartele'],{plan:null,brise:.30,z:[BL,BR],cam:[[0,140,2.6,1.5,.5,1.2],[.4,66,2.2,1.2,.5,1.3],[.9,40,2.8,.8,.4,1.3]]}]]}};
+ ecu:[['Son propre bouclier',['prend_ecu','tranche_ecu','disque'],{plan:null,z:[TETE],cam:[[0,150,2.7,1.5,.5,1.2],[.4,96,2.3,1.35,.5,1.35],[.85,150,3.0,1.6,.4,1.2]]}]],roi:[['Vive le roi',['gifle_roi','decapite_roi','volee','pichenette'],{plan:null,z:[TETE],cam:[[0,-150,3.7,1.8,.5,1.5],[.3,-120,3.5,.95,.5,1.45],[.8,-110,3.3,.85,.45,1.5],[1.3,-138,4.2,.55,.45,1.6]]}]],maree:[['Écartelée',['ecartele'],{plan:null,brise:.30,z:[BL,BR],cam:[[0,140,2.6,1.5,.5,1.2],[.4,66,2.2,1.2,.5,1.3],[.9,40,2.8,.8,.4,1.3]]}]]}};
 export const partager=T=>{for(const k of['prend_ecu','tranche_ecu','disque'])T.cuman[k]=T.brother[k]};

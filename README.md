@@ -6,7 +6,7 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 
 Prototype. Clavier et souris.
 
-**Commencer** lance l'ouverture, jouable avec Brother. **Arène** propose des vagues d'ennemis avec les trois combattants.
+**Commencer** lance l'ouverture, jouable avec Brother. **Arène** propose vingt vagues d'ennemis avec les trois combattants. **Bande-annonce** montre le jeu en une minute et demie, filmée avec le moteur du jeu.
 
 ## Jouer en local
 
@@ -129,8 +129,9 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Phalange | Un mur de boucliers qui avance en cadence. De face, rien ne passe. La sauter, la contourner ou parer sa volée de lances ouvre la ligne ; brisée, elle se piétine pour fuir, puis reforme les rangs si on la laisse faire |
 | Marée | Des centaines de petites ombres. Plus on en tue, plus le cercle vide autour du joueur grandit. Elles mordent par meutes et se dressent en une vague qu'il faut parer, esquiver ou éventrer |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
+| Champion | Le duel, vagues 10 et 20. Rapide malgré sa taille, il pare tout ce qui vient de face. Parer ses attaques à l'instant juste use sa garde bien plus vite que le frapper ; quand elle cède, il plie le genou et peut être exécuté |
 
-La phalange, la marée et la grappe n'apparaissent que dans l'arène.
+La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arène.
 
 ## Décors de l'arène
 
@@ -147,6 +148,7 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `src/parcours.js` | Course sur les murs, montée, rétablissement, escalade des géants |
 | `src/ennemi.js` | Base commune des ennemis, peur et fuite, statues et colosse |
 | `src/mobs.js` | Danseuse, soldat, golem |
+| `src/champion.js` | Le Champion : gestes, garde, enchaînements |
 | `src/ombre.js` | Les ombres : ruses, cachettes, dessin gribouillé |
 | `src/projectiles.js` | Balles et blocs lancés |
 | `src/particules.js` | Étincelles, encre, fumée, douilles, fissures, cendres |
@@ -160,6 +162,7 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
 | `src/geants.js` | Scènes sur les géants : exécutions, contre par le bras, assauts, descente |
+| `video/vitrine-1.mp4`, `video/vitrine-2.mp4` | Bande-annonce du menu, en deux parties enchaînées sur une coupe de la musique ; plans, tournage et montage dans `atelier/film/` |
 | `video/maitrise.mp4` | Film d'un combat, tourné dans le jeu par `atelier/essais/fm.py` |
 | `src/lycoris.js` | Fleurs qui montrent le chemin |
 | `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |

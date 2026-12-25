@@ -17,7 +17,7 @@ with sync_playwright() as p:
         print('  ',g.err)
         # vagues enchaînées au hasard
         random.seed(3);E('()=>{net();G.vagueA(0)}');nan=0;mx=0
-        for v in range(18):
+        for v in range(20):
             E('v=>{net();G.vagueA(v);av(.1)}',v)
             for i in range(34):
                 q=random.choice(['coup','coup','coup','coup','special','esquive','saut','recharge']);E('([q,x,z,c,t])=>{cmd(q,{dir:x||z?[x,x?0:z]:[0,1]});G.e.bas.clear();if(c)G.e.bas.add("KeyW");if(c>1)G.e.bas.add("ShiftLeft");G.e.tir=t;G.heros.pv=Math.max(G.heros.pv,70)}',[q,random.choice([-1,0,0,1]),random.choice([-1,1,1]),random.choice([0,1,2]),random.random()<.2]);E('av(.3)')
