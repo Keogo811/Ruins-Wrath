@@ -65,19 +65,21 @@ const BASE={brother:{el:[.8,-.65,-.1],er:[.9,-.4,-.4],mr:[.12,-.38,.44],or:[[-.3
 // correction mesurée : la main (ou le pied) et le bassin descendent ou se décalent pour toucher juste
 const ajuste=(p,x,q,f)=>{if(!q||!(q[2]||q[3]))return;const y=q[2]*f,dx=q[3]*f,m=x.main;if(p.c)p.c=[p.c[0]+(m?0:dx),Math.max(-.62,p.c[1]+y*(m?m[0]=='p'?.15:.45:1)),p.c[2]];if(m&&p[m])p[m]=[p[m][0]+(m[1]=='l'?-dx:dx),p[m][1]+y*(m[0]=='p'?.85:.55),...p[m].slice(2)]};
 const RETARD=.020; // l'arme a une masse : elle arrive un instant après la main
+/** Des mains armées dans l'axe de l'avant-bras : aucun poignet ne se casse quand le corps encaisse. */
+const axe=m=>{const d=[m[0]-.24,m[1]+.22,m[2]+.12],l=Math.hypot(...d)||1;d.forEach((_,i)=>d[i]/=l);const u=Math.abs(d[1])>.8?[0,.3,1]:[-.2,1,0];return[d,u]},droites=p=>({...p,...(p.ml?{ol:axe(p.ml)}:{}),...(p.mr?{or:axe(p.mr)}:{})});
 /** lib : techniques ; S : suite de noms ; o.genre : combo, contre ou exec. */
 export function composer(nom,lib,S,o={}){
  const q=S.map(n=>{const x=lib[n];if(!x)throw new Error(`${nom} : technique inconnue ${n}`);return x}),K=[],EV=[],HI=[],seg=[],P=PIEDS[nom];let t=0,Z=0,cap=0,X=0,D=q[0].d+(o.genre=='contre'?.12:.34);const F={L:P.L[0][2],R:P.R[1][2]};const D0=D;
  K.push([0,{de:nom,...(nom=='kitsune'&&o.genre!='combo'?{}:{})}]);
  q.forEach((x,i)=>{const deb=t,iH=x.k.findIndex(k=>k[2]),Zc=D-x.d+(o.j?.[HI.length]?.[0]||0),av=Zc-Z,cote=x.a||(F.L>F.R?'R':'L'),z0=Z;let cum=0;const tot=x.k.slice(0,iH+1).reduce((s,k)=>s+k[0],0);
-  x.k.forEach(([dt,p0,ev,plus],j)=>{t+=dt;if(plus)for(const e of plus)EV.push(typeof e[0]=='number'?[+(t+e[0]).toFixed(4),...e.slice(1)]:[+t.toFixed(4),...e]);cum+=dt;const p={...(j?{}:BASE[nom]),...(x.u&&!j&&nom=='kitsune'?{deux:[0],...(x.u==2?{rg:[0]}:{})}:{}),...p0};ajuste(p,x,ev?o.j?.[HI.length]:j&&x.k[j-1][2]?o.j?.[HI.length-1]:x.k[j+1]?.[2]?o.j?.[HI.length]:0,ev?1:.6);delete p.hx;delete p.tour;delete p.x;
+  x.k.forEach(([dt,p0,ev,plus],j)=>{t+=dt;if(plus)for(const e of plus)EV.push(typeof e[0]=='number'?[+(t+e[0]).toFixed(4),...e.slice(1)]:[+t.toFixed(4),...e]);cum+=dt;const p={...(j?{}:BASE[nom]),...(!j&&nom=='brother'&&p0.arme===undefined?{arme:null}:{}),...(x.u&&!j&&nom=='kitsune'?{deux:[0],...(x.u==2?{rg:[0]}:{})}:{}),...p0};ajuste(p,x,ev?o.j?.[HI.length]:j&&x.k[j-1][2]?o.j?.[HI.length-1]:x.k[j+1]?.[2]?o.j?.[HI.length]:0,ev?1:.6);delete p.hx;delete p.tour;delete p.x;
    if(j<=iH){const f=j==iH?1:(cum/tot)**1.5*.55;Z=z0+av*f}else if(j>iH&&x.k[j][2]){Z=D-x.d+(o.j?.[HI.length]?.[0]||0)}
    if(p0.x!==undefined)X=p0.x;if(p0.z)Z+=p0.z;if(p0.tour!==undefined)cap+=p0.tour;p.w=[X,Z,cap];
    if(!p0.h){const y=(p.b?.[1]||0)+(p.t?.[1]||0),xx=(p.b?.[0]||0)+(p.t?.[0]||0);p.h=[cl(-xx*.78+(p0.hx||0),-46,30),cl(-y*.94,-66,66),0]}
    // pieds : celui qui avance se pose devant, l'autre reste planté tant qu'il peut suivre
    let an='';for(const e of'LR'){const k=e=='L'?'pl':'pr';if(p0[k]){F[e]=Z+p0[k][2];continue}if(p0.tour){const f=P[e][e==cote?0:1];p[k]=[f[0]+.02,f[1],f[2]*.4,f[3],22];F[e]=Z+f[2]*.4;continue}const r=F[e]-Z;let f=null;if(j==iH&&e==cote&&(av>.10||x.k[j-1]?.[1]['p'+(e=='L'?'l':'r')]))f=P[e][0];else if(x.k[j-1]?.[1].tour)f=P[e][e==cote?0:1];else if(r<-.46)f=P[e][1];else if(r>.52)f=P[e][0];if(f){p[k]=[...f];F[e]=Z+f[2]}else an+=e}
    if(an&&!p0.saut)p.ancre=an;else if(an)for(const e of an){const k=e=='L'?'pl':'pr',f=P[e][F[e]>Z?0:1];p[k]=[...f];F[e]=Z+f[2]}delete p.saut;if((ev||j&&x.k[j-1][2])&&x.l)p.tr=1;K.push([+t.toFixed(4),p]);
-   if(ev){const te=t+(o.j?.[HI.length]?.[1]??(x.l?RETARD:-.004));HI.push({t:te,D,ev,n:S[i]});const[ty,z,d,f]=ev;EV.push([+te.toFixed(4),ty,z,d,f,x.l?1:0]);D+=ev[5]||0;if(x.son)EV.push([+(t-.003).toFixed(4),x.son])}
+   if(ev){const te=t+(o.j?.[HI.length]?.[1]??(x.l?RETARD:-.004));HI.push({t:te,D,ev,n:S[i],s:i});const[ty,z,d,f]=ev;EV.push([+te.toFixed(4),o.pare?.includes(i)?'bloc':ty,z,d,f,x.l?1:0]);D+=ev[5]||0;if(x.son)EV.push([+(t-.003).toFixed(4),x.son])}
   });t+=x.fin??.03;seg.push([+deb.toFixed(4),+t.toFixed(4)])});
  const der=HI[HI.length-1],fin=t;let br=0;if(o.genre!='combo'){br=+(der.t+(o.brise??.004)).toFixed(4);const dv=o.couper||der.ev[2],lam=o.couper?true:o.plan!==null&&lib[der.n].l&&der.ev[4]!='choc_sol'&&(Math.abs(dv[0])>.3||dv[1]<0);EV.push([br,'brise',der.ev[1],o.plan===null&&!o.couper?[0,.3,0]:dv,1,lam?1:0])}
  K.push([+(Math.max(t,br)+.26).toFixed(4),{de:nom,w:[X,Z,cap],ancre:''}]);K.push([+(Math.max(t,br)+.5).toFixed(4),{de:nom,w:[X,Z,cap]}]);
@@ -87,9 +89,10 @@ export function composer(nom,lib,S,o={}){
  if(o.genre=='contre'){vk.push([0,{...pose(D0),...FRAPPE[0],de:'statue'}]);vk.push([Math.max(.02,HI[0].t-.004),{...pose(D0-.02),...FRAPPE[1]}])}else vk.push([0,pose(D0,cur)]);
  if(!o.seul)HI.forEach((h,i)=>{const[ty,z,d,f,re,dd]=h.ev,suiv=HI[i+1]?.t??9e9,g=(a,b)=>Math.min(a,suiv-b);if(vk[vk.length-1][0]<h.t-.012&&cur)vk.push([h.t,pose(h.D,cur)]);
   if(ty=='parade'){cur=DEV[re]||DEV.h;vk.push([g(h.t+.05,.02),pose(h.D+(dd||0)*.6,cur)]);if(suiv>h.t+.16){vk.push([g(h.t+.15,.01),pose(h.D+(dd||0),{...cur,t:cur.t.map(a=>a*.6),c:cur.c.map(a=>a*.8)})])}return}
+  if(o.pare?.includes(h.s)){cur=R([2,0,0],[4,0,0],[-6,0,0],[0,-.10,-.06],[.24,.0,.50],[.24,.0,.50]);vk.push([g(h.t+.05,.02),pose(h.D+(dd||0)*.6,cur)]);vk.push([g(h.t+.16,.01),pose(h.D+(dd||0),cur)]);return}
   const r=REAC[re];if(!r)throw new Error('réaction '+re);
   if(re=='choc_sol'){const A=APPUIS[ap],n=ap=='dos'?1:-1;vk.push([g(h.t+.04,.02),{...pose(h.D),c:[A.c[0],A.c[1]-.02,A.c[2]],t:[A.t[0]+26*n,0,0],h:[A.h[0]+34*n,0,0],ml:[.60,.06,.40],mr:[.60,.02,.40]}]);vk.push([g(h.t+.20,.01),pose(h.D+(dd||0))]);cur=null;return}
   const ch=r[2]&&r[2]!=ap;if(!r[1]){const p=pose(h.D+(dd||0)*.4,r[0]);p.c=r[0].c;p.b=r[0].b;vk.push([g(h.t+.10,.05),p]);ap=r[2];cur=null;vk.push([g(h.t+.30,.01),pose(h.D+(dd||0))]);return}
   vk.push([g(h.t+.052,.03),pose(h.D+(dd||0)*.45,r[0])]);if(ch)ap=r[2];cur=r[1];vk.push([g(h.t+(ch?.22:.19),.01),pose(h.D+(dd||0),cur)])});
- vk.push([+(Math.max(t,br)+.5).toFixed(4),{...vk[vk.length-1][1]}]);const mono=vk.filter((a,i)=>!i||a[0]>vk[i-1][0]+.0005).map(([a,p])=>[+a.toFixed(4),p]);
- const c={dur:K[K.length-1][0],dist:D0,k:K,ev:EV.sort((a,b)=>a[0]-b[0]),v:mono,seg,titre:o.titre,genre:o.genre,cam:o.cam,z:o.z,reel:1,brise:br,lame:nom=='brother'?'L':'R',carte:t=>t,tours:q.map(x=>x.k.some(k=>k[1].tour)),impacts:HI.map((h,i)=>[h.t,h.n,h.ev[0],h.t-(o.j?.[i]?.[1]??(lib[h.n].l?RETARD:-.004)),h.ev[4]])};compiler(c,GARDES);c.V=compiler({k:c.v},GARDES);return c}
+ vk.push([+(Math.max(t,br)+.5).toFixed(4),{...vk[vk.length-1][1]}]);const mono=vk.filter((a,i)=>!i||a[0]>vk[i-1][0]+.0005).map(([a,p])=>[+a.toFixed(4),o.sain?droites(p):p]);
+ const c={dur:K[K.length-1][0],dist:D0,k:K,ev:EV.sort((a,b)=>a[0]-b[0]),v:mono,seg,titre:o.titre,genre:o.genre,cam:o.cam,z:o.z,reel:1,brise:br,lame:nom=='brother'?'L':'R',sain:o.sain,carte:t=>t,tours:q.map(x=>x.k.some(k=>k[1].tour)),impacts:HI.map((h,i)=>[h.t,h.n,h.ev[0],h.t-(o.j?.[i]?.[1]??(lib[h.n].l?RETARD:-.004)),h.ev[4],h.s])};compiler(c,GARDES);c.V=compiler({k:c.v},GARDES);/* la même partition quand c'est un combattant qui la joue : ses mains sont armées */let H=null;Object.defineProperty(c,'H',{get:()=>H??=(H=compiler({k:c.v.map(([a,p])=>[a,droites(p)])},GARDES),H.sain=1,H)});return c}

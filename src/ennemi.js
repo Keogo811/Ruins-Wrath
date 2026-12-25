@@ -44,7 +44,7 @@ export class Ennemi extends Acteur{
  maj(dt,J){if(!this.vivant||this.scene)return;const h=J.heros,d=V().copy(h.pos).sub(this.pos),D=Math.hypot(d.x,d.z),cap=Math.atan2(d.x,d.z);this.J=J;this.naissance+=dt;if(this.loin==26&&this.arr>0&&(this.arr-=dt)<=0){this.vol=false;if(this.etat!='lance')this.loin=8}this.vit.multiplyScalar(Math.exp(-5*dt));this.pos.addScaledVector(this.vit,dt);
   if(this.naissance<this.dt0){const p=this.surgir(dt,J,this.naissance/this.dt0);if(p)this.afficher(p,dt);return}this.pos.y=this.hy||0;
   if(this.etat=='pris'){const u=this.duo,b=h.act;if(b&&b!==u.a&&b.cible===this&&b.clip===u.a.clip&&b.t>=u.t-.02)u.a=b;
-   if(b===u.a&&h.etat=='coup'&&b.t<b.clip.dur-.03){u.t=b.t;const q=lire(u.a.clip.V,b.t),c=Math.cos(u.cap),s=Math.sin(u.cap),k=Math.exp(-18*dt);u.d.multiplyScalar(k);const cb=u.cap+Math.PI;this.tourner(cb,26,dt);this.pos.set(u.o.x+(q.w[0]*c+q.w[1]*s)*u.U+u.d.x,0,u.o.z+(-q.w[0]*s+q.w[1]*c)*u.U+u.d.z);J.monde.pousser(this.pos,this.rayon,true);this.afficher(tourne(q,u.U/this.U),dt);return}
+   if(b===u.a&&h.etat=='coup'&&b.t<b.clip.dur-.03){u.t=b.t;const q=lire((this.type=='rival'&&u.a.clip.H)||u.a.clip.V,b.t),c=Math.cos(u.cap),s=Math.sin(u.cap),k=Math.exp(-18*dt);u.d.multiplyScalar(k);const cb=u.cap+Math.PI;this.tourner(cb,26,dt);this.pos.set(u.o.x+(q.w[0]*c+q.w[1]*s)*u.U+u.d.x,0,u.o.z+(-q.w[0]*s+q.w[1]*c)*u.U+u.d.z);J.monde.pousser(this.pos,this.rayon,true);this.afficher(tourne(q,u.U/this.U),dt);return}
    this.etat='sonne';this.sonne=J.ecole?.55:.40;this.duo=null;this.passer('attente',.40);this.mode='attente'}
   // un mur entre eux deux : elle en fait le tour
   if((this.tch-=dt)<0){this.tch=.12+Math.random()*.06;this.dev=J.ecole?null:J.monde.chemin(this.pos,h.pos)}const q=this.dev,A=q?q.cap:cap,L=q?Math.max(D,q.d):D;

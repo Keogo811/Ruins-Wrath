@@ -115,7 +115,7 @@ La **fureur** appartient au joueur. Trois crans, remplis en frappant, en parant,
 
 La **peur** appartient aux ennemis. Chaque exécution et chaque contre la fait monter, plus vite s'ils s'enchaînent en moins de huit secondes. Les ennemis hésitent, puis paniquent un par un, selon leur courage. Un ennemi en panique peut être exécuté sans être à genoux. Être touché fait baisser la peur. Les géants ne fuient pas.
 
-La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur est au plus haut, il faut encore enchaîner les mises à mort sans être touché : une barre rouge se remplit. Pleine, tout fuit pendant huit secondes. Les géants se jettent à quatre pattes, la phalange se brise, la marée s'écarte. Un géant déjà entamé peut être exécuté. Ensuite ils se ressaisissent, plus courageux, et la terreur suivante coûte plus cher.
+La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur est au plus haut, il faut encore enchaîner les mises à mort sans être touché : une barre rouge se remplit. Pleine, tout fuit pendant huit secondes. Les géants se jettent à quatre pattes, la phalange se brise, la marée s'écarte. Un géant déjà entamé peut être exécuté. Ensuite ils se ressaisissent, plus courageux, et la terreur suivante coûte plus cher. Tant qu'elle dure, le joueur a la présence d'un adversaire de duel : ombre géante étirée devant lui, lumière qui baisse, caméra au ras du sol, regard qui laisse un trait, et la signature de son personnage.
 
 ## Ennemis
 
@@ -156,17 +156,18 @@ Tous parent une partie des balles ; Red Kitsune et le Cuman en renvoient. Chaque
 - **Présence** : la caméra s'abaisse et la focale s'allonge, il paraît plus grand sans changer de taille. Son ombre s'étire jusqu'au joueur et la lumière baisse autour de lui.
 - **Poids** : ses coups lourds repoussent le joueur, entaillent le sol, marquent les murs et brisent les colonnes.
 - **Signatures** : Red Kitsune laisse un sillage rouge quand elle file, les coups de Brother fendent la réalité comme un miroir, chaque pas et chaque coup du Cuman creusent le sol et les murs. Pour le joueur comme pour l'adversaire.
-- **Scènes** : quand l'adversaire perd une vie, les deux combattants se jettent l'un sur l'autre. Lames verrouillées la première fois, puis un échange où il place sa signature avant que les deux se croisent. Entrée les passe.
+- **Scènes** : quand l'adversaire perd une vie, les deux combattants se jettent l'un sur l'autre. Trois formes, tirées sans répétition : lames verrouillées, échange où il place sa signature, et mêlée. Une mêlée enchaîne trois ou quatre phrases de coups, de parades et de reprises jusqu'au coup qui projette ; elles sont tirées au sort dans le répertoire des deux combattants. Une parade parfaite en ouvre parfois une courte, que le joueur gagne. Entrée les passe.
+- **Brother** sort les armes de son dos : fusil d'assaut et fusil à pompe, dans deux attaques imparables (la rafale, la chevrotine), dans les contres, les exécutions et les scènes.
 - **Fin** : l'adversaire vient achever le joueur vaincu ; sa propre chute a aussi sa scène.
 - **Attitudes** : quatre gestes par combattant, faits en marchant. Ce ne sont pas des ouvertures : il pare et reprend aussitôt.
 
 ## Défaite
 
-Chaque combattant a deux chutes, selon le coup reçu. Elles servent dans tous les modes, et aux adversaires des duels. Un clic abrège.
+Chaque combattant a trois chutes, selon le coup reçu. Le reste du monde s'éteint autour de lui. Elles servent dans tous les modes, et aux adversaires des duels. Un clic abrège.
 
 ## Cratères et secousses
 
-Les coups lourds creusent la pierre, au sol et sur les murs : héros, Champion, golems, colosses. Les marques restent jusqu'au changement de décor, ou jusqu'à ce que de nouvelles les remplacent. La caméra tremble selon la force du coup et sa distance ; la pause permet de régler ou de couper ces tremblements.
+Les coups lourds creusent la pierre, au sol et sur les murs : héros, Champion, golems, colosses. Ceux du Cuman labourent le sol : grand trou, répliques autour, fentes et blocs projetés. Les marques restent jusqu'au changement de décor, ou jusqu'à ce que de nouvelles les remplacent. La caméra tremble selon la force du coup et sa distance ; la pause permet de régler ou de couper ces tremblements.
 
 ## Décors de l'arène
 
@@ -205,8 +206,9 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/presence.js` | Ombre géante, regard, lumière, marques sur le sol et les murs |
 | `src/mural.js` | L'adversaire sur les murs |
 | `src/assaut.js` | L'attaque du joueur lancée depuis un mur |
-| `src/scenes.js` | Scènes à deux des duels, mise à mort du joueur, chutes : partitions, distances et caméra |
-| `src/defaites.js` | Les six chutes |
+| `src/scenes.js` | Scènes à deux des duels, mise à mort du joueur, chutes : distances, coups et caméra |
+| `src/partitions.js` | Poses et enchaînements des scènes : verrou, échange, mêlées |
+| `src/defaites.js` | Les neuf chutes |
 | `src/crateres.js` | Cratères au sol et sur les murs |
 | `src/secousse.js` | Tremblements de la caméra |
 | `src/sillage.js` | Le sillage rouge de Red Kitsune |

@@ -40,7 +40,28 @@ const brother={
   [.90,{y:26,inc:14,bas:.27,cz:.16,w:[0,1.42,0],m:[.38,-.46,.0],L:[.3,.7,.5],g:[-.04,.08,.95],gd:[0,.06,1],G:[.17,1.0,46,0,20]}],
   [.95,{y:12,inc:-4,bas:.18,cz:.06,m:[.40,-.40,.02],L:[.3,.7,.5],g:[.02,.32,.76],gd:[0,.5,.86]}],
   [1.12,{y:4,inc:8,bas:.16,m:[.30,-.30,.40],L:[.0,.8,.5],g:[.12,-.20,.60],gd:[-.2,.1,.95]}],
-  [1.36,{...Bb,w:[0,1.42,0],G:[.15,1.72,6],D:[-.17,1.12,48,0,14]}]],{base:Bb,ev:[[.40,'coup','torse',[0,.1,1],1.5],[.61,'tir','torse',[0,.1,1],1],[.74,'tir','torse',[0,.1,1],1],[.91,'gros','tete',[0,.3,1],1.6]],coups:[.61,.74,.91],titre:'Le vide-chargeur',nerf:1})};
+  [1.36,{...Bb,w:[0,1.42,0],G:[.15,1.72,6],D:[-.17,1.12,48,0,14]}]],{base:Bb,ev:[[.40,'coup','torse',[0,.1,1],1.5],[.61,'tir','torse',[0,.1,1],1],[.74,'tir','torse',[0,.1,1],1],[.91,'gros','tete',[0,.3,1],1.6]],coups:[.61,.74,.91],titre:'Le vide-chargeur',nerf:1}),
+ /** La rafale : le fusil d'assaut sort du dos, balaie à bout portant, et la crosse termine. */
+ rafale:geste(.42,[[0,{w:[0,0,0],...Bb}],
+  [.15,{y:-14,inc:10,bas:.20,m:[.24,-.30,.40],L:[-.2,.8,.5],g:[.18,.32,-.22],gd:[.1,.5,-.85],gL:[.2,.8,.5],gp:[.9,.5,-.3],arme:'stg44',D:[-.17,-.30,48,0,26]}],
+  [.30,{y:-52,inc:16,bas:.28,cz:.06,w:[0,.30,0],g:[.02,-.12,.44],gd:[-.66,0,.75],gL:[0,1,0],gp:[.9,-.7,-.1],G:[.16,.74,10]}],
+  ...[0,1,2,3,4,5].flatMap(i=>[[.42+i*.062,{y:-54+i*8,inc:6,bas:.27,cz:.02,w:[0,.34+i*.10,0],g:[.04,-.09,.35],gd:[-.62+i*.06,.06,.78],gL:[-.04,1,-.08],gp:[.9,-.7,-.1],...(i==3?{D:[-.17,.40,44,0,18]}:{})}],[.448+i*.062,{y:-50+i*8,inc:15,bas:.28,cz:.06,g:[.02,-.12,.44],gd:[-.62+i*.06,0,.78],gL:[0,1,0],gp:[.9,-.7,-.1]}]]),
+  [.92,{y:-58,inc:4,bas:.22,cz:-.02,w:[0,1.0,0],g:[.34,.02,.02],gd:[-.1,.95,.25],gL:[.3,.2,-.9],gp:[.9,-.2,-.4]}],
+  [1.02,{y:34,inc:30,bas:.30,cz:.18,w:[0,1.5,0],g:[-.08,.16,.78],gd:[.20,.62,-.76],gL:[-.1,.76,.62],gp:[.9,-.1,.1],D:[-.14,1.98,8]}],
+  [1.12,{y:52,inc:34,bas:.30,cz:.14,g:[-.36,.04,.60],gd:[.5,.5,-.7],gL:[-.2,.8,.5],gp:[.9,-.1,.1]}],
+  [1.30,{y:-10,inc:20,bas:.20,g:[.12,-.20,.40],arme:null}],
+  [1.44,{...Bb,w:[0,1.5,0],G:[.15,1.80,6],D:[-.17,1.20,48,0,14]}]],{base:Bb,ev:[0,1,2,3,4,5].map(i=>[.42+i*.062,'tir',i%2?'ventre':'torse',[0,.1,1],.9]).concat([[1.02,'gros','tete',[-1,.3,.2],1.8]]),coups:[0,1,2,3,4,5].map(i=>.42+i*.062),titre:'La rafale'}),
+ /** La chevrotine : deux coups de fusil à pompe. Le premier plie, le second sous le menton. */
+ chevrotine:geste(.40,[[0,{w:[0,0,0],...Bb}],
+  [.15,{y:-14,inc:12,bas:.22,m:[.24,-.30,.40],L:[-.2,.8,.5],g:[.18,.32,-.22],gd:[.1,.5,-.85],gL:[.2,.8,.5],gp:[.9,.5,-.3],arme:'pompe',D:[-.17,-.30,48,0,26]}],
+  [.30,{y:-40,inc:20,bas:.32,cz:.10,w:[0,.70,0],g:[.02,-.18,.48],gd:[-.60,0,.80],gL:[0,1,0],gp:[.9,-.7,-.1],G:[.16,1.20,10]}],
+  [.40,{y:-46,inc:-16,bas:.24,cz:-.06,w:[0,.86,0],g:[.06,.0,.24],gd:[-.58,.16,.80],gL:[-.05,1,-.14],gp:[.9,-.7,-.1],D:[-.17,.40,48,0,20]}],
+  [.54,{y:-42,inc:0,bas:.24,cz:.0,g:[.08,-.10,.30],gd:[-.55,.30,.78],gL:[-.1,.95,-.3],gp:[.9,-.7,-.1]}],
+  [.68,{y:-34,inc:22,bas:.40,cz:.14,w:[0,1.55,0],g:[.0,-.24,.54],gd:[-.46,.56,.68],gL:[-.1,.76,-.62],gp:[.9,-.6,-.1],D:[-.14,2.05,8]}],
+  [.74,{y:-40,inc:-10,bas:.20,cz:.0,g:[.05,-.10,.32],gd:[-.44,.72,.54],gL:[-.1,.62,-.76],gp:[.9,-.6,-.1],G:[.16,1.30,40,0,24]}],
+  [.92,{y:-36,inc:-6,bas:.16,g:[.10,-.16,.34],gd:[-.30,.70,.64],gL:[-.1,.7,-.7],gp:[.9,-.6,-.1]}],
+  [1.10,{y:-26,inc:14,bas:.17,g:[.12,-.20,.40],arme:null}],
+  [1.28,{...Bb,w:[0,1.55,0],G:[.15,1.85,6],D:[-.17,1.25,48,0,14]}]],{base:Bb,ev:[[.40,'tir','torse',[0,.1,1],1.6],[.405,'gros','torse',[0,.1,1],1.5],[.74,'tir','tete',[0,1,.2],1.6],[.745,'gros','tete',[0,1,.2],2]],plombs:[.40,.74],coups:[.40,.74],titre:'La chevrotine'})};
 // ================================================================ RED KITSUNE : elle n'insiste pas, elle passe
 const Kg={G:[.02,.26,4],D:[-.06,-.20,52]},Kb={m:[.24,-.80,.04],L:[.84,-.44,.26],g:[.13,-.80,.30],gL:[0,.54,.84],inc:2,bas:.08,cz:-.02,y:-34,...Kg};
 const kitsune={
@@ -126,9 +147,11 @@ const cuman={
   [1.58,{...Cb,w:[0,1.66,360],G:[.17,1.86,382],D:[-.17,1.52,398]}]],{base:Cb,tr:[[.60,.74],[.88,1.12]],ev:[[.70,'gros','torse',[0,.1,1],1.5],[1.00,'gros','torse',[1,-.2,0],1.4]],titre:'Le dos tourné'})};
 export const ROUGES={brother,kitsune,cuman};
 /** Dans les mains du joueur, aucun de ces gestes n'attend : on entre dans le mouvement déjà lancé, plus vite, et on en sort sur le dernier coup. [départ, vitesse] */
-export const VIF={belier:[.26,1.75],equarrir:[.24,1.75],vider:[.22,1.85],lune:[.38,1.65],petales:[.18,2.1],faucon:[.22,1.75],sable:[.26,1.75],reverence:[.60,1.65],dos:[.54,1.7]};
+export const VIF={belier:[.26,1.75],equarrir:[.24,1.75],vider:[.22,1.85],rafale:[.14,1.55],chevrotine:[.14,1.6],lune:[.38,1.65],petales:[.18,2.1],faucon:[.22,1.75],sable:[.26,1.75],reverence:[.60,1.65],dos:[.54,1.7]};
 for(const n in ROUGES)for(const k in ROUGES[n]){const c=ROUGES[n][k];c.lame=n=='brother'?'L':'R';c.id=k;c.carte=t=>t;compiler(c,GARDES)}
+/** Un coup de fusil à pompe : une gerbe, un nuage, et l'air qui claque. */
+export function chevrotine(J,a,q){for(let i=0;i<8;i++){const d=q.d.clone().add(V((Math.random()-.5)*.22,(Math.random()-.5)*.16,(Math.random()-.5)*.22)).normalize();J.fx.tir(q.p,q.p.clone().addScaledVector(d,4+Math.random()*5))}J.fx.eclat(q.p,1.9,['#ffffff','#ff9a3a'],.12);J.part.fumee?.(q.p,7,.22,q.d);J.part.etincelles(q.p,q.d.clone(),34,'#ffb04a',1.5);J.trembler?.(.55);J.choc(.05,.012);if(J.duel||J.tterr>0)J.fx.briserAir(q.p.clone().addScaledVector(q.d,.5),1.1);son('tir',{h:.55});son('gros',{v:.8,h:.9});setTimeout(()=>son('recharge',{v:.7,h:.8}),170)}
 /** La poussière, les détonations et la pierre qui accompagnent le geste, entre t0 et t1. */
 export function accents(J,a,clip,t0,t1){const f=a.avant(V()),n=a.nom;if(clip.sable&&t0<clip.sable&&t1>=clip.sable){const p=a.os('foot_R').clone();p.y=Math.max(p.y,.3);J.fx.poussiere(p.clone().addScaledVector(f,.8),16,.34,3.4);J.part.fumee?.(p,8,.26,f.clone().setY(.45));J.part.etincelles(p,f.clone().setY(.7),20,'#d8c49a',1.2);son('sol')}
- for(const t of clip.coups||[])if(t0<t&&t1>=t){const c=a.corps.canon?.();const o=a.canon?a.canon():null;if(o||c){const q=o||c;J.fx.eclat(q.p,.7,TON[n],.08);J.part.fumee?.(q.p,2,.08,q.d);son('tir')}}
+ for(const t of clip.coups||[])if(t0<t&&t1>=t){const c=a.corps.canon?.();const o=a.canon?a.canon():null;if(o||c){const q=o||c;if(clip.plombs?.includes(t))chevrotine(J,a,q);else{J.fx.eclat(q.p,q.arme?1:.7,TON[n],.08);J.part.fumee?.(q.p,2,.08,q.d);if(q.arme){J.fx.tir(q.p,q.p.clone().addScaledVector(q.d,9));J.trembler?.(.20);J.part.douille(q.p.clone().addScaledVector(q.d,-.5),V(Math.cos(a.cap),.7,-Math.sin(a.cap)).multiplyScalar(-1))}son('tir')}}}
  if(clip.sol&&t0<clip.touche&&t1>=clip.touche){const p=a.pos.clone().addScaledVector(f,1.1);J.fx.onde(p.clone().setY(p.y+.05),5,.5);J.fx.poussiere(p,14,.3,3);J.part.fissure(p,3);J.fx.debris(p,V(0,3,0),20,.015,.05);J.secouer(.024);son('gros')}}

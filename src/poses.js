@@ -4,7 +4,7 @@ import{direct}from'./corps.js';import{GARDES}from'./mouvements.js';
 const TAB=['w','c','b','t','h','ml','mr','el','er','pl','pr'],SCA=['deux','appui','rg','k','g'],D=Math.PI/180;
 export const lisse=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 /** Mélange de deux poses (k=0 : a, k=1 : b). */
-export function mix(a,b,k){if(k<=0)return a;if(k>=1)return b;const r={tr:b.tr};for(const c of TAB){const A=a[c],B=b[c],n=Math.max(A.length,B.length);r[c]=Array.from({length:n},(_,i)=>(A[i]||0)+((B[i]||0)-(A[i]||0))*k)}for(const c of SCA)r[c]=a[c]+(b[c]-a[c])*k;for(const c of['ol','or'])r[c]=a[c].clone().slerp(b[c],k);return r}
+export function mix(a,b,k){if(k<=0)return a;if(k>=1)return b;const r={tr:b.tr,sain:Math.max(a.sain||0,b.sain||0),arme:b.arme};for(const c of TAB){const A=a[c],B=b[c],n=Math.max(A.length,B.length);r[c]=Array.from({length:n},(_,i)=>(A[i]||0)+((B[i]||0)-(A[i]||0))*k)}for(const c of SCA)r[c]=a[c]+(b[c]-a[c])*k;for(const c of['ol','or'])r[c]=a[c].clone().slerp(b[c],k);return r}
 /** Retire le déplacement de la partition : c'est le jeu qui déplace le combattant. Renvoie aussi ce déplacement. */
 export function locale(p){const[x,z,a]=p.w,n=Math.round(a/360)*360,r={...p,w:[0,0,a-n]};for(const c of['pl','pr']){r[c]=[...p[c]];r[c][0]-=x;r[c][2]-=z;r[c][3]-=n}return{p:r,x,z}}
 /** Pose de scène ramenée sur le personnage lui-même : place et cap retirés, pieds à son échelle. */

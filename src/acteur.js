@@ -15,7 +15,7 @@ export class Acteur{
   const n=Math.max(1,Math.min(3,Math.round(dt/.0125)));if(dt>0)for(let i=0;i<n;i++)this.corps.poser(p,dt/n);else this.corps.poser(p,0)}
  os(k,o=V()){return o.copy(this.corps.os(k)).applyMatrix4(this.int.matrixWorld)}
  lame(){const l=this.corps.lame();return l&&l.map(v=>v.applyMatrix4(this.int.matrixWorld))}
- canon(){const c=this.corps.canon();return c&&{p:c.p.applyMatrix4(this.int.matrixWorld),d:c.d.transformDirection(this.int.matrixWorld)}}
+ canon(){const c=this.corps.canon();return c&&{p:c.p.applyMatrix4(this.int.matrixWorld),d:c.d.transformDirection(this.int.matrixWorld),arme:c.arme}}
  avant(o=V()){return o.set(Math.sin(this.cap),0,Math.cos(this.cap))}
  tourner(a,v,dt){const d=angle(this.cap,a);this.cap+=d*(1-Math.exp(-v*dt))}
 }

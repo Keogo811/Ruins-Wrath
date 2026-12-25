@@ -64,11 +64,15 @@ yD=yV+.035;zD=zb-.040
 v,f=gbox(.150,.150,.022,4,4,.006);b.add(gil(v+A([0,.035,.045]),-1),f,'plaque','spine01')
 for x in(-.055,.055):
     for y in(-.055,.055):v,f=lathe([(.0065,0),(.0065,.004),(.0035,.007)],8);b.add(place(v,A([x,yD+y,zD-.028]),y=(0,0,-1)),f,'acier','spine01')
+DOS={}
 for fic,s_,dz,cz_,ec,ang in(('pompe',-1,-.034,.085,.95,36),('stg44',1,-.078,.075,.96,36)):
     ax=A([s_*math.sin(math.radians(ang)),math.cos(math.radians(ang)),0]);o=A([0,yD+.015,zD+dz]);nx=A([0,0,-1.])
-    arme(b,fic,lambda P,o=o,ax=ax,cz_=cz_,s_=s_:place(np.asarray(P)+A([0,-.02,cz_]),o,x=nx*s_,z=-ax),'spine01',ec,.34)
+    os_={'pompe':'dosA','stg44':'dosB'}[fic];pose_=lambda P,o=o,ax=ax,cz_=cz_,s_=s_:place(np.asarray(P)+A([0,-.02,cz_]),o,x=nx*s_,z=-ax)
+    arme(b,fic,pose_,os_,ec,.34)
+    # repères de l'arme : poignée, garde-main, bouche, dessus
+    q_=lambda *v:pose_(A([v])*ec)[0].tolist();PR={'stg44':((0,-.012,.028),(0,.030,-.235),(0,.063,-.482)),'pompe':((0,.012,.095),(0,.022,-.265),(0,.055,-.565))}[fic];DOS[fic]=dict(os=os_,main=q_(*PR[0]),avant=q_(*PR[1]),bouche=q_(*PR[2]),haut=(A(q_(0,1,0))-A(q_(0,0,0))).tolist(),canon=(A(q_(0,0,-1))-A(q_(0,0,0))).tolist())
     for d_ in(-.125,.105): # colliers de cuir à boucle
-        c=o+ax*d_;V,F=torus(1,.12,18,6);V=A(V)*A([.030,.052,.050]);b.add(place(V,c+nx*0,y=ax,x=nx),F,'cuir','spine01');v,f=box(.030,.024,.010,.002);b.add(place(v,c+nx*.033,y=ax,z=nx),f,'acier','spine01')
+        c=o+ax*d_;V,F=torus(1,.12,18,6);V=A(V)*A([.030,.052,.050]);b.add(place(V,c+nx*0,y=ax,x=nx),F,'cuir','col'+os_[-1]);v,f=box(.030,.024,.010,.002);b.add(place(v,c+nx*.033,y=ax,z=nx),f,'acier','col'+os_[-1])
 # grenades à manche au ceinturon
 for a in(128,-128):
     L_=[(lathe([(.010,-.13),(.0125,-.125),(.0110,-.02),(.0115,.03),(.030,.034),(.031,.040),(.031,.110),(.028,.115),(.004,.116)],12),'arme_noir'),(lathe([(.0135,-.085),(.0150,-.082),(.0150,-.060),(.0135,-.057)],12),'sangle')];B_([((A(v)*A([1,-1,1]),[q[::-1] for q in f]),m) for (v,f),m in L_],a,-.02,.030,8 if a>0 else -8)
@@ -222,4 +226,4 @@ v,f=lathe([(.012,-.070),(.0145,-.067),(.0145,-.058),(.011,-.056)],14,.85,1.15);b
 M_=dict(gilet=dict(c='#34383c',r=.9,k='tissu'),cuivre=dict(c='#8a4f2c',r=.4,m=.9,k='metal'),drap=dict(c='#1f2226',r=.95,k='tissu'),capote=dict(c='#1b1c20',r=.96,k='tissu',ds=True),sangle=dict(c='#2f3134',r=.9,k='tissu'),poche=dict(c='#2f3336',r=.92,k='tissu'),plaque=dict(c='#2c3036',r=.44,m=.55,k='metal'),casque=dict(c='#2b2f34',r=.42,m=.55,k='metal'),acier=dict(c='#5b6067',r=.38,m=.9,k='metal'),cuir=dict(c='#111113',r=.5,k='cuir'),gomme=dict(c='#16181b',r=.5,k='gomme'),laiton=dict(c='#a07a3c',r=.35,m=.9,k='metal'),noyer=dict(c='#5a3019',r=.45,k='bois'),
  arme_noir=dict(c='#141619',r=.42,m=.5,k='metal'),arme_acier=dict(c='#454b53',r=.32,m=.9,k='metal'),lame=dict(c='#aab0b8',r=.22,m=.95,k='metal'),rouge=dict(c='#a3141c',r=.85,k='tissu',ds=True),rouge_peint=dict(c='#a81c22',r=.8),peinture=dict(c='#b9b7aa',r=.85),lueur=dict(c='#3a0402',r=.08,e=[1,.022,.012],ao=0))
 g=[[12,28,20],[62,78,52]];pose=dict(y=-.052,rot=dict(root=[4,10,0],spine05=[3,-3,0],spine03=[4,-4,0],spine01=[4,-6,0],neck01=[2,3,0],head=[3,4,-2]),aim={'clavicle_L':['upperarm01_L',[1,.10,.02]],'clavicle_R':['upperarm01_R',[-1,.08,.06]],'upperarm01_L':['lowerarm01_L',[.66,-1,-.10]],'lowerarm01_L':['wrist_L',[.02,-.66,.80]],'upperarm01_R':['lowerarm01_R',[-.62,-1,-.04]],'lowerarm01_R':['wrist_R',[-.02,-.62,.80]]},pieds=dict(L=dict(x=.235,z=.17,yaw=20),R=dict(x=-.235,z=-.15,yaw=-30)),main=dict(R=dict(d=[-.02,-.42,.90],up=[.10,.90,.42],poing=g),L=dict(d=[-.22,-.60,.72],up=[.10,.72,.66],poing=[[62,78,52]]*2)))
-if __name__=='__main__':b.export('out/brother.glb',M_,os_armes(b,.03,.03)+robe_os(yb,.62),meta=dict(pose=pose,pts=dict(lame=['armeL',main_(b,'L',A([[0,.08,0]]))[0].tolist(),main_(b,'L',A([[0,.335,0]]))[0].tolist()],canon=bouche(b,'R'))))
+if __name__=='__main__':b.export('out/brother.glb',M_,os_armes(b,.03,.03)+robe_os(yb,.62)+[(d['os'],'spine01',A(d['main'])) for d in DOS.values()]+[('col'+d['os'][-1],'spine01',A(d['main'])) for d in DOS.values()],meta=dict(pose=pose,pts=dict(dos=DOS,lame=['armeL',main_(b,'L',A([[0,.08,0]]))[0].tolist(),main_(b,'L',A([[0,.335,0]]))[0].tolist()],canon=bouche(b,'R'))))
