@@ -8,8 +8,8 @@ export function projectiles(J,s){
  const CE=Array.from({length:4},()=>{const o=new T.Group(),m=new T.MeshBasicMaterial({color:hd('#ff3a22'),transparent:true,depthWrite:false,side:T.DoubleSide}),a=new T.Mesh(new T.RingGeometry(.94,1,48),m),b=new T.Mesh(new T.RingGeometry(.90,1,48),m);a.rotation.x=b.rotation.x=-Math.PI/2;o.add(a,b);o.visible=false;fx.groupe.add(o);return o});let ic=0;
  return{liste:L,
   /** Balle tirée par k, qui passera par `vers`. */
-  balle(k,de,vers,v){const o=BA[ib++%12],d=vers.clone().sub(de).normalize(),D=de.distanceTo(vers);o.visible=true;// le canon peut dépasser d'un mur : le premier pas part du corps du tireur
-   L.push({q:'balle',k,o,p:k.centre().setY(de.y),pre:de.clone(),de:de.clone(),d,v,t:0,T:D/v,vu:false})},
+  balle(k,de,vers,v,e=1){const o=BA[ib++%12],d=vers.clone().sub(de).normalize(),D=de.distanceTo(vers);o.visible=true;// le canon peut dépasser d'un mur : le premier pas part du corps du tireur
+   o.e=e;L.push({q:'balle',k,o,p:k.centre().setY(de.y),pre:de.clone(),de:de.clone(),d,v,t:0,T:D/v,vu:false})},
   /** Bloc lancé en cloche, retombe sur `vers` après T secondes. */
   bloc(k,o,vers,T_,r,gros){const de=o.position.clone(),v=V((vers.x-de.x)/T_,(vers.y-de.y)/T_+.5*G*T_,(vers.z-de.z)/T_),c=CE[ic++%4];c.position.set(vers.x,vers.y+.05,vers.z);c.visible=true;c.r=r;L.push({q:'bloc',k,o,p:o.position,v,t:0,T:T_,r,gros,c,w:V(al(-4,4),al(-3,3),al(3,7)),vers:vers.clone()})},
   /** Le joueur a paré : la balle repart, ou le bloc s'ouvre en deux. */
@@ -17,7 +17,7 @@ export function projectiles(J,s){
   de(k){return L.find(p=>p.k===k)},
   vider(){for(const p of L){p.o.visible=false;if(p.c){p.c.visible=false;s.remove(p.o)}}L.length=0},
   maj(dt){for(let i=L.length;i--;){const p=L[i],h=J.heros;p.t+=dt;
-   if(p.q=='balle'){const a=p.p.clone();if(p.pre){p.p.copy(p.pre);p.pre=null}p.p.addScaledVector(p.d,p.v*dt);p.o.position.copy(p.p);p.o.lookAt(p.p.clone().add(p.d));p.o.scale.set(1,1,Math.min(2.2,p.t*p.v+.1));let fin=p.t>1.6||p.p.y<0;
+   if(p.q=='balle'){const a=p.p.clone();if(p.pre){p.p.copy(p.pre);p.pre=null}p.p.addScaledVector(p.d,p.v*dt);p.o.position.copy(p.p);p.o.lookAt(p.p.clone().add(p.d));p.o.scale.set(p.o.e,p.o.e,Math.min(2.2,p.t*p.v+.1));let fin=p.t>1.6||p.p.y<0;
     // le décor arrête les balles, et s'use
     const c=J.monde.barre(a,p.p);if(c){fin=true;son('balle',{v:.5});J.part.etincelles(c.p,p.d.clone().negate(),8);p.k.arr=0;if(c.col&&J.monde.frapper(c.col,14,p.d))son('brise')}
     else if(!p.vu){const q=h.pos,x=q.x-a.x,z=q.z-a.z,l=x*p.d.x+z*p.d.z;if(l<=p.v*dt+.25){p.vu=true;const e=Math.abs(x*p.d.z-z*p.d.x),y=a.y+p.d.y*l-q.y,r=J.subir(p.k,{l:e,port:.42,sur:e<.42&&y>-.05&&y<1.75,deg:p.k.degats,recul:.25,dir:p.d});if(r=='touche')fin=true}}

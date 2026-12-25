@@ -20,7 +20,7 @@ export const MOBS={
  arrache:{dur:1.25,touche:9,k:[[0,{de:'statue'}],[.36,{b:[26,0,0],t:[38,0,0],h:[-20,0,0],c:[0,-.34,.04],pl:[.22,0,.24,14,0],pr:[.22,0,-.16,20,0],ml:[-.02,-.66,.72],mr:[-.02,-.66,.72]}],[.62,{c:[0,-.38,.0],t:[42,0,0]}],[.86,{b:[4,0,0],t:[10,0,0],h:[0,0,0],c:[0,-.12,-.02],ml:[.02,-.10,.86],mr:[.02,-.10,.86]}],[1.10,{b:[-8,0,0],t:[-14,0,0],h:[4,0,0],c:[0,-.04,-.05],ml:[.10,.84,.16],mr:[.10,.84,.16]}],[1.25,{}]]},
  jet:{dur:1.30,touche:.42,k:[[0,{de:'statue',b:[-8,0,0],t:[-14,0,0],h:[4,0,0],c:[0,-.04,-.05],ml:[.10,.84,.16],mr:[.10,.84,.16]}],[.28,{b:[-14,0,0],t:[-28,0,0],h:[14,0,0],c:[0,-.12,-.12],ml:[.10,.80,-.24],mr:[.10,.80,-.24],pl:[.20,.10,.30,10,-10]}],[.42,{w:[0,.25,0],pl:[.20,0,.44,10,0],b:[16,0,0],t:[16,0,0],h:[-14,0,0],c:[0,-.18,.10],ml:[.02,.40,.86],mr:[.02,.40,.86]}],[.56,{b:[24,0,0],t:[40,0,0],ml:[.0,-.40,.86],mr:[.0,-.40,.86],c:[0,-.24,.14]}],[1.10,{de:'statue',w:[0,.25,0]}],[1.30,{de:'statue',w:[0,.25,0]}]]}};
 for(const n in MOBS){const c=MOBS[n];if(!c.k[0][1].de)c.k[0][1].de='statue';compiler(c,GARDES)}
-ENNEMI.arrache=MOBS.arrache;ENNEMI.jet=MOBS.jet;
+MOBS.envol.rouge=1;ENNEMI.arrache=MOBS.arrache;ENNEMI.jet=MOBS.jet;
 const melange=(p,q,L)=>{const r={...p};for(const k of L)r[k]=q[k];return r},BRAS=['ml','mr','ol','or','el','er'];
 /** Statue féminine : elle tourne autour de sa proie, s'envole, enchaîne deux coups. */
 export class Danseuse extends Ennemi{

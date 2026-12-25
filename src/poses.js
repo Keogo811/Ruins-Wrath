@@ -14,7 +14,8 @@ export function pivoter(p,a){if(!a)return p;const c=Math.cos(a),s=Math.sin(a),r=
 /** Le haut du corps vise, les jambes continuent de courir. */
 export function viser(p,q,k,pente){if(k<=.001)return p;const cap=q.b[1]+q.t[1],h=(cap-p.b[1])*.35,r=mix(p,{...q,w:p.w,pl:p.pl,pr:p.pr,c:p.c,b:[p.b[0]*.6,p.b[1]+h,p.b[2]],t:[q.b[0]+q.t[0]-p.b[0]*.6-pente*.62,cap-p.b[1]-h,q.t[2]],h:[q.h[0]-pente*.30,q.h[1],q.h[2]]},k);return r}
 const fab=(n,o)=>direct({...structuredClone(GARDES[n]),...o},n=='brother'?'L':n=='statue'?'':'R');
-export function enLair(n,vy,double){const m=Math.max(-1,Math.min(1,vy/6)),h=.5+.5*m; // montée : genoux hauts ; chute : jambes qui s'ouvrent
+export function enLair(n,vy,plane=0){const a=enLair_(n,vy);if(plane<.01)return a;/* chute planée : buste droit, bras ouverts, jambes qui traînent */const q={...a,b:[a.b[0]-7,a.b[1],a.b[2]],t:[a.t[0]-9,a.t[1],a.t[2]],h:[a.h[0]+12,a.h[1],a.h[2]],ml:[a.ml[0]+.16,a.ml[1]+(n=='brother'?.18:.26),a.ml[2]*.5],mr:[a.mr[0]+.12,a.mr[1]+(n=='cuman'?.0:.24),a.mr[2]*.7],pl:[a.pl[0],a.pl[1]+.06,a.pl[2]-.10,a.pl[3],26],pr:[a.pr[0],a.pr[1]-.04,a.pr[2]-.04,a.pr[3],58]};return mix(a,q,plane)}
+function enLair_(n,vy){const m=Math.max(-1,Math.min(1,vy/6)),h=.5+.5*m; // montée : genoux hauts ; chute : jambes qui s'ouvrent
  const j={c:[0,.02,0],b:[4+10*h,n=='cuman'?-10:0,0],t:[6+12*h,0,0],h:[-14,0,0],pl:[.10,.16+.40*h,.30,6,20],pr:[.13,.10+.16*h,-.34,12,46]};
  if(n=='kitsune')return fab(n,{...j,pl:[.02,.12+.44*h,.26,4,40],pr:[.06,.04+.08*h,-.30,8,64],mr:[.52,-.42,-.42],or:[[.2,-.8,.3],[.80,.10,-.60]],ml:[.62,-.10,-.10],ol:[[.8,-.3,.3],[.1,.9,.2]]});
  if(n=='cuman')return fab(n,{...j,mr:[.66,.10,.10],or:[[.5,.3,.6],[.45,.75,-.45]],ml:[.60,-.30,.30],ol:[[.4,-.2,.9],[0,1,.2]]});

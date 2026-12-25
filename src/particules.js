@@ -13,6 +13,8 @@ export function particules(s,fx,cam){
  const NI=170,EN=Array.from({length:NI},()=>({p:V(),v:V(),t:9,d:1,e:1,sol:0,r:0})),en=inst(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:'#050507'}),NI);let ii=0;
  // fumée grise qui monte
  const NF=36,FU=Array.from({length:NF},()=>({p:V(),v:V(),t:9,d:1,g:1})),fu=inst(new T.CircleGeometry(1,10),new T.MeshBasicMaterial({color:'#8b9096',transparent:true,opacity:.42,depthWrite:false}),NF);let iu=0;
+ // voile d'une chute planée
+ const NV=40,VO=Array.from({length:NV},()=>({p:V(),v:V(),a:V(),r:V(),t:9,d:1,e:1})),vo=inst(new T.CircleGeometry(1,4),new T.MeshBasicMaterial({color:'#ffffff',side:T.DoubleSide}),NV),TV={brother:new T.Color('#cfe0ea'),kitsune:new T.Color('#d3202e'),cuman:HD('#ff9a3a')};for(let i=0;i<NV;i++)vo.setColorAt(i,TV.brother);let iv=0;
  // douilles
  const ND=16,DO=Array.from({length:ND},()=>({p:V(),v:V(),a:V(),r:V(),t:9})),dou=inst(new T.CylinderGeometry(.006,.006,.028,6),new T.MeshBasicMaterial({color:'#c99a4a'}),ND);let id=0;
  // fissures au sol
@@ -28,6 +30,8 @@ export function particules(s,fx,cam){
   etincelles(p,dir,n=14,c='#ffd27a',f=1){const C=HD(c),B=HD('#ffffff');for(let i=0;i<n;i++){const k=ie++%NE,q=ET[k];q.p.copy(p);q.v.copy(dir).multiplyScalar(al(2,7)*f).add(V(al(-4,4),al(-1.5,5),al(-4,4)).multiplyScalar(f));q.t=0;q.d=al(.16,.48);q.e=al(.6,1.5)*f;et.setColorAt(k,i%3?C:B)}et.instanceColor.needsUpdate=true},
   encre(p,n=20,f=1,dir=null){for(let i=0;i<n;i++){const q=EN[ii++%NI];q.p.copy(p).add(V(al(-.18,.18),al(-.3,.3),al(-.18,.18)));q.v.set(al(-3.4,3.4),al(.4,5),al(-3.4,3.4)).multiplyScalar(f);if(dir)q.v.addScaledVector(dir,al(1,5)*f);q.t=0;q.d=al(2.4,5);q.e=al(.02,.075)*f;q.sol=0;q.r=al(0,3)}},
   fumee(p,n=2,g=.12,v=null){for(let i=0;i<n;i++){const q=FU[iu++%NF];q.p.copy(p);q.v.set(al(-.25,.25),al(.4,1),al(-.25,.25));if(v)q.v.addScaledVector(v,al(.6,2));q.t=0;q.d=al(.5,1.1);q.g=g*al(.7,1.5)}},
+  /** Ce qui s'échappe d'une chute planée : éclats de miroir, pétales de lycoris, braises. */
+  voile(p,n){const k=iv++%NV,q=VO[k];q.p.copy(p);q.v.set(al(-.6,.6),al(.2,1.3),al(-.6,.6));q.a.set(al(0,6),al(0,6),al(0,6));q.r.set(al(-7,7),al(-7,7),al(-7,7));q.t=0;q.d=al(.7,1.2);q.e=n=='kitsune'?al(.035,.06):al(.02,.045);vo.setColorAt(k,TV[n]);vo.instanceColor.needsUpdate=true},
   douille(p,d){const q=DO[id++%ND];q.p.copy(p);q.v.copy(d).multiplyScalar(al(1.4,2.2));q.v.y=al(2,3);q.r.set(al(-20,20),al(-20,20),al(-20,20));q.t=0},
   fissure(p,g=1.6){const o=CR[ic++%NC];o.position.set(p.x,p.y+.018,p.z);o.rotation.y=al(0,6);o.g=g;o.t=0;o.visible=true},
   spectre(p,h=1.75,d=.32){if(Math.hypot(p.x-cam.position.x,p.z-cam.position.z)<2.6)return;const o=GR[ig++%18];o.position.copy(p);o.h=h;o.t=0;o.d=d*al(.7,1.4);o.visible=true},
@@ -35,6 +39,7 @@ export function particules(s,fx,cam){
    for(let i=0;i<NE;i++){const q=ET[i];if(q.t>q.d){if(q.t<8){q.t=9;vide(et,i)}continue}q.t+=dj;q.v.y-=13*dj;q.p.addScaledVector(q.v,dj);if(q.p.y<.02){q.p.y=.02;q.v.y*=-.45;q.v.x*=.7;q.v.z*=.7}const l=q.v.length(),k=1-q.t/q.d;Q.setFromUnitVectors(Z,u.copy(q.v).divideScalar(l||1));pose(et,i,q.p,Q,.011*k*q.e+.002,.011*k*q.e+.002,Math.min(.5,l*.030)*(.3+.7*k))}et.instanceMatrix.needsUpdate=true;
    for(let i=0;i<NI;i++){const q=EN[i];if(q.t>q.d){if(q.t<8.5){q.t=9;vide(en,i)}continue}q.t+=dj;if(!q.sol){q.v.y-=12*dj;q.p.addScaledVector(q.v,dj);if(q.p.y<.02){q.p.y=.014+i*.00004;q.sol=1}const l=q.v.length();Q.setFromUnitVectors(Z,u.copy(q.v).divideScalar(l||1));pose(en,i,q.p,Q,q.e*.7,q.e*.7,q.e*(.8+l*.22))}else{const k=Math.min(1,(q.d-q.t)*1.6);Q.setFromAxisAngle(w.set(0,1,0),q.r);pose(en,i,q.p,Q,q.e*2.6*k,.003,q.e*(1.6+(i%5)*.5)*k)}}en.instanceMatrix.needsUpdate=true;
    for(let i=0;i<NF;i++){const q=FU[i];if(q.t>q.d){if(q.t<8){q.t=9;vide(fu,i)}continue}q.t+=dj;q.v.multiplyScalar(Math.exp(-2*dj));q.v.y+=.5*dj;q.p.addScaledVector(q.v,dj);const k=q.t/q.d,g=q.g*(.5+1.6*k)*(k>.55?(1-k)/.45:1);pose(fu,i,q.p,cam.quaternion,g,g,1)}fu.instanceMatrix.needsUpdate=true;
+   for(let i=0;i<NV;i++){const q=VO[i];if(q.t>q.d){if(q.t<8){q.t=9;vide(vo,i)}continue}q.t+=dj;q.v.multiplyScalar(Math.exp(-1.6*dj));q.p.addScaledVector(q.v,dj);q.a.addScaledVector(q.r,dj);const k=q.e*Math.min(1,(q.d-q.t)*3);Q.setFromEuler(new T.Euler(q.a.x,q.a.y,q.a.z));pose(vo,i,q.p,Q,k*.55,k,1)}vo.instanceMatrix.needsUpdate=true;
    for(let i=0;i<ND;i++){const q=DO[i];if(q.t>4){if(q.t<8){q.t=9;vide(dou,i)}continue}q.t+=dj;q.v.y-=12*dj;q.p.addScaledVector(q.v,dj);q.a.addScaledVector(q.r,dj);if(q.p.y<.012){q.p.y=.012;q.v.y*=-.4;q.v.x*=.5;q.v.z*=.5;q.r.multiplyScalar(.4)}Q.setFromEuler(new T.Euler(q.a.x,q.a.y,q.a.z));pose(dou,i,q.p,Q,1,1,1)}dou.instanceMatrix.needsUpdate=true;
    for(const o of CR)if(o.visible){o.t+=dj;const k=Math.min(1,o.t*14);o.scale.setScalar(o.g*(.35+.65*k));o.material.opacity=Math.min(1,(6-o.t)*.8);if(o.t>6)o.visible=false}
    for(const o of GR)if(o.visible){o.t+=dt;o.rotation.y=Math.atan2(cam.position.x-o.position.x,cam.position.z-o.position.z);o.scale.set(o.h*.8,o.h*(1-.3*o.t/o.d),1);if(o.t>o.d)o.visible=false}}}}

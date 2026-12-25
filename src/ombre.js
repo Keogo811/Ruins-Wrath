@@ -19,8 +19,10 @@ export function encreur(s,fx,max){const noir=new T.MeshBasicMaterial({color:'#05
   fin(){mb.count=nm;te.count=nt;ye.count=ny;for(const o of[mb,te,ye])o.instanceMatrix.needsUpdate=true}}}
 export class Ombre extends Ennemi{
  constructor(X,i,fx){super(X,i,'ombre');this.pvs=46;this.fen=.40;this.ann=.85;this.sansGenou=true;this.pts=SQ.map(()=>V());this.lo=debout(0,0).map(p=>V(...p));this.hasard=Math.random()*100;const m=new T.MeshBasicMaterial({color:'#050507',side:T.DoubleSide});this.sol=new T.Mesh(VA[0],m);this.aura=new T.Mesh(VA[1],m);this.sol.visible=this.aura.visible=false;fx.add(this.sol,this.aura)}
+ /** L'Ombre-mère ne se laisse pas prendre dans un enchaînement. */
+ get blinde(){return!!this.maree||super.blinde}
  get haut(){return 1.25}get rayon(){return .28}
- naitre(x,z){super.naitre(x,z,false);this.ech=al(1.0,1.18);this.g.scale.setScalar(this.ech);this.graine=Math.random()*100;this.mo='flaque';this.absente=true;this.dt0=0;this.naissance=1;this.t1=al(.3,1);this.att=al(.4,1.6);this.v=0;this.ph=0;this.im=-1;this.reposE=0;this.cadre=0;this.vole=false;this.mur=null;this.y=0;this.proc=true;this.va=0;this.but=null;this.peur=0;this.cran=al(55,99)}
+ naitre(x,z){super.naitre(x,z,false);this.ech=al(1.0,1.18);this.g.scale.setScalar(this.ech);this.graine=Math.random()*100;this.mo='flaque';this.absente=true;this.dt0=0;this.naissance=1;this.t1=al(.3,1);this.att=al(.4,1.6);this.v=0;this.ph=0;this.im=-1;this.reposE=0;this.cadre=0;this.vole=false;this.mur=null;this.y=0;this.proc=true;this.va=0;this.but=null;this.peur=0;this.cran=al(55,99);this.sansGenou=true;this.maree=null}
  os(k,o=V()){return this.proc?o.copy(this.pts[OS[k]??2]):super.os(k,o)}
  /** Prise de peur, elle fond dans le sol et s'éloigne. */
  paniquer(J,T_){if(this.scene||!this.vivant)return;this.peur=T_*.7;this.cran+=26;this.etat='marche';this.duo=null;this.mur=null;this.vole=false;this.y=0;this.fin=null;this.mo='flaque';this.piege=false;this.absente=true;this.t1=this.peur;this.att=this.peur+1;son('ombre',{v:.6,h:1.3});J.part.encre(this.pos,14,.8);J.part.spectre(this.pos,1.7*this.ech,.4)}
@@ -45,8 +47,8 @@ export class Ombre extends Ennemi{
   if(this.etat=='frappe'){this.reste=this.arm+this.volT-this.t;if(!this.lueur&&this.reste<=this.fen){this.lueur=true;J.fx.eclat(this.pts[4],.55,TON.pierre,.24);son('alerte',{h:.8})}
    if(this.t<this.arm){this.tourner(cap,14,dt);this.mo='arme';if(D>7.5&&this.t<this.arm*.5&&!J.ecole){this.etat='marche';this.mo='rode';this.att=.2}this.dep=this.pos.clone()}
    else if(!this.touche){const k=Math.min(1,(this.t-this.arm)/this.volT);this.mo='bond';this.vole=true;if(!this.vers||k<.35){const c=Math.atan2(h.pos.x-this.dep.x,h.pos.z-this.dep.z);this.cap=c;const l=Math.min(7.5,Math.max(0,Math.hypot(h.pos.x-this.dep.x,h.pos.z-this.dep.z)-.85));this.vers=V(this.dep.x+Math.sin(c)*l,0,this.dep.z+Math.cos(c)*l);this.hy=h.pos.y>.9?h.pos.y:0}this.pos.lerpVectors(this.dep,this.vers,k);this.y=this.hy*k+Math.sin(k*Math.PI)*(this.q=='bond'?1.1:.3);if(Math.random()<dt*50)J.part.spectre(this.pos,1.5*this.ech,.18);
-    if(k>=1){this.touche=true;this.y=this.hy;this.vole=false;this.mo='griffe';this.t2=0;J.coupRecu(this,{port:1.55,sol:0,deg:12,ang:1.4});J.part.encre(this.pos,6,.5);if(!J.ecole&&Math.random()<J.dif.suite*.8&&D<3){this.enchaine=1}else this.enchaine=0}}
-   else{this.t2+=dt;this.y=Math.max(0,this.y-9*dt);if(this.enchaine&&this.t2>.22){this.enchaine=0;this.preparer(J,h,'griffe');if(this.etat=='frappe'){this.arm*=.9;return null}}if(this.t2>(J.ecole?.9:.62/v)){this.etat='marche';this.mo='rode';this.att=al(.7,1.9)/v;if(!J.ecole)this.glisser(J,Math.PI+al(-.9,.9))}}
+    if(k>=1){this.touche=true;this.y=this.hy;this.vole=false;this.mo='griffe';this.t2=0;J.coupRecu(this,{port:this.maree?2.3:1.55,sol:0,deg:this.maree?18:12,ang:1.4});J.part.encre(this.pos,6,.5);if(!J.ecole&&Math.random()<J.dif.suite*.8&&D<3){this.enchaine=1}else this.enchaine=0}}
+   else{this.t2+=dt;this.y=Math.max(0,this.y-9*dt);if(this.enchaine&&this.t2>.22){this.enchaine=0;this.preparer(J,h,'griffe');if(this.etat=='frappe'){this.arm*=.9;return null}}if(this.t2>(J.ecole?.9:.62/v)){this.etat='marche';this.mo='rode';this.att=al(.7,1.9)/v*(this.maree?.45:1);if(!J.ecole)this.glisser(J,Math.PI+al(-.9,.9))}}
    return this.poser(dt,J)}
   this.att-=dt;const vis=J.regarde(this.pos);
   switch(this.mo){

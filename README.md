@@ -56,7 +56,7 @@ Quatre des quatorze exécutions démembrent, avec caméra et ralentis réglés �
 
 - Une tête bottée ou un bouclier lancé frappe les ennemis sur sa trajectoire. Les murs l'arrêtent.
 - Un porteur de bouclier peut finir par le sien ; Kitsune, elle, rend la lance.
-- Quand il ne reste qu'un cinquième de la Marée, les ombres se jettent dans un seul corps à genoux. L'achever les emporte toutes.
+- Quand il ne reste plus assez d'ombres, la Marée se fond en une Ombre-mère qui se bat debout. L'achever les emporte toutes. (En Facile, elle est déjà à genoux.)
 - La Grappe à genoux se fait arracher le cœur.
 - Une statue tuée sans exécution perd parfois sa tête ou un bras.
 
@@ -126,10 +126,10 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Ombre | Reprise de Low Ruins. Esquive, se cache derrière les colonnes, s'accroche aux murs, fond dans le sol et ressort dans le dos |
 | Golem | Arrache une colonne ou un bloc du sol et le lance |
 | Colosse | Géant, frappe tout ce qui l'entoure |
-| Phalange | Un mur de boucliers qui avance en cadence. De face, rien ne passe. La sauter, la contourner ou parer sa volée de lances ouvre la ligne ; brisée, elle se piétine pour fuir, puis reforme les rangs si on la laisse faire |
-| Marée | Des centaines de petites ombres. Plus on en tue, plus le cercle vide autour du joueur grandit. Elles mordent par meutes et se dressent en une vague qu'il faut parer, esquiver ou éventrer |
+| Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
+| Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
-| Champion | Le duel, vagues 10 et 20. Rapide malgré sa taille, il pare tout ce qui vient de face. Parer ses attaques à l'instant juste use sa garde bien plus vite que le frapper ; quand elle cède, il plie le genou et peut être exécuté |
+| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver |
 
 La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arène.
 
@@ -137,7 +137,16 @@ La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arèn
 
 Le champ de lycoris, le rempart sous la neige, la nef, la mer de sang, les ruines. Le décor change toutes les trois vagues, ou reste celui choisi dans la pause. Chacun a son plan : plateformes, colonnes, murs à courir, bancs à briser.
 
-Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nombre d'attaquants et la durée du jaune.
+Quatre difficultés dans la pause (Facile, Normale, Brutale, Impitoyable) : elles changent la vitesse, les ruses, le nombre d'attaquants et la durée du jaune.
+
+Dans l'arène, sauf en Facile, le jeu monte avec le joueur :
+
+- **Maîtrise**, de 0 à 3 : parer et esquiver sans être touché la fait monter, un coup reçu ou une mort la font baisser. Les ennemis deviennent plus vifs, plus nombreux et plus rusés, et le jaune plus court.
+- **Cercle rouge** : attaque impossible à parer, il faut l'esquiver ou passer hors de portée.
+- **Feinte** : le cercle hésite juste avant le jaune.
+- **Dorés** : ils se relèvent une fois.
+
+Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le plongeon (clic droit en l'air) reste immédiat. Réglages : `DIFFICULTE` et `monter` dans `src/jeu.js`, `PLANE` dans `src/heros.js`.
 
 ## Organisation
 
