@@ -1,5 +1,5 @@
 // Chapitre I : une ville encore en vie, le long d'un seul chemin (z croissant). Derrière le front, tout se change en pierre.
-import * as T from 'three';import{mergeGeometries}from'three/addons/utils/BufferGeometryUtils.js';import{terrain,cg,ch}from'./terrain.js';
+import * as T from 'three';import{percer}from'./percer.js';import{mergeGeometries}from'three/addons/utils/BufferGeometryUtils.js';import{terrain,cg,ch}from'./terrain.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);let gr=41;const h=()=>(gr=(gr*16807)%2147483647)/2147483647,al=(a,b)=>a+(b-a)*h(),un=L=>L[Math.min(L.length-1,L.length*h()|0)];
 /** Repères du chemin, en mètres. */
 export const Z={cour:0,arche:14,rue:16,passage:52,grille:66,place:68,sortie:108,pont:110,terrasse:172,parvis:192,fin:236};
@@ -104,4 +104,5 @@ float limi(vec3 p){float b=v3(p*.55)*3.2+v3(p*2.3)*.9-2.;return min(p.z-front,le
  const portes=[grille(Z.grille+.4),grille(Z.sortie+1,5.3)];
  const lat=z=>z<Z.rue?9:z<Z.passage?4.6:z<Z.place?3.1:z<Z.sortie?19:z<Z.pont?3.1:z<Z.terrasse?60:z<Z.parvis?9:23,limite={hors:(x,z,m=0)=>z<-9.5+m||z>Z.fin-m||Math.abs(x)>lat(z)-m,serrer(p,r){p.z=Math.max(-9.5+r,Math.min(Z.fin-1-r,p.z));const L=lat(p.z)-r;if(p.y>-1)p.x=Math.max(-L,Math.min(L,p.x))}};
  const t=terrain({s,fx,caches,B,C,MU,trous,limite,mt});
+ percer(s);
  return Object.assign(t,{groupe:s,recit:true,portes,mat,EC,entier,vivre(dt,tps){EC.forEach((q,i)=>{q0.position.copy(q.p);q0.position.y+=Math.sin(tps*.4+i)*.8;q0.rotation.set(q.r.x+tps*q.w,q.r.y+tps*q.w*.7,q.r.z);q0.scale.set(q.e,q.e*.08,q.e);q0.updateMatrix();ec.setMatrixAt(i,q0.matrix)});ec.instanceMatrix.needsUpdate=true;for(const p of portes)p.maj(dt)}})}

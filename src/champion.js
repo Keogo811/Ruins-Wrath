@@ -27,7 +27,7 @@ const trone=()=>direct({...structuredClone(GARDES.statue),c:[0,.02,0],b:[-2,0,0]
 const garde=t=>{const s=Math.sin(t*1.7),p=structuredClone(GARDES.champion);p.c=[0,p.c[1]+.012*s,p.c[2]];p.t=[p.t[0]+1.2*s,p.t[1],0];p.mr=[p.mr[0],p.mr[1]+.02*s,p.mr[2]];return direct(p)};
 const genou=t=>{const s=Math.sin(t*2.4),p=structuredClone(GARDES.statue);return direct({...p,c:[0,-.47,-.02],b:[12,0,0],t:[26+s*4,6,0],h:[20+s*4,0,0],pl:[.18,0,.36,10,0],pr:[.17,.02,-.50,8,74],mr:[-.02,-.06,.60],or:[[-.2,.2,.9],[.10,-.99,.06]],ml:[.20,-.60,.52]})};
 export class Champion extends Ennemi{
- constructor(X,i,J,fx){super(X,i,'champion');this.J=J;this.pvs=460;this.fen=.46;this.ann=.95;this.tr=new Trainee(fx,['#ffffff','#e0202c']);this.sens=1;this.allonge=4.6;this.sansGenou=true;this.corps.vent=1.2;this.vies=3;
+ constructor(X,i,J,fx){super(X,i,'champion');this.J=J;this.pvs=460;this.fen=.46;this.ann=.95;this.tr=new Trainee(fx,['#ffffff','#e0202c']);this.sens=1;this.allonge=4.6;this.sansGenou=true;this.fier=true;this.titre='Le Champion';this.corps.vent=1.2;this.vies=3;
   // le croissant que la lame envoie devant elle
   const g=new T.BufferGeometry(),P=[],I=[],N=26;for(let i=0;i<=N;i++){const u=i/N*2-1,a=u*1.15,e=.34*(1-u*u)**.8;P.push(Math.sin(a)*2.5,0,Math.cos(a)*2.5-2.5,Math.sin(a)*(2.5-e),0,Math.cos(a)*(2.5-e)-2.5+e*.2);if(i<N)I.push(i*2,i*2+2,i*2+1,i*2+1,i*2+2,i*2+3)}g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);
   this.on=Array.from({length:4},()=>{const o=new T.Group(),m=c=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(10),side:T.DoubleSide,transparent:true,depthWrite:false}),a=new T.Mesh(g,m('#ffffff')),b=new T.Mesh(g,m('#e0202c'));b.scale.set(1.10,1,1.5);b.position.y=-.02;b.position.z=.06;o.add(b,a);o.visible=false;fx.add(o);return o});this.ondes=[]}
@@ -39,7 +39,7 @@ export class Champion extends Ennemi{
  get rouge(){return!!this.rg&&this.etat=='frappe'&&!this.vagueD}
  get blinde(){return true}
  get haut(){return 2.0*this.ech}get rayon(){return .48*this.ech}
- naitre(x,z){super.naitre(x,z,false);this.ech=1.5;this.g.scale.setScalar(1.5);this.pv=this.pv0=this.pvs*(this.J.dif?.pv||1);this.vies=this.J.dif?.vies||3;this.sceau=this.vies-1;for(const o of this.ondes)o.o.visible=false;this.ondes=[];this.garde=0;this.dt0=2.6;this.file=[];this.att=.9;this.v=0;this.da=0;this.ouvert=0;this.pas=0;this.bl=0;this.tr.h.length=0;this.pos.y=0;this.der=null;for(let k=0;k<30;k++)this.afficher(trone(),.03);const J=this.J;J.fx.poussiere(V(x,.2,z),14,.5,3);J.part.encre?.(V(x,1.2,z),20,1.2)}
+ naitre(x,z){super.naitre(x,z,false);this.ech=1.5;this.g.scale.setScalar(1.5);this.pv=this.pv0=this.pvs*(this.J.dif?.pv||1);this.vies=this.J.dif?.vies||3;this.sceau=this.vies-1;this.cran=999;for(const o of this.ondes)o.o.visible=false;this.ondes=[];this.garde=0;this.dt0=2.6;this.file=[];this.att=.9;this.v=0;this.da=0;this.ouvert=0;this.pas=0;this.bl=0;this.tr.h.length=0;this.pos.y=0;this.der=null;for(let k=0;k<30;k++)this.afficher(trone(),.03);const J=this.J;J.fx.poussiere(V(x,.2,z),14,.5,3);J.part.encre?.(V(x,1.2,z),20,1.2)}
  /** Il attendait, l'épée plantée ; il la relève. */
  surgir(dt,J,k){const h=J.heros;this.pos.y=0;this.tourner(Math.atan2(h.pos.x-this.pos.x,h.pos.z-this.pos.z),3,dt);if(k>.62&&!this.leve){this.leve=1;son('lame',{v:.9,h:.6});J.part.etincelles(this.os('foot_R').setY(.1),V(0,1,0),26,'#ffd27a',1.3)}if(k>.97)this.leve=0;const q=lisse((k-.60)/.34);return q>0?mix(trone(),garde(this.t+=dt),q):trone()}
  paniquer(){}

@@ -10,7 +10,7 @@ for(const c of['frappe','revers','assaut','secoue'])compiler(ENNEMI[c],GARDES);
 /** Durée de la fenêtre d'esquive parfaite avant l'impact, et durée du cercle qui l'annonce (secondes réelles). */
 export const FENETRE=.52,ANNONCE=1.15;
 export class Ennemi extends Acteur{
- constructor(X,infos,type='statue'){super(X,infos,'statue');this.type=type;this.vivant=false;this.g.visible=false;this.marques=[];this.fen=FENETRE;this.ann=ANNONCE;this.pvs=80;this.absente=false;this.loin=8}
+ constructor(X,infos,type='statue',nom='statue'){super(X,infos,nom);this.type=type;this.vivant=false;this.g.visible=false;this.marques=[];this.fen=FENETRE;this.ann=ANNONCE;this.pvs=80;this.absente=false;this.loin=8}
  get colosse(){return this.geant&&this.type=='statue'}
  naitre(x,z,geant){this.geant=geant;this.rg=false;this.ret=0;this.dorure(false);this.sceau=0;if(this.sansTete){this.sansTete=false;this.corps.B.head.scale.setScalar(1)}this.recoudre();this.ech=geant?4.6:al(.98,1.12);this.g.scale.setScalar(this.ech);this.pv=this.pv0=geant?760:this.pvs;this.pos.set(x,0,z);this.vit.set(0,0,0);this.cap=Math.atan2(-x,-z);this.etat='marche';this.t=al(0,3);this.att=al(.4,1.6);this.sonne=0;this.vivant=true;this.g.visible=true;this.fige=null;this.eveil=null;this.lecon=false;this.cuirasse=false;this.mode='';this.der=null;this.M0=null;this.naissance=0;this.faible=0;const r=this.corps.rx;for(const k in r)r[k].set(0,0,0);for(const m of this.marques)m.visible=false;this.duo=null;this.scene=null;this.touche=true;this.nh=0;this.reste=0;this.dt0=geant?2.2:.8;this.peur=0;this.cran=al(42,96);this.sursaut=0;this.monte=null;this.tch=0;this.dev=null;if(!geant&&this.type!='soldat'&&this.type!='ombre'){this.arr=0;this.vol=false;this.loin=8}}
  /** Ce qui a été arraché revient quand le corps ressert. */
@@ -42,15 +42,15 @@ export class Ennemi extends Acteur{
  /** Point du corps le plus proche d'une hauteur donnée (pour viser ou frapper un géant à la jambe). */
  a(y,o=V()){return o.set(this.pos.x,Math.max(.25*this.ech,Math.min(y,this.haut*.9)),this.pos.z)}
  maj(dt,J){if(!this.vivant||this.scene)return;const h=J.heros,d=V().copy(h.pos).sub(this.pos),D=Math.hypot(d.x,d.z),cap=Math.atan2(d.x,d.z);this.J=J;this.naissance+=dt;if(this.loin==26&&this.arr>0&&(this.arr-=dt)<=0){this.vol=false;if(this.etat!='lance')this.loin=8}this.vit.multiplyScalar(Math.exp(-5*dt));this.pos.addScaledVector(this.vit,dt);
-  if(this.naissance<this.dt0){const p=this.surgir(dt,J,this.naissance/this.dt0);if(p)this.afficher(p,dt);return}this.pos.y=0;
+  if(this.naissance<this.dt0){const p=this.surgir(dt,J,this.naissance/this.dt0);if(p)this.afficher(p,dt);return}this.pos.y=this.hy||0;
   if(this.etat=='pris'){const u=this.duo,b=h.act;if(b&&b!==u.a&&b.cible===this&&b.clip===u.a.clip&&b.t>=u.t-.02)u.a=b;
    if(b===u.a&&h.etat=='coup'&&b.t<b.clip.dur-.03){u.t=b.t;const q=lire(u.a.clip.V,b.t),c=Math.cos(u.cap),s=Math.sin(u.cap),k=Math.exp(-18*dt);u.d.multiplyScalar(k);const cb=u.cap+Math.PI;this.tourner(cb,26,dt);this.pos.set(u.o.x+(q.w[0]*c+q.w[1]*s)*u.U+u.d.x,0,u.o.z+(-q.w[0]*s+q.w[1]*c)*u.U+u.d.z);J.monde.pousser(this.pos,this.rayon,true);this.afficher(tourne(q,u.U/this.U),dt);return}
    this.etat='sonne';this.sonne=J.ecole?.55:.40;this.duo=null;this.passer('attente',.40);this.mode='attente'}
   // un mur entre eux deux : elle en fait le tour
   if((this.tch-=dt)<0){this.tch=.12+Math.random()*.06;this.dev=J.ecole?null:J.monde.chemin(this.pos,h.pos)}const q=this.dev,A=q?q.cap:cap,L=q?Math.max(D,q.d):D;
-  this.peur-=dt;this.sursaut-=dt;if(J.effroi>40&&!this.geant&&this.etat=='marche'&&this.att>0&&!J.ecole)this.att+=dt*.5*Math.min(1,(J.effroi-40)/45);
+  this.peur-=dt;this.sursaut-=dt;if(J.effroi>40&&!this.geant&&!this.fier&&this.etat=='marche'&&this.att>0&&!J.ecole)this.att+=dt*.5*Math.min(1,(J.effroi-40)/45);
   let p=this.monte&&this.etat=='marche'||this.clip===ENNEMI.secoue&&this.etat=='frappe'?this.secouer(dt,J):this.geant&&J.tterr>0&&this.etat=='marche'?this.ramper(dt,J,h,D):this.peur>0&&this.etat=='marche'?this.fuite(dt,J,h,D):this.agir(dt,J,h,L,A,d);
-  if(p&&this.type!='ombre'){const f=this.peur>0?1:this.sursaut>0?.9:J.effroi>40&&this.etat=='marche'&&!this.geant?.45:0;if(f){const k=()=>(Math.random()-.5)*f;p={...p,t:[p.t[0]+k()*5,p.t[1]+k()*4,p.t[2]+k()*4],h:[p.h[0]+k()*7,p.h[1]+k()*7,p.h[2]+k()*5]};if(this.sursaut>0&&!(this.peur>0)&&!this.geant)this.pos.addScaledVector(this.avant(),-1.7*dt)}}
+  if(p&&this.type!='ombre'&&!this.fier){const f=this.peur>0?1:this.sursaut>0?.9:J.effroi>40&&this.etat=='marche'&&!this.geant?.45:0;if(f){const k=()=>(Math.random()-.5)*f;p={...p,t:[p.t[0]+k()*5,p.t[1]+k()*4,p.t[2]+k()*4],h:[p.h[0]+k()*7,p.h[1]+k()*7,p.h[2]+k()*5]};if(this.sursaut>0&&!(this.peur>0)&&!this.geant)this.pos.addScaledVector(this.avant(),-1.7*dt)}}
   // ils s'écartent les uns des autres et du décor
   for(const o of J.ennemis)if(o!=this&&o.vivant&&!o.absente){const x=this.pos.x-o.pos.x,z=this.pos.z-o.pos.z,l=Math.hypot(x,z)||.01,m=(this.rayon+o.rayon)*1.35;if(l<m){const k=(m-l)*(o.geant&&!this.geant?1:this.geant?.05:.5);this.pos.x+=x/l*k;this.pos.z+=z/l*k}}
   if(!(h.act?.clip.passe&&h.act.cible===this)&&!this.vole&&!h.juche){const m=this.rayon+.34,D=Math.hypot(h.pos.x-this.pos.x,h.pos.z-this.pos.z);if(D<m&&h.pos.y<this.haut*.9){const k=(m-D)/(D||.01);d.copy(h.pos).sub(this.pos);if(this.geant){h.pos.x+=d.x*k;h.pos.z+=d.z*k}else{this.pos.x-=d.x*k;this.pos.z-=d.z*k}}}

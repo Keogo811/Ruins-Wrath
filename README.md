@@ -6,7 +6,7 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 
 Prototype. Clavier et souris.
 
-**Commencer** lance l'ouverture, jouable avec Brother. **Arène** propose vingt vagues d'ennemis avec les trois combattants. **Bande-annonce** montre le jeu en une minute et demie, filmée avec le moteur du jeu.
+**Commencer** lance l'ouverture, jouable avec Brother. **Arène** propose vingt vagues d'ennemis avec les trois combattants. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur (prototype). **Bande-annonce** montre le jeu en une minute et demie, filmée avec le moteur du jeu.
 
 ## Jouer en local
 
@@ -158,6 +158,8 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/ennemi.js` | Base commune des ennemis, peur et fuite, statues et colosse |
 | `src/mobs.js` | Danseuse, soldat, golem |
 | `src/champion.js` | Le Champion : gestes, garde, enchaînements |
+| `src/rival.js` | L'adversaire des duels : un combattant jouable mené par l'ordinateur, avec ses propres enchaînements, tirs, esquives et parades. Son tempérament se règle dans `CARAC` |
+| `src/percer.js` | Ce que la caméra traverse, ou qui cache le combattant, s'efface en trame |
 | `src/ombre.js` | Les ombres : ruses, cachettes, dessin gribouillé |
 | `src/projectiles.js` | Balles et blocs lancés |
 | `src/particules.js` | Étincelles, encre, fumée, douilles, fissures, cendres |

@@ -1,15 +1,15 @@
 // Gabarit d'arène : sol, plateformes, pans de mur à courir, colonnes destructibles, ruines et colosse au loin.
-import * as T from 'three';import{terrain,cg,ch}from'./terrain.js';import{mergeGeometries}from'three/addons/utils/BufferGeometryUtils.js';
+import * as T from 'three';import{percer}from'./percer.js';import{terrain,cg,ch}from'./terrain.js';import{mergeGeometries}from'three/addons/utils/BufferGeometryUtils.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);let gr=17;const h=()=>(gr=(gr*16807)%2147483647)/2147483647,al=(a,b)=>a+(b-a)*h();
 export const RAYON=30;
 /** th : couleurs, plan (B plateformes, C colonnes, M murs), décor lointain. Sans thème : les ruines. */
 export function monde(scene,fx,caches,th={}){const s=new T.Group();scene.add(s);gr=th.graine||17;
  const gm=new T.DataTexture(new Uint8Array([120,120,190,255]),4,1,T.RedFormat);gm.needsUpdate=true;const mt=(c,o={})=>new T.MeshToonMaterial({color:c,gradientMap:gm,...o}),ob=new T.Object3D();
- const sol=new T.Mesh(new T.PlaneGeometry(600,600),mt(th.sol||'#39424a'));sol.rotation.x=-Math.PI/2;sol.receiveShadow=true;s.add(sol);
- if(th.dalle!==null){const N=720,im=new T.InstancedMesh(new T.BoxGeometry(1,.02,1),mt(th.dalle||'#454f57'),N);for(let i=0;i<N;i++){const r=Math.sqrt(h())*52,a=al(0,6.283);ob.position.set(Math.cos(a)*r,-.002+(i%3)*.003,Math.sin(a)*r);ob.rotation.set(0,al(0,3),0);ob.scale.set(al(.6,2),1,al(.6,2));ob.updateMatrix();im.setMatrixAt(i,ob.matrix)}im.receiveShadow=true;s.add(im)}
+ const sol=new T.Mesh(new T.PlaneGeometry(600,600),mt(th.sol||'#39424a'));sol.rotation.x=-Math.PI/2;sol.receiveShadow=true;sol.userData.plein=true;s.add(sol);
+ if(th.dalle!==null){const N=720,im=new T.InstancedMesh(new T.BoxGeometry(1,.02,1),mt(th.dalle||'#454f57'),N);for(let i=0;i<N;i++){const r=Math.sqrt(h())*52,a=al(0,6.283);ob.position.set(Math.cos(a)*r,-.002+(i%3)*.003,Math.sin(a)*r);ob.rotation.set(0,al(0,3),0);ob.scale.set(al(.6,2),1,al(.6,2));ob.updateMatrix();im.setMatrixAt(i,ob.matrix)}im.receiveShadow=true;im.userData.plein=true;s.add(im)}
  // plateformes : [x, z, largeur, profondeur, hauteur]
  const B=(th.B||[[-12,9,6,5,1.0],[-15.5,12,5,5,2.2],[-15,17,6,5,3.5],[13,10,7,4,1.1],[16.5,14.5,5,6,2.5],[12,-12,5,5,1.3],[-13,-13,7,3.4,1.6],[0,20,9,3.4,1.2],[0,23.4,6,3.4,2.6]]).map(([x,z,w,d,y])=>({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,h:y}));
- const mb=mt(th.pf||'#59646c'),mc=mt(th.pfc||'#66717a');for(const b of B){const w=b.x1-b.x0,d=b.z1-b.z0,m=new T.Mesh(new T.BoxGeometry(w,b.h,d),mb);m.position.set((b.x0+b.x1)/2,b.h/2,(b.z0+b.z1)/2);const t=new T.Mesh(new T.BoxGeometry(w+.24,.16,d+.24),mc);t.position.set(m.position.x,b.h-.08,m.position.z);for(const q of[m,t]){q.castShadow=q.receiveShadow=true;s.add(q)}}
+ const mb=mt(th.pf||'#59646c'),mc=mt(th.pfc||'#66717a');for(const b of B){const w=b.x1-b.x0,d=b.z1-b.z0,m=new T.Mesh(new T.BoxGeometry(w,b.h-.05,d),mb);m.position.set((b.x0+b.x1)/2,(b.h-.05)/2,(b.z0+b.z1)/2);const t=new T.Mesh(new T.BoxGeometry(w+.24,.16,d+.24),mc);t.position.set(m.position.x,b.h-.08,m.position.z);for(const q of[m,t]){q.castShadow=q.receiveShadow=true;s.add(q)}}
  // colonnes : tambours empilés, elles se brisent
  const C=[];const col=(x,z,n,r=1)=>{const m=mt(th.col||'#5d6871'),g=new T.Group();for(let i=0;i<n;i++){const q=new T.Mesh(cg,m);q.scale.set(r*(1-.012*i),1.02,r*(1-.012*i));q.position.y=.5+i;q.rotation.y=i*.7;g.add(q)}for(const y of[.1,n+.1]){const q=new T.Mesh(ch,m);q.position.y=y;q.scale.set(r,1,r);g.add(q)}g.traverse(q=>q.castShadow=q.receiveShadow=true);g.position.set(x,0,z);g.rotation.y=al(0,1);s.add(g);C.push({x,z,r:.56*r,h:n+.25,g,m,pv:46,pv0:46,vis:1,ech:r})};
  for(const[x,z,n,r]of th.C||[[-6,-5,5],[6,-6,4],[-7,4,3],[8,3,5],[3,11,4],[-4,13,3],[-19,0,6],[19,-1,6],[-9,-20,5],[8,-21,6],[20,8,4],[-21,7,4],[0,-15,5],[15,-19,4],[-19,-9,5],[9,19,5]])col(x,z,n,r);
@@ -27,4 +27,5 @@ export function monde(scene,fx,caches,th={}){const s=new T.Group();scene.add(s);
  for(const[x,z]of th.bancs||[]){const o={x0:x-2.2,x1:x+2.2,z0:z-.42,z1:z+.42,h:.92,pv:26},G=[];for(const[a,b,c,d,e,f]of[[0,.44,0,4.4,.10,.62],[0,.74,.30,4.4,.50,.08],[-2.1,.45,.05,.12,.9,.8],[2.1,.45,.05,.12,.9,.8],[0,.95,.30,4.5,.07,.16]]){const g=new T.BoxGeometry(d,e,f);g.translate(x+a,b,z+c);G.push(g)}const g=new T.Mesh(mergeGeometries(G),mt(h()<.5?'#5a3b27':'#4a3020'));g.castShadow=g.receiveShadow=true;s.add(g);o.g=g;B.push(o)}
  const limite={hors:(x,z,m=0)=>Math.hypot(x,z)>RAYON-m,serrer(p){const l=Math.hypot(p.x,p.z);if(l>RAYON){p.x*=RAYON/l;p.z*=RAYON/l}}};
  const X=th.decor?.({s,mt,al,h,B,C,MU,ob,RAYON});
+ percer(s);if(X?.fx)percer(X.fx);
  return Object.assign(terrain({s,fx,caches,B,C,MU,limite,mt,pierre:th.col}),{groupe:s,arene:true,extra:X?.fx||null,ambiance:th.ambiance||null})}
