@@ -89,6 +89,7 @@ Chaque étape demande une seule chose nouvelle. Une consigne courte donne la tou
 Tout s'enclenche seul, sans touche dédiée.
 
 - Sauter contre un mur en gardant la direction : course sur le mur. Espace repart du mur et rend le double saut.
+- Depuis un mur, ou juste après l'avoir quitté : clic droit, élan vers l'avant ou les deux clics fondent sur l'ennemi visé.
 - Courir droit dans un mur ou une colonne : montée, puis rétablissement au sommet.
 - Courir vers un obstacle bas : franchissement.
 - Sauter vers un golem ou un colosse : escalade jusqu'aux épaules. Clic droit plante l'arme, clic gauche tire, Espace repart. Le géant finit par s'ébrouer : le cercle jaune prévient.
@@ -129,9 +130,43 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
 | Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
-| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver |
+| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute |
 
 La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arène.
+
+## Civils (prototype)
+
+Vagues 1, 4, 5, 7, 9 et 18. Ils fuient, se cachent, se figent. Les statues les chassent et les changent en pierre. Quand la phalange est là, elle se place entre eux et le danger.
+
+- **Brother** et **Rogue Cuman** peuvent les abattre : la fureur et la peur montent, mais ceux qui les gardent chargent.
+- **Red Kitsune** ne les blesse jamais. La phalange se bat alors à ses côtés.
+
+## Duels
+
+| Adversaire | Tempérament |
+|---|---|
+| Brother | Colle, encaisse, tire à bout portant et en avançant |
+| Red Kitsune | Glisse autour du joueur ou par-dessus, frappe de flanc et dans le dos, repart |
+| Rogue Cuman | Pare presque tout, feinte, sème des grenades à mèche (une balle les fait sauter), se moque, fait semblant de fléchir. Le frapper pendant qu'il nargue déclenche une riposte rouge |
+
+Tous parent une partie des balles ; Red Kitsune et le Cuman en renvoient. Chaque combattant a ses attaques imparables, les mêmes pour le joueur (les deux clics, un cran de fureur) et pour l'ordinateur. Celles du joueur durent de 0,3 à 0,65 s et s'enchaînent ou s'annulent à tout moment.
+
+- **Entrée** : trois plans en contre-plongée. Une touche les passe.
+- **Murs** : l'adversaire y court pour fuir, tirer ou bondir sur le joueur, Red Kitsune surtout. Le frapper en pleine course le fait tomber.
+- **Présence** : la caméra s'abaisse et la focale s'allonge, il paraît plus grand sans changer de taille. Son ombre s'étire jusqu'au joueur et la lumière baisse autour de lui.
+- **Poids** : ses coups lourds repoussent le joueur, entaillent le sol, marquent les murs et brisent les colonnes.
+- **Signatures** : Red Kitsune laisse un sillage rouge quand elle file, les coups de Brother fendent la réalité comme un miroir, chaque pas et chaque coup du Cuman creusent le sol et les murs. Pour le joueur comme pour l'adversaire.
+- **Scènes** : quand l'adversaire perd une vie, les deux combattants se jettent l'un sur l'autre. Lames verrouillées la première fois, puis un échange où il place sa signature avant que les deux se croisent. Entrée les passe.
+- **Fin** : l'adversaire vient achever le joueur vaincu ; sa propre chute a aussi sa scène.
+- **Attitudes** : quatre gestes par combattant, faits en marchant. Ce ne sont pas des ouvertures : il pare et reprend aussitôt.
+
+## Défaite
+
+Chaque combattant a deux chutes, selon le coup reçu. Elles servent dans tous les modes, et aux adversaires des duels. Un clic abrège.
+
+## Cratères et secousses
+
+Les coups lourds creusent la pierre, au sol et sur les murs : héros, Champion, golems, colosses. Les marques restent jusqu'au changement de décor, ou jusqu'à ce que de nouvelles les remplacent. La caméra tremble selon la force du coup et sa distance ; la pause permet de régler ou de couper ces tremblements.
 
 ## Décors de l'arène
 
@@ -157,8 +192,24 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/parcours.js` | Course sur les murs, montée, rétablissement, escalade des géants |
 | `src/ennemi.js` | Base commune des ennemis, peur et fuite, statues et colosse |
 | `src/mobs.js` | Danseuse, soldat, golem |
-| `src/champion.js` | Le Champion : gestes, garde, enchaînements |
+| `src/champion.js` | Le Champion : garde, enchaînements, vies |
+| `src/gestes.js` | Écrire un coup par le poids, les appuis et la lame ; poignets, regard et pieds posés se déduisent |
+| `src/champion-gestes.js` | Les coups du Champion |
+| `src/imparables.js` | Les attaques imparables de chaque combattant |
+| `src/morgue.js`, `src/pieges.js` | Les provocations et les grenades du Cuman |
+| `src/civils.js` | Les civils, et les statues qui les chassent |
 | `src/rival.js` | L'adversaire des duels : un combattant jouable mené par l'ordinateur, avec ses propres enchaînements, tirs, esquives et parades. Son tempérament se règle dans `CARAC` |
+| `src/amples.js` | Les grands enchaînements du Cuman |
+| `src/attitudes.js` | Gestes de caractère, entrées et triomphes des trois combattants |
+| `src/entree.js` | Les trois plans qui ouvrent un duel |
+| `src/presence.js` | Ombre géante, regard, lumière, marques sur le sol et les murs |
+| `src/mural.js` | L'adversaire sur les murs |
+| `src/assaut.js` | L'attaque du joueur lancée depuis un mur |
+| `src/scenes.js` | Scènes à deux des duels, mise à mort du joueur, chutes : partitions, distances et caméra |
+| `src/defaites.js` | Les six chutes |
+| `src/crateres.js` | Cratères au sol et sur les murs |
+| `src/secousse.js` | Tremblements de la caméra |
+| `src/sillage.js` | Le sillage rouge de Red Kitsune |
 | `src/percer.js` | Ce que la caméra traverse, ou qui cache le combattant, s'efface en trame |
 | `src/ombre.js` | Les ombres : ruses, cachettes, dessin gribouillé |
 | `src/projectiles.js` | Balles et blocs lancés |
