@@ -125,6 +125,8 @@ const cuman={
   [1.28,{by:18,ty:30,inc:4,bas:.20,m:[-.40,-.16,.40],L:[-.70,.40,-.56],g:[.34,-.60,.10]}],
   [1.58,{...Cb,w:[0,1.66,360],G:[.17,1.86,382],D:[-.17,1.52,398]}]],{base:Cb,tr:[[.60,.74],[.88,1.12]],ev:[[.70,'gros','torse',[0,.1,1],1.5],[1.00,'gros','torse',[1,-.2,0],1.4]],titre:'Le dos tourné'})};
 export const ROUGES={brother,kitsune,cuman};
+/** Dans les mains du joueur, aucun de ces gestes n'attend : on entre dans le mouvement déjà lancé, plus vite, et on en sort sur le dernier coup. [départ, vitesse] */
+export const VIF={belier:[.26,1.75],equarrir:[.24,1.75],vider:[.22,1.85],lune:[.38,1.65],petales:[.18,2.1],faucon:[.22,1.75],sable:[.26,1.75],reverence:[.60,1.65],dos:[.54,1.7]};
 for(const n in ROUGES)for(const k in ROUGES[n]){const c=ROUGES[n][k];c.lame=n=='brother'?'L':'R';c.id=k;c.carte=t=>t;compiler(c,GARDES)}
 /** La poussière, les détonations et la pierre qui accompagnent le geste, entre t0 et t1. */
 export function accents(J,a,clip,t0,t1){const f=a.avant(V()),n=a.nom;if(clip.sable&&t0<clip.sable&&t1>=clip.sable){const p=a.os('foot_R').clone();p.y=Math.max(p.y,.3);J.fx.poussiere(p.clone().addScaledVector(f,.8),16,.34,3.4);J.part.fumee?.(p,8,.26,f.clone().setY(.45));J.part.etincelles(p,f.clone().setY(.7),20,'#d8c49a',1.2);son('sol')}
