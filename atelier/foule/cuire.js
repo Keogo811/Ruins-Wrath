@@ -1,0 +1,14 @@
+// Cuit les corps de la foule : une pose = une liste de positions, même topologie partout.
+import * as T from 'three';import{clone}from'three/addons/utils/SkeletonUtils.js';import{Acteur}from'/jeu/src/acteur.js';import{direct}from'/jeu/src/corps.js';import{GARDES,ENNEMI,M,O}from'/jeu/src/mouvements.js';import{mouler}from'/jeu/src/spectres.js';import{APPUIS}from'/jeu/src/choregraphe.js';import{locale}from'/jeu/src/poses.js';
+const st=o=>direct({...structuredClone(GARDES.statue),...o}),P={},T0=O.marcheS.T,TC=O.courseC.T;
+const arm=(m,o={})=>({...m,b:[8,-14,0],t:[13,-10,0],h:[4,18,0],c:[0,(m.c?.[1]||0)-.10,0],ml:[.04,-.30,.52],mr:[.46,.12,.06],...o});
+for(let i=0;i<8;i++){P['m'+i]=arm(locale(direct(ENNEMI.marche(i/8*T0))).p);const s=Math.sin(i/8*6.283),p=locale(direct(M.courseC(i/8*TC))).p;P['f'+i]={...p,c:[p.c[0],p.c[1]-.05,p.c[2]],ml:[.42,.42+.16*s,.42],mr:[.42,.42-.16*s,.42]};if(i%4>1)P['f'+i].h=[p.h[0],p.h[1]+50,p.h[2]]}
+const pi={pl:[.13,0,.34,8,0],pr:[.16,0,-.32,40,12]};
+P.ferme=st({c:[0,-.24,0],b:[10,-16,0],t:[14,-10,0],h:[2,22,0],ml:[.02,-.24,.54],mr:[.44,.10,.04],...pi});
+P.e0=st({c:[0,-.22,-.04],b:[4,-34,0],t:[6,-20,0],h:[2,48,0],ml:[.04,-.26,.52],mr:[.40,.16,-.40],...pi});
+P.e1=st({c:[0,-.26,.10],b:[18,14,0],t:[20,14,0],h:[-16,-18,0],ml:[.16,-.30,.40],mr:[.06,.16,.86],pl:[.13,0,.50,8,0],pr:[.16,0,-.36,40,16]});
+P.sonne=st({c:[0,-.20,-.05],b:[-12,18,6],t:[-10,14,6],h:[12,-20,0],ml:[.60,-.30,.10],mr:[.66,-.10,-.20],pl:[.18,0,-.20,20,10],pr:[.18,0,.22,20,0]});
+P.long=st({h:[-34,0,0],t:[-4,0,0],ml:[.12,.93,.06],mr:[.10,.90,.14],pl:[.07,.03,.06,14,0],pr:[.08,.08,-.10,30,10]});P.crie=st({b:[-4,0,0],t:[-18,8,0],h:[-34,10,0],ml:[.50,.52,.36],mr:[.62,.30,.30]});P.tend=st({t:[10,0,0],h:[-22,0,0],ml:[.10,.42,.84],mr:[.14,.36,.88]});P.grimpe=st({t:[4,10,0],h:[-30,8,0],ml:[.10,.86,.30],mr:[.20,.40,.62],pl:[.16,.40,.24,6,30],pr:[.15,0,-.16,20,40]});
+P.chute=st({b:[-30,0,14],t:[-14,0,0],h:[-20,0,0],ml:[.8,.4,.1],mr:[.8,.5,.0],pl:[.2,.3,.5,0,10],pr:[.2,.1,.1,0,40]});P.terre=st({...APPUIS.genoux,t:[40,0,0],h:[30,0,0],ml:[.05,.46,.12],mr:[.05,.46,.12]});P.recule=st({b:[-10,10,0],t:[-12,0,0],h:[6,0,0],ml:[.12,.12,.74],mr:[.18,.06,.70],pl:[.20,0,.42,14,-8],pr:[.18,0,-.34,24,20]});P.guet=direct(ENNEMI.attente(.4));
+const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+export async function cuire(G){const s=await G.charger('statue'),R={};let ix=null;for(const n in P){const a=new Acteur(clone(s.x),s.infos,'statue');a.pos.set(0,0,0);a.cap=0;for(let i=0;i<8;i++)a.afficher(P[n],.03);const g=mouler(a.g),L=[];if(!ix)ix=new Uint32Array(g.index.array);const q=(k)=>a.os(k).toArray();const h=a.corps.W.head;R[n]={p:b64(new Float32Array(g.attributes.position.array)),t:[...q('head'),h.x,h.y,h.z,h.w],g:q('wrist_L'),d:q('wrist_R'),v:q('spine01')}}return{ix:b64(ix),R}}

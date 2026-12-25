@@ -97,6 +97,8 @@ La **fureur** appartient au joueur. Trois crans, remplis en frappant, en parant,
 
 La **peur** appartient aux ennemis. Chaque exécution et chaque contre la fait monter, plus vite s'ils s'enchaînent en moins de huit secondes. Les ennemis hésitent, puis paniquent un par un, selon leur courage. Un ennemi en panique peut être exécuté sans être à genoux. Être touché fait baisser la peur. Les géants ne fuient pas.
 
+La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur est au plus haut, il faut encore enchaîner les mises à mort sans être touché : une barre rouge se remplit. Pleine, tout fuit pendant huit secondes. Les géants se jettent à quatre pattes, la phalange se brise, la marée s'écarte. Un géant déjà entamé peut être exécuté. Ensuite ils se ressaisissent, plus courageux, et la terreur suivante coûte plus cher.
+
 ## Ennemis
 
 | Ennemi | Façon de se battre |
@@ -107,6 +109,15 @@ La **peur** appartient aux ennemis. Chaque exécution et chaque contre la fait m
 | Ombre | Reprise de Low Ruins. Esquive, se cache derrière les colonnes, s'accroche aux murs, fond dans le sol et ressort dans le dos |
 | Golem | Arrache une colonne ou un bloc du sol et le lance |
 | Colosse | Géant, frappe tout ce qui l'entoure |
+| Phalange | Un mur de boucliers qui avance en cadence. De face, rien ne passe. La sauter, la contourner ou parer sa volée de lances ouvre la ligne ; brisée, elle se piétine pour fuir, puis reforme les rangs si on la laisse faire |
+| Marée | Des centaines de petites ombres. Plus on en tue, plus le cercle vide autour du joueur grandit. Elles mordent par meutes et se dressent en une vague qu'il faut parer, esquiver ou éventrer |
+| Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
+
+La phalange, la marée et la grappe n'apparaissent que dans l'arène.
+
+## Décors de l'arène
+
+Le champ de lycoris, le rempart sous la neige, la nef, la mer de sang, les ruines. Le décor change toutes les trois vagues, ou reste celui choisi dans la pause. Chacun a son plan : plateformes, colonnes, murs à courir, bancs à briser.
 
 Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nombre d'attaquants et la durée du jaune.
 
@@ -136,7 +147,10 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `src/lycoris.js` | Fleurs qui montrent le chemin |
 | `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |
 | `src/terrain.js` | Règles communes aux décors : sols, vides, murs, trajets des ennemis, caméra |
-| `src/monde.js` | L'arène |
+| `src/decors.js` | Les cinq décors de l'arène : plan, lumière, ciel, lointain |
+| `src/monde.js` | Gabarit commun à ces décors |
+| `src/foule.js` | Corps dessinés par lots et ennemis légers ; poses cuites dans `modeles/foule.json` |
+| `src/phalange.js`, `src/maree.js`, `src/grappe.js` | Les trois ennemis de masse |
 | `src/rendu3d.js`, `src/rendu.js` | Rendu dessin animé, contours, encre |
 | `src/effets.js`, `src/sons.js`, `src/entrees.js` | Impacts, lecture des sons, clavier et souris |
 | `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés ; `lycoris` est le thème de l'ouverture, en trois couches réglées par l'action |
@@ -144,6 +158,7 @@ Trois difficultés dans la pause : elles changent la vitesse, les ruses, le nomb
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
 | `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
+| `atelier/foule/` | Cuisson et allègement des poses de la foule |
 | `atelier/essais/` | Essais automatiques et mesure des contacts (Playwright), à lancer depuis un dossier qui contient le jeu sous `jeu/` |
 | `atelier/musique/` | Partitions et orchestre qui génèrent les musiques ; `couches.py` pour le thème de l'ouverture |
 

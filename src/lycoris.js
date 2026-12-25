@@ -2,7 +2,7 @@
 import * as T from 'three';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),al=(a,b)=>a+(b-a)*Math.random(),N=560,G=12;
 /** Une fleur : tige nue, six fleurons en couronne, pétales étroits qui se recourbent, longues étamines. Unité : sa hauteur. */
-function forme(){const P=[],Q=[],tri=(a,b,c,k)=>{P.push(...a,...b,...c);Q.push(k[0],a[1],k[1],k[0],b[1],k[1],k[0],c[1],k[1])},C=[0,1,0];
+export function forme(){const P=[],Q=[],tri=(a,b,c,k)=>{P.push(...a,...b,...c);Q.push(k[0],a[1],k[1],k[0],b[1],k[1],k[0],c[1],k[1])},C=[0,1,0];
  for(let i=0;i<3;i++){const a=i*2.094,b=a+2.094,r=.016,A=[Math.sin(a)*r,0,Math.cos(a)*r],B=[Math.sin(b)*r,0,Math.cos(b)*r],D=[A[0]*.7,1,A[2]*.7],E=[B[0]*.7,1,B[2]*.7];tri(A,B,D,[0,0]);tri(B,E,D,[0,0])}
  const e=new T.Euler(),v=V(),q=new T.Quaternion(),q2=new T.Quaternion(),pt=(x,y,z,o)=>{v.set(x,y,z).applyQuaternion(q);return[v.x+o.x,v.y+o.y,v.z+o.z]};
  for(let f=0;f<6;f++){const af=f/6*6.283+.3,o=V(Math.sin(af)*.075,1+.02*(f%2),Math.cos(af)*.075);q2.setFromEuler(e.set(0,af,0,'YXZ'));const inc=new T.Quaternion().setFromEuler(new T.Euler(.95+.12*(f%2),0,0));
