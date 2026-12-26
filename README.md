@@ -12,9 +12,10 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 | ![Le Champion contre Red Kitsune](docs/champion.webp) | ![Exécution d'un géant](docs/geant.webp) |
 | ![Duel entre Red Kitsune et Rogue Cuman](docs/duel.webp) | ![Exécution à deux : Brother tient, Kitsune passe](docs/ensemble.webp) |
 | ![La Fileuse relève deux morts, puis Brother lui arrache son lasso](docs/fileuse.webp) | ![Au loin, les phares se rallument, et le ciel ouvre les yeux](docs/phare.webp) |
+| ![De l'autre côté de la glace, leurs reflets obéissent, mal](docs/miroir.webp) | ![Red Kitsune court sur une main géante et la fend](docs/mains.webp) |
 | ![La Porcelaine éclate, son coeur reste en l'air](docs/porcelaine.webp) | ![Un, deux, trois : l'oeil s'ouvre](docs/un-deux-trois.webp) |
 
-**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et chaque chapitre a son bouton. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose vingt-huit vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
+**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et **Chapters** ouvre n'importe lequel des huit chapitres. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose vingt-huit vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
 
 Le jeu en vidéo : [bande-annonce, première partie](video/vitrine-1.mp4), [seconde partie](video/vitrine-2.mp4), [un combat maîtrisé](video/maitrise-en.mp4).
 
@@ -103,7 +104,9 @@ Chaque étape demande une seule chose nouvelle. Une consigne courte donne la tou
 
 ## La campagne
 
-Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temple. L'accueil donne un accès direct à chaque chapitre, et « Continuer » reprend à la dernière étape atteinte.
+Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temple. Puis le ciel, et ce qui regarde derrière. « Continuer » reprend à la dernière étape atteinte ; l'écran des chapitres montre leur difficulté et la meilleure note obtenue.
+
+La campagne se durcit d'un chapitre à l'autre : coups plus rapides, fenêtres de parade plus courtes, plus d'attaquants à la fois, moins de soins, des ennemis qu'on effraie moins et qui tiennent leurs attaques sous les coups. À partir du chapitre VI, la vague suivante n'attend plus la fin de la précédente. Mourir dans la seconde moitié d'un combat ne fait pas refaire les premières vagues.
 
 | Chapitre | On joue | Ce qui s'y passe |
 |---|---|---|
@@ -113,12 +116,15 @@ Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temp
 
 | IV. Le malentendu | Brother ou Red Kitsune, au choix | On prend un côté, au bouton gauche ou droit. Le duel ne se termine pas : quelqu'un, que seul Brother voit, est assis entre les lames. Puis la rue se réveille, et il faut se battre dos à dos |
 | V. Un, deux, trois | Les deux, touche E | La chaussée du phare, sur une mer de pierre. L'oeil ferme les paupières, compte, les rouvre : ce qui bouge est frappé, et tout le monde se fige, ennemis compris. Au bout, le Champion |
+| VI. Le ciel cassé | Les deux | La petite soeur marche dans le vide, et des éclats de ciel montent sous ses pas. Là-haut, des yeux balaient les plateformes de lumière : s'y attarder blesse, y attirer un ennemi le pétrifie. L'un d'eux ne balaie pas, il suit |
+| VII. Le miroir | Red Kitsune, puis Brother | Une glace, et leurs reflets qui n'imitent pas très bien. Chacun affronte le sien, quatre vies |
+| VIII. L'oeil | Les deux | Ils sautent dans la pupille. Quatre vagues sur l'iris, puis les mains de l'oeil : poing, paume, balayage, pichenette, doigts, claque. Paré, un poing s'ouvre ; à terre, une main s'exécute. Il en repousse |
 
 À deux, celui qu'on ne joue pas se bat seul et récupère ; si le joueur tombe, l'autre prend sa place. Achever un ennemi quand le partenaire est proche peut déclencher une exécution à deux.
 
 ![Cible levée](docs/cible-levee.webp) ![La charge](docs/charge.webp)
 
-Chaque chapitre joué d'un bout à l'autre reçoit une note, affichée à côté de son bouton. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
+Chaque chapitre joué d'un bout à l'autre reçoit une note, affichée dans l'écran des chapitres. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
 
 ![Une proue, des cheveux et du vent](docs/cheveux.webp) ![Le garde rend son salut](docs/salut.webp) ![Chaque étal a quelque chose pour elle](docs/offrandes.webp)
 
@@ -298,6 +304,10 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/suite.js` | Chapitres IV et V, et le regard de l'oeil |
 | `src/phare.js` | La chaussée, la mer de pierre, la baleine et le phare |
+| `src/ascension.js` | Chapitres VI à VIII |
+| `src/voute.js`, `src/yeux.js` | Le ciel cassé : plateformes, glace, iris ; les yeux et leurs faisceaux |
+| `src/paume.js` | Les mains de l'oeil |
+| `src/accueil.js` | L'accueil : boucles filmées, pan d'encre, particules |
 | `src/duo.js`, `src/deux.js` | Le partenaire, l'échange, les exécutions à deux |
 | `src/brises.js` | La Porcelaine et la Fileuse |
 | `src/coeur.js` | Le coeur de la Porcelaine, arraché en plein vol |
@@ -312,6 +322,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
 | `src/geants.js` | Scènes sur les géants : exécutions, contre par le bras, assauts, descente |
 | `video/vitrine-1.mp4`, `video/vitrine-2.mp4` | Bande-annonce du menu, en deux parties enchaînées sur une coupe de la musique ; plans, tournage et montage dans `atelier/film/` |
+| `video/accueil-*.mp4` | Les quatre boucles de l'accueil, filmées dans le jeu par `atelier/essais/av.py` et montées par `avm.py` |
 | `video/maitrise-en.mp4`, `video/maitrise.mp4` | Film d'un combat, tourné dans le jeu par `atelier/essais/fm.py`, en anglais et en français |
 | `src/lycoris.js` | Fleurs qui montrent le chemin |
 | `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |
@@ -406,8 +417,15 @@ La Fileuse perd son fuseau et gagne deux jambes. Elle et la Porcelaine ont chacu
 
 <img src="docs/evolution/46-accueil.jpg" alt="Le nouvel accueil" width="98%">
 
+### 26 décembre, le soir : derrière le ciel
+
+Trois chapitres de plus, un boss qui n'est qu'une paire de mains, une difficulté qui monte pour de bon. L'accueil bouge : chaque mode est une boucle filmée dans le jeu, l'encre frémit, et l'écran des chapitres s'ouvre en huit planches.
+
+<img src="docs/evolution/47-accueil-anime.jpg" alt="L'accueil animé" width="48%"> <img src="docs/evolution/48-accueil-arene.jpg" alt="Le tableau de l'arène" width="48%">
+<img src="docs/evolution/49-chapitres.jpg" alt="Le choix du chapitre" width="98%">
+
 ## Auteurs
 
 Hugo Kingkeomanivong (Keogo811) et Claude.
 
-La morphologie de base des personnages vient de MakeHuman (CC0). Les armes, l'oeil géant et le personnage de la petite soeur viennent de Low Ruins. Les enregistrements sont tous en CC0 et les répliques de Red Kitsune viennent d'une voix de synthèse libre, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`.
+La morphologie de base des personnages vient de MakeHuman (CC0). Les armes, l'oeil géant et le personnage de la petite soeur viennent de Low Ruins. Les enregistrements sont tous en CC0 et les répliques de Red Kitsune viennent d'une voix de synthèse libre, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`. Police : Saira Condensed, licence libre OFL, voir `polices/OFL.txt`.

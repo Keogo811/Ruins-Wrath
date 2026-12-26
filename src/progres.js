@@ -24,6 +24,8 @@ export const EXPLOITS=[
  ['statue',()=>c('regards')>=8,['One, two, three','Survive 8 gazes in a row without moving'],['Un, deux, trois','Survis à 8 regards d’affilée sans bouger'],()=>[c('regards'),8]],
  ['deux',()=>c('duo')>=8,['After you','8 executions with your partner'],['Je t’en prie','8 exécutions avec ton partenaire'],()=>[c('duo'),8]],
  ['note',()=>Object.values(D.n).some(n=>n.r>=5),['Top of the class','Finish a chapter with an S'],['Premier de la classe','Termine un chapitre avec un S']],
+ ['reflet',()=>c('reflets')>=2,['Bad reflection','Beat both reflections'],['Mauvais reflet','Bats les deux reflets']],
+ ['ongle',()=>c('fin')>=1,['Manicure','Finish the campaign'],['Manucure','Termine la campagne']],
  ['p10',()=>c('run')>=10,['Ten waves deep','Reach wave 10 in the Crossing'],['Dix vagues','Atteins la vague 10 dans la Traversée'],()=>[c('run'),10]],
  ['p20',()=>c('run')>=20,['The far shore','Reach wave 20 in the Crossing'],['L’autre rive','Atteins la vague 20 dans la Traversée'],()=>[c('run'),20]],
  ['signe',()=>D.p.length>=12,['Fine print','Sign 12 different pacts'],['Petites lignes','Signe 12 pactes différents'],()=>[D.p.length,12]]];

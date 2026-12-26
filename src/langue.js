@@ -17,6 +17,20 @@ Celui qui attend récupère|The one waiting recovers
 La Porcelaine tire ses lames|The Porcelain draws its blades
 La Fileuse tend ses fils|The Weaver strings her threads
 Arrache-lui le cœur, ou tire dessus|Rip out its heart, or shoot it
+Le ciel cassé|The broken sky
+Le miroir|The mirror
+L’œil|The eye
+Suis-la|Follow her
+Évite la lumière des yeux|Keep out of the eyes’ light
+La rue s’est renversée|The street has turned over
+Cours sur la façade|Run along the housefront
+Pétrifié : un coup le brise|Petrified: one blow breaks it
+Pare les mains|Parry the hands
+Cercle jaune : clic droit au dernier moment|Yellow circle: right click at the last moment
+Elle se referme|It closes again
+Cours-lui dessus : clic gauche et droit|Run it over: left and right click
+Il en a encore|It has more
+Ligne de vie|Life line
 Cœur touché|Heart hit
 Cœur arraché|Heart ripped out
 Elle relève les morts : tranche leurs fils|She raises the dead: cut their threads
@@ -54,6 +68,7 @@ Chargement…|Loading…
 Arène. Choisis ton combattant.|Arena. Choose your fighter.
 Duel. Choisis ton combattant.|Duel. Choose your fighter.
 Retour|Back
+Chapitres|Chapters
 Clavier et souris. La 3D demande une carte graphique : sur un PC portable, choisis la qualité « Légère » dans la pause.|Keyboard and mouse. The 3D needs a graphics card: on a laptop, pick “Light” quality in the pause menu.
 Sale, militaire, sans pitié. Au plus près.|Dirty, military, merciless. Up close.
 Longue portée, coupes très rapides.|Long reach, very fast cuts.
