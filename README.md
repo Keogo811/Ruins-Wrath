@@ -4,9 +4,17 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 
 ![Ruins Wrath](img/accueil.jpg)
 
-Prototype. Clavier et souris. Le jeu est en anglais ; un bouton du menu le passe en français.
+**[Jouer dans le navigateur](https://keogo811.github.io/Ruins-Wrath/)** : gratuit, sans installation. Il faut un clavier, une souris et une carte graphique ; un casque aide. Le jeu est violent.
 
-**Start** lance l'ouverture, jouable avec Brother ; elle reprend à la dernière étape atteinte (**Continue**). **Arène** propose vingt vagues d'ennemis avec les trois combattants. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur (prototype). **Bande-annonce** montre le jeu en une minute et demie, filmée avec le moteur du jeu.
+| | |
+|---|---|
+| ![Red Kitsune exécute deux statues](docs/kitsune.webp) | ![Brother ouvre la phalange à coups de parades](docs/phalange.webp) |
+| ![Le Champion contre Red Kitsune](docs/champion.webp) | ![Exécution d'un géant](docs/geant.webp) |
+| ![Duel entre Red Kitsune et Rogue Cuman](docs/duel.webp) | ![La charge finale de la campagne](docs/charge.webp) |
+
+**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et chaque chapitre a son bouton. **Arena** propose vingt vagues d'ennemis avec les trois combattants. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
+
+Le jeu en vidéo : [bande-annonce, première partie](video/vitrine-1.mp4), [seconde partie](video/vitrine-2.mp4), [un combat maîtrisé](video/maitrise-en.mp4).
 
 ## Jouer en local
 
@@ -97,6 +105,8 @@ Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temp
 
 Cette partie s'arrête quand les lames se touchent. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
 
+![Une proue, des cheveux et du vent](docs/cheveux.webp) ![Le garde rend son salut](docs/salut.webp) ![Chaque étal a quelque chose pour elle](docs/offrandes.webp)
+
 ## Parcours
 
 Tout s'enclenche seul, sans touche dédiée.
@@ -153,6 +163,7 @@ Vagues 1, 4, 5, 7, 9 et 18. Ils fuient, se cachent, se figent. Les statues les c
 
 - **Brother** et **Rogue Cuman** peuvent les abattre : la fureur et la peur montent, mais ceux qui les gardent chargent.
 - **Red Kitsune** ne les blesse jamais. La phalange se bat alors à ses côtés.
+- Au corps à corps, Brother et Cuman visent aussi les civils quand ils sont plus près qu'un ennemi. Un vivant saigne et tombe ; celui que la pierre a déjà pris éclate. Red Kitsune ne peut pas les blesser.
 
 ## Duels
 
@@ -283,6 +294,61 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `atelier/foule/` | Cuisson et allègement des poses de la foule |
 | `atelier/essais/` | Essais automatiques et mesure des contacts (Playwright), à lancer depuis un dossier qui contient le jeu sous `jeu/` |
 | `atelier/musique/` | Partitions et orchestre qui génèrent les musiques ; `couches.py` pour le thème de l'ouverture |
+
+## L'évolution du jeu
+
+Tout ce qui suit vient du développement, versions refusées comprises.
+
+### 23 décembre : trois styles, un choix
+
+<img src="docs/evolution/01-style-anime-90s.jpg" alt="Style 1, anime des années 90" width="32%"> <img src="docs/evolution/02-style-encre.jpg" alt="Style 2, encre" width="32%"> <img src="docs/evolution/03-style-fresque.jpg" alt="Style 3, fresque" width="32%">
+
+Le premier est devenu le rendu du jeu. Le deuxième n'apparaît plus que le temps d'un éclair, sur les coups les plus forts.
+
+### 24 décembre : les personnages, puis le premier prototype
+
+| Première version | Version retenue |
+|---|---|
+| <img src="docs/evolution/04-brother-v1.jpg" alt="Brother, première version" width="420"> | <img src="docs/evolution/07-brother-valide.jpg" alt="Brother, version retenue" width="420"> |
+| <img src="docs/evolution/05-kitsune-v1.jpg" alt="Red Kitsune, première version" width="420"> | <img src="docs/evolution/08-kitsune-valide.jpg" alt="Red Kitsune, version retenue" width="420"> |
+| <img src="docs/evolution/06-cuman-v1.jpg" alt="Rogue Cuman, première version" width="420"> | <img src="docs/evolution/09-cuman-valide.jpg" alt="Rogue Cuman, version retenue" width="420"> |
+
+<img src="docs/evolution/10-banc-animation.jpg" alt="Le banc d'essai des animations" width="32%"> <img src="docs/evolution/11-premier-prototype.jpg" alt="Le premier prototype jouable" width="30%"> <img src="docs/evolution/12-premier-geant.jpg" alt="Le premier géant" width="30%">
+
+Le soir même, l'arène laisse place à une histoire : l'oeil, la ville encore en vie, le didacticiel.
+
+<img src="docs/evolution/14-ouverture-oeil.jpg" alt="L'oeil au-dessus de la cathédrale" width="32%"> <img src="docs/evolution/15-ouverture-titre.jpg" alt="Le titre de l'ouverture" width="32%"> <img src="docs/evolution/16-ouverture-parade.jpg" alt="La première leçon de parade" width="32%">
+
+### 25 décembre : de nouveaux ennemis
+
+Approuvés : la Grappe, la Phalange, la Marée.
+
+<img src="docs/evolution/17-prop-grappe.jpg" alt="La Grappe" width="32%"> <img src="docs/evolution/18-prop-phalange.jpg" alt="La Phalange" width="32%"> <img src="docs/evolution/19-prop-maree.jpg" alt="La Marée" width="32%">
+
+Refusés ou gardés pour plus tard : l'Équestre, le Porte-ruines, le Héraut.
+
+<img src="docs/evolution/20-prop-equestre-refuse.jpg" alt="L'Équestre" width="32%"> <img src="docs/evolution/21-prop-porte-ruines-refuse.jpg" alt="Le Porte-ruines" width="32%"> <img src="docs/evolution/22-prop-heraut-refuse.jpg" alt="Le Héraut" width="32%">
+
+Le Champion a demandé trois versions, puis un heaume.
+
+<img src="docs/evolution/23-champion-v1-refuse.jpg" alt="Champion, version 1, refusée" width="24%"> <img src="docs/evolution/24-champion-v2-refuse.jpg" alt="Champion, version 2, refusée" width="24%"> <img src="docs/evolution/25-champion-v3.jpg" alt="Champion, version 3" width="24%"> <img src="docs/evolution/26-champion-heaume.jpg" alt="Champion, le heaume" width="24%">
+
+Les mêmes ennemis en jeu, dans de nouveaux décors, et la Terreur.
+
+<img src="docs/evolution/27-arene-rempart.jpg" alt="Le rempart" width="24%"> <img src="docs/evolution/28-arene-lycoris.jpg" alt="Le champ de lycoris" width="24%"> <img src="docs/evolution/29-arene-nef.jpg" alt="La nef" width="24%"> <img src="docs/evolution/30-terreur.jpg" alt="La Terreur" width="24%">
+
+### 26 décembre : la campagne
+
+<img src="docs/evolution/36-campagne-navire.jpg" alt="Le navire" width="32%"> <img src="docs/evolution/37-campagne-garde.jpg" alt="Le salut du garde" width="32%"> <img src="docs/evolution/38-campagne-etals.jpg" alt="Les étals" width="32%">
+<img src="docs/evolution/39-campagne-oeil.jpg" alt="L'oeil s'ouvre sur la cité" width="48%"> <img src="docs/evolution/40-campagne-tir.jpg" alt="Le premier tir" width="48%">
+
+La petite soeur, avant et après :
+
+<img src="docs/evolution/31-soeur-avant.jpg" alt="La petite soeur, première version" width="48%"> <img src="docs/evolution/32-soeur-apres.jpg" alt="La petite soeur, version retenue" width="48%">
+
+Kitsune et Cuman d'autrefois, pour les cinématiques, et Kitsune qui gagne enfin un cou :
+
+<img src="docs/evolution/33-kitsune-autrefois.jpg" alt="Red Kitsune d'autrefois" width="32%"> <img src="docs/evolution/34-cuman-autrefois.jpg" alt="Rogue Cuman d'autrefois" width="32%"> <img src="docs/evolution/35-kitsune-cou-avant-apres.jpg" alt="Red Kitsune, le cou avant et après" width="32%">
 
 ## Auteurs
 

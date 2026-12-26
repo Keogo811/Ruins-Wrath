@@ -59,6 +59,6 @@ r("(.0165,-.0010),(.030,.0045),(.046,.0145),(.060,.0255),(.0715,.0360)","(.0165,
 i=s.index("# ---- épaulière unique (sode), à gauche");j=s.index("# ---- brassards (kote), gants");bloc=s[i:j]
 d=bloc.replace("'upperarm01.L'","'upperarm01.R'").replace("'lowerarm01.L'","'lowerarm01.R'").replace("A([1,.75,0])","A([-1,.75,0])");s=s[:j]+d+s[j:]
 i=s.index("# ruban rouge au bras droit");j=s.index("# ---- jambes :",i);s=s[:i]+s[j:]
-r("M_=dict(laque_n","M_=dict(paille=dict(c='#c8a262',r=.95,k='tissu'),laque_n")
+r("M_=dict(chair","M_=dict(paille=dict(c='#c8a262',r=.95,k='tissu'),chair")
 r("out/kitsune.glb","out/kitsune-jadis.glb")
 exec(compile(s,'kitsune-jadis','exec'))

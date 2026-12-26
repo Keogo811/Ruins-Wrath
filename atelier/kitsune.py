@@ -152,13 +152,33 @@ for s,e in both:
 def fox(P):
     x=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1);d=S.ell(x,(0,.004,.012),(.082,.100,.088));d=smin(d,S.cap(x,(.040,-.030,.066),(.012,-.062,.112),.030,.016),.03)
     d=smin(d,S.cap(x,(0,.030,.092),(0,-.044,.150),.012,.0095),.026)          # chanfrein
+    d=smin(d,S.ell(x,(0,-.034,.098),(.021,.036,.036)),.016)                      # le museau est plein : on ne voit plus au travers
     d=smin(d,S.cap(x,(0,-.056,.100),(0,-.058,.146),.019,.0125),.014)           # museau
     d=smax(d,-S.ell(x,(.090,-.052,.076),(.034,.050,.036)),.018)               # joues creusées
     d=smin(d,S.cap(x,(.018,.042,.094),(.066,.052,.066),.005,.004),.012)         # arcade fine, relevée
     d=smax(d,-S.cap(x,(0,-.0665,.170),(.022,-.0545,.120),.0014,.0014),.0015)   # sourire
     return np.maximum(d,-.012-P[...,2])
 MF=sdf(fox,(-.11,-.13,-.02),(.11,.12,.175),.0036,.5);head(MF,'porcelaine',1,60);on=surface_(MF)
-head(sdf(lambda P:np.minimum(S.ell(P,(0,.018,-.016),(.080,.100,.094)),S.ell(P,(0,-.02,.018),(.074,.084,.074))),(-.1,-.12,-.13),(.1,.13,.1),.010,.8),'soie')
+# la tête : crâne, mâchoire et menton sous une cagoule ; puis un vrai cou, du col jusque sous l'oreille
+def crane(P):
+    x=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1);d=S.ell(x,(0,.022,-.018),(.079,.098,.092))
+    d=smin(d,S.cap(x,(.047,-.026,-.004),(.026,-.070,.042),.022,.016),.030);d=smin(d,S.cap(x,(0,-.076,.050),(.012,-.074,.050),.0165,.015),.016)
+    d=smin(d,S.ell(x,(0,-.030,.020),(.046,.050,.052)),.022);return smax(d,-S.ell(x,(0,-.118,-.006),(.060,.052,.070)),.014)
+CR=sdf(crane,(-.1,-.12,-.13),(.1,.13,.1),.0055,.8);head(CR,'soie')
+NB=(J['neck01']-hc-A([0,.006,-.010]))/K;NB=A([0,NB[1]-.030,NB[2]])
+def cou(P):
+    x=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1);d=S.cap(x,(0,-.030,-.026),tuple(NB),.0435,.0485)
+    d=smin(d,S.cap(x,(.040,-.036,-.030),(.013,NB[1]+.018,NB[2]+.040),.0095,.0085),.012)      # le muscle qui descend de l'oreille
+    d=smin(d,S.cap(x,(0,-.080,.012),(0,-.112,.010),.0100,.0090),.016);return d                # la gorge
+Vn,Fn=sdf(cou,(-.08,NB[1]-.02,-.11),(.08,.02,.08),.0055,.8)
+def wcou(P,W,ix):k=ss(J['neck01'][1]-.01,hc[1]-.085,P[:,1]);W[:,ix['head']]=k+1e-4;W[:,ix['neck01']]=1-k
+b.add(H(Vn),Fn,'chair',wcou,1,60)
+# le cordon du casque, noué sous le menton
+on_c=surface_(CR)
+for e_ in(0,.0135):
+    q=crv([A([s_*x,y,z]) for s_,x,y,z in((-1,.083,.010,-.012+e_*.4),(-1,.068,-.036,.010+e_),(-1,.038,-.076,.036+e_),(1,.0,-.0955,.050+e_*.6),(1,.038,-.076,.036+e_),(1,.068,-.036,.010+e_),(1,.083,.010,-.012+e_*.4))],40);head(sweep(q,.0034,.0034,8,up=(0,0,1)),'cordon_r',1,70)
+v,f=ball(.0072,14,9,(1.25,.9,.9));head((v+A([0,-.0990,.0555]),f),'cordon_r')
+for s_ in(1,-1):head(sweep(crv([A([0,-.099,.0560]),A([s_*.011,-.1045,.0600]),A([s_*.019,-.1130,.0590]),A([s_*.020,-.1240,.0560])],14),.0029,.0029,7,up=(0,0,1)),'cordon_r',1,70)
 for s in(1,-1):
     q=crv([on(s*x,y,.0008) for x,y in((.0165,-.0010),(.030,.0045),(.046,.0145),(.060,.0255),(.0715,.0360))],18);head(sweep(q,.0042*np.sin(np.linspace(.20,math.pi-.12,18))**.8+.0003,.0016,6,up=(0,0,1)),'lueur',1,80)
     def paint(pts,w,m='rouge_peint',n=18):
@@ -302,7 +322,7 @@ def sac_(p,n,w,h,d,bone,mag=1,up=(0,1,0)):
 for a,w,h,d,mg in((-30,.050,.082,.030,1),(-50,.050,.082,.030,1),(-76,.062,.075,.036,0),(34,.050,.082,.030,1),(150,.066,.078,.036,0),(-150,.066,.078,.036,0)):p,n=bc(a);sac_(p+n*.004+A([0,-.020,0]),n,w,h,d,'root',mg)
 for a,t in((-19,.232),(-42,.236),(-65,.242)):p,n=PF(a,t),NF(a,t);sac_(p+n*.009,n,.040,.066,.024,wT,1)
 for t in(.205,.262):q=[PF(a,t)+NF(a,t)*.0095 for a in np.linspace(-84,-4,14)];V,F=strap(q,.012,.003,A([NF(a,t) for a in np.linspace(-84,-4,14)]));b.add(V,F,'cuir_n',wT)
-M_=dict(laque_n=dict(c='#15151a',r=.4,k='laque',ds=True),pompon=dict(c='#d09a48',r=.8,k='soie'),toile_n=dict(c='#24252b',r=.9,k='tissu'),sangle_r=dict(c='#8f1520',r=.8,k='tissu'),acier_s=dict(c='#6b7078',r=.35,m=.9,k='metal'),cuir_n=dict(c='#26181a',r=.55,k='cuir'),laiton=dict(c='#b98a3c',r=.35,m=.9,k='metal'),cuivre=dict(c='#a4552c',r=.4,m=.9,k='metal'),soie=dict(c='#1a1b21',r=.6,k='soie'),blanc=dict(c='#e8e5de',r=.26,k='laque'),porcelaine=dict(c='#f1eee8',r=.22,k='laque',gros=9),rouge_l=dict(c='#a80f1b',r=.24,k='laque'),rouge_s=dict(c='#a5101c',r=.72,k='soie',ds=True),blanc_s=dict(c='#e6e2da',r=.8,k='soie',ds=True),cordon_r=dict(c='#b3121e',r=.75,k='soie',ds=True),cordon_b=dict(c='#ece8df',r=.75,k='poil'),or_=0,noir=dict(c='#121316',r=.35),lueur=dict(c='#3a0402',r=.08,e=[1,.03,.015],ao=0),rouge_peint=dict(c='#ae1420',r=.35),cheveux=dict(c='#fbfafc',r=.46,k='poil',ds=True,aok=.42),
+M_=dict(chair=dict(c='#cf9b82',r=.65,ao=0,gros=9),laque_n=dict(c='#15151a',r=.4,k='laque',ds=True),pompon=dict(c='#d09a48',r=.8,k='soie'),toile_n=dict(c='#24252b',r=.9,k='tissu'),sangle_r=dict(c='#8f1520',r=.8,k='tissu'),acier_s=dict(c='#6b7078',r=.35,m=.9,k='metal'),cuir_n=dict(c='#26181a',r=.55,k='cuir'),laiton=dict(c='#b98a3c',r=.35,m=.9,k='metal'),cuivre=dict(c='#a4552c',r=.4,m=.9,k='metal'),soie=dict(c='#1a1b21',r=.6,k='soie'),blanc=dict(c='#e8e5de',r=.26,k='laque'),porcelaine=dict(c='#f1eee8',r=.22,k='laque',gros=9),rouge_l=dict(c='#a80f1b',r=.24,k='laque'),rouge_s=dict(c='#a5101c',r=.72,k='soie',ds=True),blanc_s=dict(c='#e6e2da',r=.8,k='soie',ds=True),cordon_r=dict(c='#b3121e',r=.75,k='soie',ds=True),cordon_b=dict(c='#ece8df',r=.75,k='poil'),or_=0,noir=dict(c='#121316',r=.35),lueur=dict(c='#3a0402',r=.08,e=[1,.03,.015],ao=0),rouge_peint=dict(c='#ae1420',r=.35),cheveux=dict(c='#fbfafc',r=.46,k='poil',ds=True,aok=.42),
  arme_noir=dict(c='#141619',r=.42,m=.5,k='metal'),arme_acier=dict(c='#454b53',r=.32,m=.9,k='metal'),noyer=dict(c='#5a3019',r=.45,k='bois'),lame=dict(c='#c9ced6',r=.14,m=.95))
 del M_['or_'];M_['or']=dict(c='#b98b3c',r=.28,m=.95)
 g=[[12,28,20],[58,76,50]];pose=dict(y=-.022,x=.0,rot=dict(root=[0,-6,4.5],spine05=[0,3,-4],spine03=[-4,4,-4],spine01=[-3,5,-2.5],neck01=[2,0,3],head=[4,7,2]),aim={'clavicle_L':['upperarm01_L',[1,.02,-.04]],'upperarm01_L':['lowerarm01_L',[.36,-1,-.12]],'lowerarm01_L':['wrist_L',[.08,-.88,.48]],'upperarm01_R':['lowerarm01_R',[-.44,-1,-.08]],'lowerarm01_R':['wrist_R',[-.24,-.95,.20]]},pieds=dict(L=dict(x=.035,z=.185,yaw=6,genou=[.10,0,1]),R=dict(x=-.075,z=-.13,yaw=-14,genou=[-.02,0,1])),main=dict(R=dict(d=[.16,-.80,-.56],up=[-.44,-.58,.70],poing=[g[1],g[1]]),L=dict(d=[.02,-.74,.67],up=[.1,.67,.74],poing=g)))
