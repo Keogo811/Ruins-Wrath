@@ -210,6 +210,31 @@ Le pont est vide : elle chancelle|The deck is empty: she falters
 Il se nourrit : interromps-le|He is feeding: stop him
 Il recrache|He spits it out
 Il se referme|He heals
+Des fils : abats la main ou ses pantins|Strings: drop the hand or its puppets
+La Porcelaine|Porcelain
+La Fileuse|The Weaver
+Six bras|Six arms
+Plus un bras : achève-la|No arms left: finish her
+Encore 3 bras|Three arms left
+Encore 2 bras|Two arms left
+Encore un bras|One arm left
+La Veuve se lève : casse-lui les pattes|The Widow rises: break her legs
+Encore deux pattes|Two legs to go
+Encore une patte|One leg to go
+Elle est à terre : achève-la|She is down: finish her
+Trois pour un trait|One line for all
+La ronde|The round
+Boule de quilles|Strike
+Présentations|Introductions
+Fléau|Flail
+Embrassade|Group hug
+Il t’a déjà vu faire.|He has seen you do it before.
+Douze épées, et ce qu’elle cache dessous.|Twelve swords, and what she hides underneath.
+Il a mangé ses enfants. Il a encore faim.|He ate his children. He is still hungry.
+Il marche. Il mord. Il a un tapis rouge.|It walks. It bites. It has a red carpet.
+Elles sont deux. Puis beaucoup plus.|There are two. Then many more.
+Fais-lui charger une colonne.|Make it charge a column.
+Elle a perdu la tête, pas ses archers.|She lost her head, not her archers.
 Mise à mort|The kill
 La corrida|Corrida
 Par les cornes|By the horns

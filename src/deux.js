@@ -15,6 +15,7 @@ const LISTE={brother:[
   {clip:c('kitsune',['kiriage','kesa_d','pied_v'],{titre:'À toi',debut:'debout',brise:.22,z:[],cam:[[0,150,3.2,1.5,.5,1.2],[.45,92,4.0,1.1,.7,1.2]]}),lui:c('brother',['pompe'],{debut:'debout'}),n:0,a:.0},
   {clip:c('kitsune',['embroche','leve_lame'],{titre:'Cible levée',debut:'debout',brise:.50,z:[],cam:[[0,-150,3.1,1.5,.5,1.2],[.35,-88,3.8,.8,.6,1.4]]}),lui:c('brother',['stg'],{debut:'debout'}),n:5,a:.35}]};
 export const ENSEMBLE=LISTE;
+const cible_=(e,y)=>e.a?e.a(y,V()):e.os('spine01').clone();
 let der=-99,tour=0;
 /** Peut-on la faire maintenant ? Rend la partition du joueur, et lance l'autre. */
 export function ensemble(J,c,h,e){if(!c||c.ko>0||c.fige||!['libre','coup'].includes(c.etat)||J.temps-der<7||e.geant||e.fier||e.maree||e.type=='rival'||c.pos.distanceTo(h.pos)>16||h.pos.y>.4)return null;const L=LISTE[h.nom];if(!L)return null;der=J.temps;J.style.geste('duo');return L[tour++%L.length]}
@@ -26,5 +27,5 @@ export function jouer(c,dt){const o=c.en,J=c.J,h=o.h;if(h.etat=='exec'&&h.ex===o
  if(o.t<o.t0){const k=o.t/o.t0;c.pos.lerpVectors(o.a,o.p,lisse(k));c.pos.y=Math.sin(k*PI)*(.9+o.a.distanceTo(o.p)*.10);c.tourner(k<.6?Math.atan2(o.p.x-o.a.x,o.p.z-o.a.z):o.cap,22,dt);c.corps.vent=4;c.afficher(enLair(c.nom,(1-2*k)*5),dt);c.tr.maj(c.lame(),false,dt);return}
  const s=o.E.lui;if(!o.k){o.k=1;o.u0=Math.max(0,u-.01);c.pos.copy(o.p);c.cap=o.cap;c.passer('ens'+J.n++,.06)}
  const q=lire(s,Math.min(u,s.dur-.01));c.pos.copy(o.p);c.cap=o.cap;c.corps.vent=2;c.afficher(q,dt);c.tr.maj(c.lame(),!!q.tr,dt);
- for(const e of s.ev)if(e[0]>o.u0&&e[0]<=u){if(e[1]=='tir'){const m=c.canon();if(m){J.fx.tir(m.p,o.x.e.a(1.2,V()));J.fx.eclat(m.p.clone().addScaledVector(m.d,.1),.6,TON[c.nom],.07)}son('tir',{v:.7})}else if(['coup','gros'].includes(e[1])&&u<o.tp+.3){const p=o.x.e.a(1.25,V());J.fx.eclat(p,.9,TON[c.nom]);J.part.etincelles(p,V(Math.sin(o.cap),.6,Math.cos(o.cap)),12,TON[c.nom][1],1);son('gros',{v:.8});if(c.nom=='kitsune')son('lame')}}
+ for(const e of s.ev)if(e[0]>o.u0&&e[0]<=u){if(e[1]=='tir'){const m=c.canon();if(m){J.fx.tir(m.p,cible_(o.x.e,1.2));J.fx.eclat(m.p.clone().addScaledVector(m.d,.1),.6,TON[c.nom],.07)}son('tir',{v:.7})}else if(['coup','gros'].includes(e[1])&&u<o.tp+.3){const p=cible_(o.x.e,1.25);J.fx.eclat(p,.9,TON[c.nom]);J.part.etincelles(p,V(Math.sin(o.cap),.6,Math.cos(o.cap)),12,TON[c.nom][1],1);son('gros',{v:.8});if(c.nom=='kitsune')son('lame')}}
  o.u0=u;const fin=Math.min(s.dur-.02,(s.seg[s.seg.length-1][1])+.12);if(u>=fin){const w=q.w||[0,0,0],r=c.os('root');c.pos.set(r.x,0,r.z);c.cap=o.cap+(w[2]||0)*PI/180;c.etat='libre';c.en=null;c.v=0;c.rep=.6;c.M0=null;J.monde.pousser(c.pos,.34,true);c.passer('loco'+J.n++,.2)}}

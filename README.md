@@ -14,8 +14,10 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 | ![La Fileuse relève deux morts, puis Brother lui arrache son lasso](docs/fileuse.webp) | ![Au loin, les phares se rallument, et le ciel ouvre les yeux](docs/phare.webp) |
 | ![De l'autre côté de la glace, leurs reflets obéissent, mal](docs/miroir.webp) | ![Red Kitsune court sur une main géante et la fend](docs/mains.webp) |
 | ![La Porcelaine éclate, son coeur reste en l'air](docs/porcelaine.webp) | ![Un, deux, trois : l'oeil s'ouvre](docs/un-deux-trois.webp) |
+| ![La Voilée : six épées en cercle, puis la robe s'ouvre](docs/voilee.webp) | ![Saturne fauche, puis l'heure tourne](docs/saturne.webp) |
+| ![Le Temple mord, se dresse et retombe](docs/temple.webp) | ![Red Kitsune, trois ennemis, un seul trait](docs/groupe.webp) |
 
-**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et **Chapters** ouvre n'importe lequel des huit chapitres. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose vingt-huit vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
+**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et **Chapters** ouvre n'importe lequel des huit chapitres. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose trente-cinq vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire mené par l'ordinateur, ou un combattant et l'un des sept maîtres du jeu. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
 
 La bande-annonce est filmée dans le moteur du jeu, avec un extrait de partie, interface comprise. Le jeu en vidéo : [bande-annonce, première partie](video/vitrine-1.mp4), [seconde partie](video/vitrine-2.mp4), [un combat maîtrisé](video/maitrise-en.mp4).
 
@@ -74,6 +76,7 @@ Sept de ces exécutions ont leur caméra et leurs ralentis réglés à la main ;
 
 - Une tête bottée ou un bouclier lancé frappe les ennemis sur sa trajectoire. Les murs l'arrêtent.
 - Un porteur de bouclier peut finir par le sien ; Kitsune, elle, rend la lance.
+- **À plusieurs** : quand deux ou trois ennemis ordinaires sont serrés, l'exécution les prend ensemble, jamais plus de trois. Deux scènes par combattant : Boule de quilles et Présentations, Trois pour un trait et La ronde, Fléau et Embrassade.
 - Quand il ne reste plus assez d'ombres, la Marée se fond en une Ombre-mère qui se bat debout. L'achever les emporte toutes. (En Facile, elle est déjà à genoux.)
 - La Grappe à genoux se fait arracher le cœur.
 - Une statue tuée sans exécution perd parfois sa tête ou un bras.
@@ -118,7 +121,7 @@ La campagne se durcit d'un chapitre à l'autre : coups plus rapides, fenêtres d
 | V. Un, deux, trois | Les deux, touche E | La chaussée du phare, sur une mer de pierre. L'oeil ferme les paupières, compte, les rouvre : ce qui bouge est frappé, et tout le monde se fige, ennemis compris. Au bout, le Champion |
 | VI. Le ciel cassé | Les deux | La petite soeur marche dans le vide, et des éclats de ciel montent sous ses pas. Là-haut, des yeux balaient les plateformes de lumière : s'y attarder blesse, y attirer un ennemi le pétrifie. L'un d'eux ne balaie pas, il suit |
 | VII. Le miroir | Red Kitsune, puis Brother | Une glace, et leurs reflets qui n'imitent pas très bien. Chacun affronte le sien, quatre vies |
-| VIII. Les Mains | Les deux | Ils sautent dans la pupille. Quatre vagues sur l'iris, puis les mains de l'oeil : poing, paume, balayage, pichenette, doigts, claque. Paré, un poing s'ouvre ; à terre, une main s'exécute. Il en repousse |
+| VIII. Les Mains | Les deux | Ils sautent dans la pupille. Quatre vagues sur l'iris, puis les mains de l'oeil : poing, paume, balayage, pichenette, doigts, claque. Ensemble, elles prient, claquent des doigts, tirent les fils de pantins et dirigent une roue de mains noires. Paré, un poing s'ouvre ; à terre, une main s'exécute. Il en repousse |
 
 À deux, celui qu'on ne joue pas se bat seul et récupère ; si le joueur tombe, l'autre prend sa place. Achever un ennemi quand le partenaire est proche peut déclencher une exécution à deux.
 
@@ -152,7 +155,7 @@ Une vie. Toutes les deux vagues, trois pactes au hasard, il faut en signer un : 
 
 ## Exploits et couleurs
 
-Vingt-deux exploits, dont un sur le jardinage. Ils ouvrent cinq jeux de couleurs par combattant, à choisir sur l'écran de sélection. Tout reste dans le navigateur, rien n'est envoyé.
+Vingt-quatre exploits, dont un sur le jardinage. Ils ouvrent cinq jeux de couleurs par combattant, à choisir sur l'écran de sélection. Tout reste dans le navigateur, rien n'est envoyé.
 
 ## Géants
 
@@ -187,22 +190,37 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Colosse | Géant, frappe tout ce qui l'entoure |
 | Porcelaine | Une duelliste, deux lames, tailles, croix, fentes et vrilles. De loin, son bras se défait en tessons et claque comme un fouet. Trop frappée, elle file en éclats autour du joueur et se recolle dans son dos : une balle ou un coup sur le coeur qui passe la met à genoux. Usée ou contrée, elle éclate, et son coeur d'or reste en l'air : un clic droit net bondit le lui arracher, et les tessons partent sur tous les autres ; une balle suffit aussi. Sinon elle se recolle, dorée et plus vive. Seule une exécution l'achève du premier coup |
 | Fileuse | Perchée sur deux aiguilles, comme une danseuse sur ses pointes. Elle relève les morts au bout de ses fils : trancher le fil les fait retomber, la tuer les fait tomber tous. Sans mort à portée, son fil renforce un allié. Son lasso attrape le joueur et le tire vers sa jambe ; paré, c'est elle qui vole jusqu'à lui, à genoux. Volées d'aiguilles, et une chute pointes en avant qui la laisse plantée |
+| | *Élites : la Porcelaine et la Fileuse portent leur nom et leur vie en haut de l'écran.* La Porcelaine se brise deux fois. La troisième, elle revient avec **six bras** : enchaînements plus longs, et le lotus, où elle jette ses lames une à une ; chaque lame parée lui coûte un bras. La Fileuse, à bout de vie, se lève sur six aiguilles : c'est **la Veuve**. Ses pattes piquent en rythme, une toile rouge couvre le sol ; trois pattes cassées la font tomber |
 | Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
 | Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
-| Champion | Le duel, vagues 14 et 28, et la fin du chapitre V. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute. Entre deux vies, une scène parmi trois : le poids (passer sous l'épée et lui grimper dans le dos), le marchepied (courir sur la lame plantée), l'estoc |
+| Champion | Le duel, vagues 14 et 33, et la fin du chapitre V. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute. Entre deux vies, une scène parmi trois : le poids (passer sous l'épée et lui grimper dans le dos), le marchepied (courir sur la lame plantée), l'estoc |
+
+## Les cinq grands
+
+Dans l'arène (vagues 15, 19, 24, 27 et 32) et en duel, dans un cirque sans mur, devant un public de pierre. Une marque au sol dit où le coup tombe : dorée, il se pare ; rouge, il s'esquive ou se saute. Parer use leur garde. À genoux, le combattant leur grimpe dessus et frappe là où ça compte.
+
+| | Vies | Façon de se battre |
+|---|---|---|
+| Le Taureau d'airain | 1 | Un four sur pattes. Charge, coups de cornes en deux temps, souffle, ruade. S'il charge une colonne, il s'assomme. Blessé, il brûle plus fort et enchaîne les charges |
+| La Victoire | 1 | Une statue sans tête sur une proue. Éperon, plumes qui tombent en cadence, bourrasque, coups de rames. Quatre archers sur le pont : leurs flèches se renvoient, une balle les abat, et le pont vide la fait chanceler |
+| La Voilée | 3 | Douze épées en auréole. Elles tombent une à une, encerclent, frappent à tour de rôle. La robe s'ouvre, ce qui est dedans se jette dehors. Elle se défait en encre et ses bras se referment dans le dos |
+| Saturne | 3 | Il rampe, entouré d'anneaux de ruines et de gens. Faux, poings, bond, côtes qui mordent. Il mange pour se soigner, sauf si on l'interrompt. Son horloge couvre l'arène de deux aiguilles à sauter |
+| Le Temple | 3 | Un temple qui marche comme un mille-pattes. Il mord avec ses portes, déroule son tapis, se dresse et retombe, tourne en anneau et fait pleuvoir ses braseros |
 
 La marée et la grappe n'apparaissent pas dans l'ouverture ; la Grappe reste dans l'arène.
 
 ## Civils (prototype)
 
-Vagues 1, 4, 5, 7, 9 et 18. Ils fuient, se cachent, se figent. Les statues les chassent et les changent en pierre. Quand la phalange est là, elle se place entre eux et le danger. Ce sont alors les Gardiens, des hommes et non des statues : capes bleues, plumets blancs, boucliers clairs au soleil bleu.
+Vagues 1, 5, 7, 10, 13 et 29. Ils fuient, se cachent, se figent. Les statues les chassent et les changent en pierre. Quand la phalange est là, elle se place entre eux et le danger. Ce sont alors les Gardiens, des hommes et non des statues : capes bleues, plumets blancs, boucliers clairs au soleil bleu.
 
 - **Brother** et **Rogue Cuman** peuvent les abattre : la fureur et la peur montent, mais ceux qui les gardent chargent.
 - **Red Kitsune** ne les blesse jamais. La phalange se bat alors à ses côtés.
 - Au corps à corps, Brother et Cuman visent aussi les civils quand ils sont plus près qu'un ennemi. Un vivant saigne et tombe ; celui que la pierre a déjà pris éclate. Red Kitsune ne peut pas les blesser.
 
 ## Duels
+
+Dix adversaires : les trois combattants, puis sept maîtres, le Champion, la Voilée, Saturne, le Temple, les Mains, le Taureau d'airain et la Victoire. Le tableau décrit les trois premiers.
 
 | Adversaire | Tempérament |
 |---|---|
@@ -308,7 +326,12 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/phare.js` | La chaussée, la mer de pierre, la baleine et le phare |
 | `src/ascension.js` | Chapitres VI à VIII |
 | `src/voute.js`, `src/yeux.js` | Le ciel cassé : plateformes, glace, iris ; les yeux et leurs faisceaux |
-| `src/paume.js` | Les mains de l'oeil |
+| `src/paume.js`, `src/mains.js` | Les Mains : chacune ses coups, et ce qu'elles font à deux avec la roue de mains noires |
+| `src/titan.js`, `src/titans.js` | Les cinq grands : la base commune (marques au sol, garde, vies, mise à mort), puis le corps et les coups de chacun |
+| `src/rig.js` | Squelettes qui ne sont pas humains, avec leur cinématique inverse |
+| `src/halo.js` | L'aura de flamme noire et les lambeaux du Champion, des maîtres et des élites |
+| `src/groupe.js` | Les exécutions à deux ou trois ennemis |
+| `src/elites.js` | Les dernières formes de la Porcelaine et de la Fileuse |
 | `src/accueil.js` | L'accueil : boucles filmées, pan d'encre, particules |
 | `src/duo.js`, `src/deux.js` | Le partenaire, l'échange, les exécutions à deux |
 | `src/brises.js` | La Porcelaine et la Fileuse |
@@ -437,6 +460,13 @@ Cinq propositions pour deux géants bien plus hauts que les autres. Aucune n'est
 Neuf exécutions de plus sur les géants, et une nouvelle bande-annonce.
 
 <img src="docs/evolution/55-bande-annonce.jpg" alt="La nouvelle bande-annonce en six images" width="98%">
+
+Les cinq propositions ont toutes été retenues. Elles ont été remodelées avec un squelette, puis mises en jeu, avec leur arène, leur entrée et leur portrait.
+
+<img src="docs/evolution/56-grands-en-jeu.jpg" alt="Les entrées des cinq grands, dans le jeu" width="98%">
+<img src="docs/evolution/57-duels-maitres.jpg" alt="L'écran de duel et ses dix adversaires" width="48%"> <img src="docs/evolution/58-mains-roue.jpg" alt="Les Mains et leur roue noire" width="48%">
+<img src="docs/evolution/59-six-bras.jpg" alt="La Porcelaine à six bras" width="48%"> <img src="docs/evolution/60-veuve.jpg" alt="La Fileuse devenue la Veuve" width="48%">
+
 
 ## Auteurs
 

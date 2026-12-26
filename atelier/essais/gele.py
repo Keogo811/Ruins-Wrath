@@ -10,6 +10,6 @@ with sync_playwright() as p:
     E("""()=>{window.FR={lent:[],ex:0,rien:0,imm:0,log:[],p0:null};const P0=G.pas;G.pas=dt=>{const a=performance.now();P0(dt);const d=performance.now()-a;if(d>120)FR.lent.push([+bot.t.toFixed(1),Math.round(d)]);const h=G.heros;FR.ex=h.etat=='exec'?FR.ex+dt:0;const V_=(G.J.mains||[]).filter(q=>q.vivant);FR.rien=V_.length?0:FR.rien+dt;if(FR.ex>6&&!FR.dit){FR.dit=1;FR.log.push(['EXEC',bot.t,h.ex?.t,h.ex?.e?.type,h.nom,h.ex?.e?.scene])}if(FR.rien>9&&!FR.dit&&G.recit.etape=='x2'){FR.dit=1;FR.log.push(['RIEN',bot.t,h.etat])}}}""")
     for i in range(int(D_/3)):
         x=E("s=>{return jouer(s)}",3);g.wait_for_timeout(60)
-        if i%8==0:print(x[:7],E("[G.recit.boss?.sceau,(G.J.mains||[]).map(q=>[q.vivant,q.etat,Math.round(q.pv),q.finie].join()).join('|')]"),flush=True)
+        if i%8==0:print(x[:7],E("[G.recit.boss?.sceau,(G.J.mains||[]).map(q=>[q.vivant,q.etat,Math.round(q.pv),q.finie,q.scene,q.faible|0,q.t|0,q.pos.x|0,q.pos.z|0].join()).join('|')]"),flush=True)
         if x[0]!='x2' or g.err or E("FR.log.length"):break
     print('FIN',x,E("JSON.stringify(FR)")[:900],g.err[:3]);g.context.browser.close()

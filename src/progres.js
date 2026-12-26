@@ -15,6 +15,8 @@ export const EXPLOITS=[
  ['goliath',()=>c('geants')>=8,['Goliath, again','Bring down 8 giants'],['Goliath, encore','Abats 8 géants'],()=>[c('geants'),8]],
  ['roi',()=>c('champion')>=1,['Dethroned','Defeat the Champion'],['Détrôné','Bats le Champion']],
  ['trois',()=>['brother','kitsune','cuman'].every(n=>D.c['duel_'+n]),['All three','Win a duel against each fighter'],['Les trois','Gagne un duel contre chaque combattant'],()=>[['brother','kitsune','cuman'].filter(n=>D.c['duel_'+n]).length,3]],
+ ['tous',()=>['k','B','S','M','H','T','V'].every(n=>D.c['duel_'+n]),['Nothing above me','Beat all seven masters in a duel'],['Rien au-dessus','Bats les sept maîtres en duel'],()=>[['k','B','S','M','H','T','V'].filter(n=>D.c['duel_'+n]).length,7]],
+ ['cour',()=>c('groupes')>=10,['Two birds, three birds','10 group executions'],['D’une pierre trois coups','10 exécutions de groupe'],()=>[c('groupes'),10]],
  ['biblio',()=>Object.values(D.ex).some(L=>L.length>=15),['Repertoire','15 different executions with one fighter'],['Répertoire','15 exécutions différentes avec un même combattant'],()=>[Math.max(0,...Object.values(D.ex).map(L=>L.length)),15]],
  ['mille',()=>c('tues')>=1000,['One man army','Bring down 1,000 enemies'],['Une armée à lui seul','Abats 1 000 ennemis'],()=>[c('tues'),1000]],
  ['coeur',()=>c('coeurs')>=10,['Heartbreaker','Shoot 10 golden hearts in the air'],['Bourreau des cœurs','Tire 10 cœurs d’or en plein vol'],()=>[c('coeurs'),10]],
@@ -43,7 +45,7 @@ export function teindre(nom,{x,brut},TON){const t=TEINTES[D.t[nom]||0]||TEINTES[
 const nbF=()=>EXPLOITS.filter(e=>D.f[e[0]]).length;
 const FILE=[];let montre=false;
 const suivant=()=>{/* jamais pendant une scène */if(FILE.length&&document.body.classList.contains('cine')){montre=true;setTimeout(suivant,800);return}const q=FILE.shift(),n=$('toast');if(!q){montre=false;return}montre=true;n.innerHTML=`<i>${q[0]}</i><b></b><span></span>`;n.children[1].textContent=q[1];n.children[2].textContent=q[2]||'';n.className='on';setTimeout(()=>{n.className='';setTimeout(suivant,350)},q[3]||3600)};
-export const progres={get d(){return D},
+export const progres={get d(){return D},vaincu:n=>(D.c['duel_'+n]||0)>0,
  plus(k,n=1){D.c[k]=c(k)+n;sale=true},max(k,n){if(n>c(k)){D.c[k]=n;sale=true}},
  exec(n,t){const L=D.ex[n]??=[];if(!L.includes(t))L.push(t);progres.plus('exec')},pacte(id){if(!D.p.includes(id)){D.p.push(id);sale=true}},
  verifier(){if(!sale)return;sale=false;const a=nbF();for(const e of EXPLOITS)if(!D.f[e[0]]&&e[1]()){D.f[e[0]]=Date.now();const q=tr(e[2],e[3]);progres.toast('★',q[0],q[1])}const b=nbF();for(const t of TEINTES)if(t.n>a&&t.n<=b)progres.toast('◆',tr('New colours: ','Nouvelles couleurs : ')+tr(t.en,t.fr),tr('Choose them with your fighter','À choisir avec ton combattant'));garder()},

@@ -1,0 +1,3 @@
+# ./tta.sh code pasParAttaque pas cam attaques...
+c=$1;m=$2;p=$3;cam=$4;shift 4;L=$(printf "'%s'," "$@");n=$(( $# * m ))
+T=500 ./fil.sh tt.py $c $n $p "const L=[$L];let i=0,q=0;return()=>{h.pos.x*=.5;if(i++%$m==0){k.eteindre();k.etat='rode';k.att=99;k.IM=[];const d=(window.DIST||6);h.pos.set(0,0,0);k.capT=Math.PI;k.tp.set(0,0,4);k.debut?.();k.tp.set(0,0,4);h.pos.z=4-d;h.cap=J.camCap=0;const a=L[q++];if(typeof k[a]=='function')k[a](J,k.capT);else if(a){k.etat=a;k.t=0;k.dure=9;k.faible=9}}k.att=99}" "$cam" | tail -2
