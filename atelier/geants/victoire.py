@@ -10,8 +10,8 @@ def moign(e):
 cut=tete|(arm>.2)
 for e in'LR':a,d,t=moign(e);cut|=(b.lk['upperarm01']>.4)&(t>.42+.10*noise(b.V+3,10))&(np.sign(b.V[:,0])==np.sign(a[0]))
 Up=lambda v:np.asarray(v)+A([0,dy+BY,0])
-def ad(vf,m,c=1.,cr=45):
-    if len(vf[1])>0 and len(vf[0])>0:b.add(Up(vf[0]),vf[1],m,'root',c,cr)
+def ad(vf,m,c=1.,cr=45,o='statue'):
+    if len(vf[1])>0 and len(vf[0])>0:b.add(Up(vf[0]),vf[1],m,o,c,cr)
     else:print('vide',m)
 ad(b.region(~cut,.0015,[sub(1)]),'chair')
 # cassures : roche claire
@@ -25,7 +25,7 @@ def ray(o,d,m=.7):
     h=TB.ray_cast(Vector(o+d*m),Vector(-d));return m-h[3] if h[0] else 0.
 yb=b.J['root'][1]+.10;m_=(sum(b.W[:,b.idx[k]] for k in('root','spine05','spine03','spine01','clavicle.L','clavicle.R'))>.55)&(b.V[:,1]<yn-.10+.04*np.sin(b.V[:,0]*20))&(b.V[:,1]>yb-.12)
 ad(b.region(m_,.007,[sub(1),sol(.004)],lambda V:.0050*(1-np.abs(np.sin(V[:,0]*70+V[:,1]*22+5*noise(V,4))))**2+.002*noise(V,22)),'robe',1,60)
-NA,NV=440,90;G=np.zeros((NA,NV,3));bas_=b.V[:,1].min()+.03;cx=lambda y:A([0,y,np.interp(y,[bas_,yb-.5,yb],[.02,.03,.0])]);RB=np.zeros((NA,NV));an=np.linspace(0,2*math.pi,NA,endpoint=False)
+NA,NV=230,54;G=np.zeros((NA,NV,3));bas_=b.V[:,1].min()+.03;cx=lambda y:A([0,y,np.interp(y,[bas_,yb-.5,yb],[.02,.03,.0])]);RB=np.zeros((NA,NV));an=np.linspace(0,2*math.pi,NA,endpoint=False)
 for i,a in enumerate(an):
     d=A([math.sin(a),0,math.cos(a)])
     for j in range(NV):y=yb+(bas_-yb)*(j/(NV-1));RB[i,j]=ray(cx(y),d)
@@ -69,14 +69,17 @@ def plume(L,w,rompu=0.,cour=.10):
     return bl(V,F,[sol(.012,1)])
 for s in(1,-1):
     o=b.J['spine01']+A([s*.055,.030,-.075]);C=crv([o,o+A([s*.16,.26,-.16]),o+A([s*.42,.62,-.22]),o+A([s*.82,.86,-.20]),o+A([s*1.18,.84,-.14])],80);r=np.interp(np.linspace(0,1,80),[0,.2,.55,.9,1],[.055,.072,.058,.034,.012])
-    ad(sweep(C,r,r*.8,12,up=(0,0,1)),'aile',1,50)
+    PV=[Up(C[0]),Up(C[30]),Up(C[56])];n1='LR'[s<0]
+    def wa(P,W,ix,t=None):
+        d,q=cKDTree(Up(C)).query(P);t=q/79.;W[:,ix['a%s1'%n1]]=1-ss(.30,.46,t);W[:,ix['a%s3'%n1]]=ss(.62,.78,t);W[:,ix['a%s2'%n1]]=np.clip(1-W[:,ix['a%s1'%n1]]-W[:,ix['a%s3'%n1]],0,1)
+    globals()['PV_'+n1]=PV;ad(sweep(C,r,r*.8,12,up=(0,0,1)),'aile',1,50,wa)
     pt=lambda t:A([np.interp(t,np.linspace(0,1,80),C[:,k]) for k in range(3)])
     def rang(n,t0,t1,L0,L1,w,dz,m,md=None,seed=0):
         for i in range(n):
             u=i/(n-1);t=t0+(t1-t0)*u;p=pt(t);k=ss(.15,1,t);d=nz(A([s*(.06+.95*k**1.4),-1.0+.92*k**1.7,-.30+.16*k]));L=(L0+(L1-L0)*math.sin(min(1,u*1.12)*math.pi/2))*(1+.05*R.normal());rp=R.uniform(.45,.75) if R.rand()<.07 else 0
-            n_=nz(A([s*-.10,.12,1])-d*(A([s*-.10,.12,1])@d));tw=R.normal()*.06;z=nz(n_+np.cross(d,n_)*tw);v,f=plume(L,w,rp);v=place(v,p+n_*(dz+.004*(i%2))-d*.02,y=d,z=z);ad((v,f),m,1-.08*(i%2),50)
+            n_=nz(A([s*-.10,.12,1])-d*(A([s*-.10,.12,1])@d));tw=R.normal()*.06;z=nz(n_+np.cross(d,n_)*tw);v,f=plume(L,w,rp);v=place(v,p+n_*(dz+.004*(i%2))-d*.02,y=d,z=z);os_=(lambda P,W,ix,t=t:[W.__setitem__((slice(None),ix['a%s%d'%(n1,k+1)]),x) for k,x in enumerate(((1-ss(.30,.46,t)),(1-(1-ss(.30,.46,t))-ss(.62,.78,t)),ss(.62,.78,t)))]);ad((v,f),m,1-.08*(i%2),50,os_)
             if md and not rp:
-                w2,g=plume(L*.30,w*.98);w2=A(w2);v2,f2=plume(L*1.012,w*1.06);ok=[q for q in f2 if v2[list(q)][:,1].mean()>L*.70];uu=sorted({a for q in ok for a in q});rr={a:c for c,a in enumerate(uu)};v2=v2[uu]*A([1,1,1.35]);ad((place(v2,p+n_*(dz+.004*(i%2))-d*.02,y=d,z=z),[tuple(rr[a] for a in q) for q in ok]),md,1,50)
+                w2,g=plume(L*.30,w*.98);w2=A(w2);v2,f2=plume(L*1.012,w*1.06);ok=[q for q in f2 if v2[list(q)][:,1].mean()>L*.70];uu=sorted({a for q in ok for a in q});rr={a:c for c,a in enumerate(uu)};v2=v2[uu]*A([1,1,1.35]);ad((place(v2,p+n_*(dz+.004*(i%2))-d*.02,y=d,z=z),[tuple(rr[a] for a in q) for q in ok]),md,1,50,os_)
     rang(26,.10,1.0,.62,1.16,.125,-.012,'plume','or');rang(24,.10,.98,.42,.72,.105,.010,'aile');rang(24,.08,.97,.26,.42,.085,.028,'plume');rang(24,.06,.95,.13,.22,.066,.046,'aile')
 # ---------------- couronne de laurier, posée sur l'absence
 c=b.J['neck01']+A([0,.24,.03])
@@ -92,7 +95,7 @@ def coque(P):
     x,y,z=np.abs(P[...,0]),P[...,1],P[...,2];zz=z-.22*ss(0,.7,y)*ss(.2,1.2,z);w=lar(zz,y);q=(x-w)*.75;haut=.60+.13*ss(.5,1.25,z)+.05*ss(-.2,-1,z);q=smax(q,y-haut,.012);q=smax(q,-y+.02,.03);q=smax(q,-(z+.98+.05*noise(P,7)),.01)
     for yy in(.14,.27,.40,.52):q=q+.012*np.exp(-((y-yy-.13*ss(.3,1.25,z)*(yy/.6))/.008)**2)
     ch=np.minimum(np.abs(((z+.04)/.27)%1-.5)*.27,1);return q
-v,f=sdf(coque,(-.50,0,-1.10),(.50,.80,1.42),.014,.5);b.add(v,f,'coque','root',1,35)
+v,f=sdf(coque,(-.50,0,-1.10),(.50,.80,1.42),.018,.5);b.add(v,f,'coque','root',1,35)
 hb=BVHTree.FromPolygons([tuple(q) for q in v],[tuple(q) for q in f])
 def cote(s,y,z):
     h=hb.ray_cast(Vector((s*2,y,z)),Vector((-s,0,0)));return (A(h[0]),A(h[1])) if h[0] else (A([s*.4,y,z]),A([s,0,0]))
@@ -108,7 +111,8 @@ for s in(1,-1):
     # rames brisées
     for i,z in enumerate(np.linspace(-.80,.34,6)):
         p,n=cote(s,.44,z);w,g=torus(.030,.010,16,6);b.add(place(w,p+n*.006,y=n),g,'or','root')
-        L=R.uniform(.25,.95);d=nz(n+A([0,-.55+R.normal()*.12,-.25+R.normal()*.1]));w,g=lathe([(.017,-.05),(.017,L*.6),(.015,L),(.004,L+.05)],8);b.add(place(w,p,y=d),g,'bois','root')
+        L=R.uniform(.25,.95);d=nz(n+A([0,-.55+R.normal()*.12,-.25+R.normal()*.1]));w,g=lathe([(.017,-.05),(.017,L*.6),(.015,L),(.004,L+.05)],8);b.add(place(w,p,y=d),g,'bois','rames%s%d'%('L' if s>0 else 'R',i))
+        globals().setdefault('RA',{})['rames%s%d'%('L' if s>0 else 'R',i)]=p
 # éperon de bronze à trois lames
 for y,L in((.12,.30),(.20,.40),(.28,.30)):w,g=slab([(-.05,0),(.05,0),(.036,L*.7),(0,L),(-.036,L*.7)],.026,[bev(.004,1)]);b.add(place(w,(0,y,1.06),y=(0,.05,1),z=(0,1,0)),g,'or','root')
 w,g=box(.13,.26,.22,.02);b.add(w+A([0,.20,1.04]),g,'or','root')
@@ -126,4 +130,4 @@ def bon(p):
     if not T:return False
     T=A(T);return (np.linalg.norm(np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]),axis=1)>1e-13).any()
 print([(i,p[2],len(p[0]),len(p[1])) for i,p in enumerate(b.parts) if not bon(p)][:6]);b.parts=[p for p in b.parts if bon(p)]
-b.export('/home/claude/perso/out/g-victoire.glb',M_)
+b.export('/home/claude/perso/out/victoire.glb',M_,[('statue','root',Up(A([0,b.V[:,1].min(),0])))]+[(f'a{e}{k+1}','statue' if k==0 else f'a{e}{k}',globals()['PV_'+e][k]) for e in'LR' for k in range(3)]+[(k,'root',p) for k,p in RA.items()])

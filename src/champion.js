@@ -1,6 +1,6 @@
 // Le Champion : un duel en plusieurs vies. Il pare ce qui vient de face et ne s'arrête pas quand on le pare : il faut dévier
 // chaque coup de l'enchaînement, et c'est le dernier qui l'ébranle. Chaque vie prise le rend plus rapide, plus rusé, et sa lame porte plus loin.
-import * as T from 'three';import{Ennemi,al}from'./ennemi.js';import{angle}from'./acteur.js';import{direct,lire,ZERO}from'./corps.js';import{GARDES}from'./mouvements.js';import{mix,lisse}from'./poses.js';import{G as GESTES,GARDES_CH,APPUIS}from'./champion-gestes.js';import{pose}from'./gestes.js';import{Trainee,TON}from'./effets.js';import{son}from'./sons.js';
+import * as T from 'three';import{Ennemi,al}from'./ennemi.js';import{angle}from'./acteur.js';import{direct,lire,ZERO}from'./corps.js';import{GARDES}from'./mouvements.js';import{mix,lisse}from'./poses.js';import{G as GESTES,GARDES_CH,APPUIS}from'./champion-gestes.js';import{pose}from'./gestes.js';import{Trainee,TON}from'./effets.js';import{son}from'./sons.js';import{Halo}from'./halo.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),D2=[1];
 GARDES.champion={...structuredClone(GARDES.statue),c:[0,-.15,.04],b:[7,-20,0],t:[7,-18,0],h:[-9,34,0],mr:[.04,-.36,.48],or:[[-.10,-.40,.91],[-.20,.62,.76]],deux:D2,er:[.9,-.6,-.2],el:[.9,-.7,0],pl:[.15,0,.42,10,0],pr:[.18,0,-.32,50,14]};
 export const CH=GESTES;
@@ -15,7 +15,8 @@ export class Champion extends Ennemi{
  constructor(X,i,J,fx){super(X,i,'champion');this.J=J;this.pvs=460;this.fen=.46;this.ann=.95;this.tr=new Trainee(fx,['#ffffff','#e0202c']);this.sens=1;this.allonge=4.6;this.sansGenou=true;this.fier=true;this.titre='Le Champion';this.corps.vent=1.2;this.vies=3;
   // le croissant que la lame envoie devant elle
   const g=new T.BufferGeometry(),P=[],I=[],N=26;for(let i=0;i<=N;i++){const u=i/N*2-1,a=u*1.15,e=.34*(1-u*u)**.8;P.push(Math.sin(a)*2.5,0,Math.cos(a)*2.5-2.5,Math.sin(a)*(2.5-e),0,Math.cos(a)*(2.5-e)-2.5+e*.2);if(i<N)I.push(i*2,i*2+2,i*2+1,i*2+1,i*2+2,i*2+3)}g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);
-  this.tenue=0;this.tenu=TENUES[0];this.tten=2;this.on=Array.from({length:4},()=>{const o=new T.Group(),m=c=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(10),side:T.DoubleSide,transparent:true,depthWrite:false}),a=new T.Mesh(g,m('#ffffff')),b=new T.Mesh(g,m('#e0202c'));b.scale.set(1.10,1,1.5);b.position.y=-.02;b.position.z=.06;o.add(b,a);o.visible=false;fx.add(o);return o});this.ondes=[]}
+  this.tenue=0;this.tenu=TENUES[0];this.tten=2;this.on=Array.from({length:4},()=>{const o=new T.Group(),m=c=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(10),side:T.DoubleSide,transparent:true,depthWrite:false}),a=new T.Mesh(g,m('#ffffff')),b=new T.Mesh(g,m('#e0202c'));b.scale.set(1.10,1,1.5);b.position.y=-.02;b.position.z=.06;o.add(b,a);o.visible=false;fx.add(o);return o});this.ondes=[];this.fxg=fx}
+ /** L'aura et les lambeaux, une fois le corps habillé. */halo_(m){const L=i=>k=>k.lame()?.[i]||k.os('wrist_R');this.halo=new Halo(this,this.fxg,m,{c:'#ff1a10',e:1.5,filets:[['head','foot_R'],['upperarm01_L','upperarm01_R'],[L(0),L(1)]],n:[6,5,3],vie:.60,seuil:3.0})}
  /** Combien de vies ont déjà été prises. */
  get phase(){return this.vies-1-this.sceau}
  get menace(){let r=this.vivant&&!this.scene&&this.etat=='frappe'&&!this.touche&&this.reste>0&&!(this.porte&&this.dH>5.4)?this.reste:null;for(const o of this.ondes)if(o.r>0&&(r===null||o.r<r))r=o.r;return r}
@@ -65,7 +66,7 @@ export class Champion extends Ennemi{
   if(D<11.5&&r<.62)return r<.34?(f>1?['bond','taille','revers']:['bond']):f>1?['traine','tour','revers']:['traine','revers'];return f&&r<.95?(f>1?['onde','onde2','onde']:['onde','onde2']):[]}
  /** Il se tient au-dessus de l'instant : il salue, il invite. Le toucher pendant ce temps est une faute. */
  braver(J,n){this.morgue=n;this.t=0;this.passer(n+J.n++,.16)}
- agir(dt,J,h,D,cap){const f=this.phase;this.dH=D;if(D<12&&h.etat!='exec')J.recul=Math.max(J.recul,.85);this.majOndes(dt,J,h);this.allonge=this.vagueD?40:4.8;this.loin=this.vagueD?34:12;
+ agir(dt,J,h,D,cap){const f=this.phase;if(this.halo){this.halo.but=.72+.24*f+(this.etat=='eveil'?.5:0);if(this.rouge)this.halo.fort=Math.max(this.halo.fort,.8)}this.dH=D;if(D<12&&h.etat!='exec')J.recul=Math.max(J.recul,.85);this.majOndes(dt,J,h);this.allonge=this.vagueD?40:4.8;this.loin=this.vagueD?34:12;
   // la lame reste chaude d'une vie à l'autre
   if(f>0&&this.etat!='faible'&&Math.random()<dt*(f>1?26:11)){const p=this.lame();if(p)J.part.etincelles(p[0].lerp(p[1],Math.random()),V(0,.5,0),1,'#ff3a2a',.8)}
   if(this.etat=='eveil'){this.t+=dt;return this.renaitre(dt,J,h)}const v=J.dif.v*(1+.07*f)*(this.pv<this.pv0*.45?1.06:1);this.t+=dt;this.ouvert-=dt;if((this.tg_=(this.tg_||0)-dt)<0&&this.etat=='marche')this.garde=Math.max(0,this.garde-dt*(5+7*this.pv/this.pv0));

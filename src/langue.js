@@ -190,6 +190,41 @@ La marée monte|The tide is rising
 La phalange avance|The phalanx advances
 La Grappe se rassemble|The Cluster gathers
 Le Champion relève la tête|The Champion raises his head
+Le Taureau d’airain s’embrase|The Brazen Bull catches fire
+La Victoire accoste|Victory makes landfall
+La Voilée ouvre les yeux|The Veiled One opens her eyes
+Le Temple se met en marche|The Temple starts walking
+Saturne a faim|Saturn is hungry
+Le Taureau d’airain|The Brazen Bull
+La Victoire|Victory
+La Voilée|The Veiled One
+Le Temple|The Temple
+Saturne|Saturn
+Le cirque|The arena of stone
+À genoux ! Clic gauche et droit|On its knees! Left and right click
+Il n’a plus rien à perdre|It has nothing left to lose
+Il titube : frappe|It staggers: strike
+Assommé : frappe|Stunned: strike
+Renvoyée|Sent back
+Le pont est vide : elle chancelle|The deck is empty: she falters
+Il se nourrit : interromps-le|He is feeding: stop him
+Il recrache|He spits it out
+Il se referme|He heals
+Mise à mort|The kill
+La corrida|Corrida
+Par les cornes|By the horns
+Sans tête, sans gloire|No head, no glory
+Les ailes coupées|Clipped wings
+Sabordage|Scuttled
+Lever le voile|Unveiled
+La mariée tombe|The bride falls
+Jusqu’à ce que la mort|Till death do us part
+Le temps est écoulé|Time is up
+Moisson|Harvest
+Avalé de travers|Hard to swallow
+Démolition|Demolition
+Toit ouvrant|Open roof
+Lieu de culte|Place of worship
 Le Champion|The Champion
 Les dorés se relèvent une fois|Golden ones rise again once
 Victoire|Victory
