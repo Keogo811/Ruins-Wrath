@@ -29,8 +29,10 @@ def femme(talon=40.):
     b.N=normals(b.V,b.F);b.tree=cKDTree(b.V);b.bvh=BVHTree.FromPolygons([tuple(v) for v in b.V],b.F);return b
 def fillette(ech=1.):
     """La petite soeur : un corps d'enfant, toujours couvert ; il ne sert que de mannequin aux vêtements."""
-    t={M+'caucasian-female-child':1,M+'universal-female-child-averagemuscle-averageweight':1.,M+'height/female-child-averagemuscle-averageweight-maxheight':.25}
-    return Body(t,lambda V,J:V*ech)
+    t={M+'caucasian-female-child':1,M+'universal-female-child-averagemuscle-averageweight':.35,M+'universal-female-child-averagemuscle-minweight':.65,M+'height/female-child-averagemuscle-averageweight-maxheight':.25}
+    def mod(V,J):
+        h=J(V,'upperleg01.L')[1];y=V[:,1];V[:,1]=np.where(y<h,h+(y-h)*1.07,y);return V*ech
+    return Body(t,mod)
 if __name__=='__main__':
     for n,b in(('h',homme()),('f',femme())):
         print(n,'taille',b.V[:,1].max(),'tête',b.hc,b.hh,b.hb,b.hand['R'])

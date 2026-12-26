@@ -35,14 +35,14 @@ function equipementGardien(){const q=eu(PI/2-.10,.10,0),e=[],bo=(g,c,z,s)=>e.pus
  const lance=mergeGeometries([piece(new T.CylinderGeometry(.020,.026,l,5),LIN,V(0,l*.26,0)),piece(new T.ConeGeometry(.060,.34,4),'#eef4fb',V(0,l*.76+.17,0),undefined,V(1,1,.45)),piece(new T.CylinderGeometry(.034,.034,.06,8),OR,V(0,l*.76-.02,0)),piece(fa,BLEU,V(.02,l*.70,0),eu(0,-.5,0))]);
  return{casque2:casque,ecu2:mergeGeometries(e),lance2:lance}}
 /** Le corps du Gardien, peint et vêtu : peau, cuirasse de lin, jupe et cape bleues, jambières dorées. */
-function gardiens(P){const R={},ref=P.guet,n=ref.g.attributes.position.count,p=ref.g.attributes.position,Z=new Uint8Array(n),v=V(),pal=[PEAU,LIN,BLEU,OR,NUIT].map(c=>new T.Color(c));
+function gardiens(P){const Rg={},ref=P.guet,n=ref.g.attributes.position.count,p=ref.g.attributes.position,Z=new Uint8Array(n),v=V(),pal=[PEAU,LIN,BLEU,OR,NUIT].map(c=>new T.Color(c));
  for(let i=0;i<n;i++){v.fromBufferAttribute(p,i);const t=v.distanceTo(ref.t),m=Math.min(v.distanceTo(ref.gauche),v.distanceTo(ref.droite));Z[i]=t<.21&&v.y>ref.t.y-.10?0:m<.30?(m>.12&&m<.24?3:0):v.y<.10?4:v.y<.46?3:v.y<.92?2:Math.abs(v.x)>.21?0:1}
- for(const k in P){const o=P[k],g=o.g.toNonIndexed(),ix=o.g.index.array,K=new Float32Array(ix.length*3);for(let i=0;i<ix.length;i++){const t=i-i%3,A=Z[ix[t]],B=Z[ix[t+1]],D=Z[ix[t+2]],q=pal[B==D?B:A];K.set([q.r,q.g,q.b],i*3)}const base=new T.BufferGeometry();base.setAttribute('position',g.attributes.position);base.setAttribute('normal',g.attributes.normal);base.setAttribute('color',new T.BufferAttribute(K,3));
+ const faire=k=>{const o=P[k],g=o.g.toNonIndexed(),ix=o.g.index.array,K=new Float32Array(ix.length*3);for(let i=0;i<ix.length;i++){const t=i-i%3,A=Z[ix[t]],B=Z[ix[t+1]],D=Z[ix[t+2]],q=pal[B==D?B:A];K.set([q.r,q.g,q.b],i*3)}const base=new T.BufferGeometry();base.setAttribute('position',g.attributes.position);base.setAttribute('normal',g.attributes.normal);base.setAttribute('color',new T.BufferAttribute(K,3));
   const L=[base],b=o.buste,terre=k=='terre'||k=='chute',pen=k[0]=='f'&&k!='ferme'?.20:0;
   // cape : elle s'évase dans le dos et se soulève quand il court
   if(!terre){const H=Math.min(1.12,b.y-.16),c=new T.PlaneGeometry(1,1,8,7),q=c.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i)*2,y=.5-q.getY(i),w=.20+.17*y;q.setXYZ(i,x*w,-y*H,-.15-.17*y-pen*1.5*y*y+.075*x*x*(1-.6*y)+.022*Math.sin(x*7+y*2)*y)}c.computeVertexNormals();L.push(piece(c,BLEU,V(b.x,b.y+.13,b.z)));L.push(piece(new T.TorusGeometry(.150,.034,5,14).rotateX(PI/2),BLEU,V(b.x,b.y+.13,b.z-.01),eu(.12,0,0),V(1.15,1,.95)));
    for(const s of[1,-1])L.push(piece(new T.SphereGeometry(.085,8,6,0,6.3,0,1.7),OR,V(b.x+s*.195,b.y+.06,b.z),eu(0,0,-s*.5),V(1,.8,1.1)))}
-  L.push(piece(new T.TorusGeometry(.170,.026,5,14).rotateX(PI/2).scale(1,1,.82),OR,V(b.x,Math.max(.3,b.y-.30),b.z-pen*.3),eu(pen,0,0)));R[k]=mergeGeometries(L)}return R}
+  L.push(piece(new T.TorusGeometry(.170,.026,5,14).rotateX(PI/2).scale(1,1,.82),OR,V(b.x,Math.max(.3,b.y-.30),b.z-pen*.3),eu(pen,0,0)));return mergeGeometries(L)};for(const k in P)if(/^[mf]\d$|^(ferme|e0|e1|sonne|long|crie|tend|grimpe|chute|terre|recule|guet)$/.test(k))Rg[k]=faire(k);return new Proxy(Rg,{get:(o,n)=>typeof n!='string'?undefined:o[n]??=P[n]?faire(n):undefined})}
 // inclinaison de la lance selon le rang : les trois premiers la couchent, les autres la dressent
 const PENTE=[V(.02,.05,1),V(0,.12,1),V(.03,.44,1),V(.02,2.4,1),V(.02,3.4,.6)].map(vers);
 // ---------------------------------------------------------------- pantins
@@ -88,7 +88,7 @@ export class Pantin{
 export async function foule(J,s,n=44){const P=await chargerFoule(),lot=new Lot(s,P,n),eq={...equipement(),...equipementGardien()},mv=mat('#ffffff',{vertexColors:true}),arm=new Lot(s,eq,Math.max(n,60),mv),lotG=new Lot(s,gardiens(P),n,mv),L=Array.from({length:n},()=>new Pantin()),M=new T.Matrix4(),N=new T.Matrix4(),q=new T.Quaternion(),S=V(),EP=[],MO=[];
  // place des armes dans chaque pose
  const K={};for(const k in P){const o=P[k];K[k]={casque:new T.Matrix4().compose(o.t,o.q,UN),ecu:new T.Matrix4().compose(o.gauche.clone().add(V(-.03,.06,.10)),new T.Quaternion(),UN),lance:PENTE.map(r=>new T.Matrix4().compose(o.droite,r,UN))}}
- return{P,eq,mv,pantins:L,troupes:[],libre(){return L.find(p=>!p.vivant)},
+ return{P,eq,mv,K,poses2:lotG.p,pantins:L,troupes:[],libre(){return L.find(p=>!p.vivant)},
   /** Une arme tombe, rebondit et reste au sol un moment. */
   tomber(p,d){if(MO.length>16)MO.shift();MO.push({p:p.pos.clone().setY(Math.max(0,p.pos.y)),cap:p.cap,ech:p.ech,a:V(d.z,0,-d.x).normalize(),d:V(d.x,0,d.z).normalize(),t:0,n:p.etat=='rang'?'sonne':'guet'})},
   epave(k,p,v){if(EP.length>54)EP.shift();EP.push({k,p:p.clone(),v,q:vers(k.startsWith('lance')?V(al(-1,1),al(.2,1),al(-1,1)):V(al(-.5,.5),1,al(-.5,.5))),w:V(al(-6,6),al(-3,3),al(-6,6)),t:0,sol:0})},

@@ -5,7 +5,7 @@ def main(nom,vues,out,W=760,H=1100,cols=4,lieu='temple'):
         g=recit(p,W,H);E=g.evaluate;R=[]
         E("()=>{document.getElementById('jouer').click()}");g.wait_for_timeout(500);E("av(.2)")
         E("()=>{for(const i of document.body.children)if(i.tagName!='CANVAS'&&!i.querySelector?.('canvas'))i.style.display='none'}")
-        E("""async([n])=>{const F=await import('./src/figurants.js'),SK=await import('three/addons/utils/SkeletonUtils.js');const R=G.recit;R.cine=null;R.avant=()=>{};R.apres_=()=>{};R.camera=()=>false;G.heros.g.visible=false;for(const q of G.EN)q.g&&(q.g.visible=false);
+        E("""async([n])=>{const F=await import('./src/figurants.js'),SK=await import('three/addons/utils/SkeletonUtils.js');const R=G.recit;R.cine=null;G.m.ambiance();G.m.U.front.value=-99;G.m.U.cratere.value=0;G.m.U.vie.value=1;G.m.U.casse.value=0;R.avant=()=>{};R.apres_=()=>{};R.camera=()=>false;G.heros.g.visible=false;for(const q of G.EN)q.g&&(q.g.visible=false);
           window.f=await F.figurant(G.charger,SK.clone,n);G.J.scene.add(f.g);f.pos.set(0,0,76);f.cap=Math.PI;G.heros.pos.set(0,0,76)}""",[nom])
         for q,ang,d,h,y,fov in vues:
             E("""([q,a,d,h,y,fov])=>{if(f.pose!=q){f.jouer(q,.01)}for(let i=0;i<90;i++)f.maj(1/60);f.maj3d();const c=G.cam,k=a*Math.PI/180+f.cap;c.fov=fov;c.position.set(f.pos.x+Math.sin(k)*d,h,f.pos.z+Math.cos(k)*d);c.up.set(0,1,0);c.lookAt(f.pos.x,y,f.pos.z);c.updateProjectionMatrix();c.updateMatrixWorld();G.m.rendre(f.pos,G.J.fx.groupe)}""",[q,ang,d,h,y,fov])

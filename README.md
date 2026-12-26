@@ -65,7 +65,7 @@ Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup
 
 ## L'ouverture
 
-Suite de la bonne fin de Low Ruins. Brother tombe du ciel dans une ville encore en vie, et la ville se change en pierre derrière lui. Un seul chemin, huit étapes.
+Suite de la bonne fin de Low Ruins. Quatre plans disent d'où vient Brother : son monde est mort changé en pierre, sa soeur avec, il suit son fantôme, il hait les ombres et l'oeil. L'oeil part ailleurs, il tombe avec, par hasard. La ville où il arrive est encore en vie, ses habitants aussi ; ils se figent derrière lui. Un seul chemin, huit étapes.
 
 Chaque étape demande une seule chose nouvelle. Une consigne courte donne la touche, le geste et sa raison ; elle devient dorée quand c'est réussi.
 
@@ -84,6 +84,18 @@ Chaque étape demande une seule chose nouvelle. Une consigne courte donne la tou
 - Deux coups reçus de suite : l'aide revient pour l'attaque suivante. Deux morts à la même étape : les ennemis passent en facile jusqu'à la suivante.
 - Des lycoris rouges poussent devant le joueur, sur le chemin et sur les murs qui portent, puis tombent en poussière derrière lui. Une touffe marque la nuque du colosse.
 - Entrée passe une scène.
+
+## La campagne
+
+Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temple. L'accueil donne un accès direct à chaque chapitre, et « Continuer » reprend à la dernière étape atteinte.
+
+| Chapitre | On joue | Ce qui s'y passe |
+|---|---|---|
+| II. La bête | Brother, trois combats | La cité se change en pierre et Brother y est lâché. Statues, ombres, gardes, civils : il ne fait aucune différence |
+| III. La voyageuse | Personne, tout se regarde | Quelques heures plus tôt, Kitsune débarque un jour de fête. L'oeil s'ouvre, la pierre remonte du large, un rocher tombe. Elle y trouve des soldats figés, un pistolet, et s'équipe |
+| III. Protège-les | Red Kitsune, trois combats | L'agora, le marché, le port. Les statues poursuivent les civils : une flèche rouge désigne celui qui va être rattrapé. S'ils tombent tous, le combat reprend au début. À la fin, elle voit Brother, et elle charge |
+
+Cette partie s'arrête quand les lames se touchent. Les combats que Kitsune livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
 
 ## Parcours
 
@@ -104,7 +116,7 @@ Alterner esquives et coups sans temps mort fait monter la cadence, jusqu'à six.
 - Élan vers un géant : appui sur sa jambe, coups à hauteur du ventre, salto arrière.
 - Parade ou contre : son bras planté au sol devient un chemin jusqu'à son visage, puis jusqu'à ses épaules.
 - Sur ses épaules : quatre séries de coups à la suite. Les deux clics avec un cran de fureur ouvrent son dos de haut en bas.
-- À genoux : trois exécutions par combattant.
+- À genoux : sept exécutions par combattant, tirées sans répétition, avec leurs propres plans de caméra. Le décor y participe : pilier arraché, bras retourné contre son géant, tête enfoncée dans le sol.
 
 ## Projectiles
 
@@ -245,6 +257,10 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/corps.js` | Squelette, cinématique inverse, inertie des tissus et des armes |
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
+| `src/campagne.js` | Chapitres II et III : scènes, combats, enchaînements |
+| `src/cite.js` | La cité antique, le navire, le rocher et sa grotte, l'onde de pierre |
+| `src/vie.js` | Les habitants : passants, marchands, danseurs, gardes, et ce qu'il en reste quand l'onde passe |
+| `src/figurants.js` | Les personnages en costume de scène |
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
 | `src/geants.js` | Scènes sur les géants : exécutions, contre par le bras, assauts, descente |
 | `video/vitrine-1.mp4`, `video/vitrine-2.mp4` | Bande-annonce du menu, en deux parties enchaînées sur une coupe de la musique ; plans, tournage et montage dans `atelier/film/` |
@@ -261,6 +277,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés ; `lycoris` est le thème de l'ouverture, en trois couches réglées par l'action |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
+| `outils/campagne.py` | Voix, foule, mer et musique de fête de la campagne |
 | `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
 | `atelier/foule/` | Cuisson et allègement des poses de la foule |

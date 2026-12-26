@@ -1,5 +1,5 @@
 // Personnages de cinématique : jamais jouables, jamais en combat. Ils ont des poses, un regard et une marche.
-import{Acteur}from'./acteur.js';import{direct}from'./corps.js';
+import{Acteur}from'./acteur.js';import{direct}from'./corps.js';import{M}from'./mouvements.js';
 const S=Math.sin,C=Math.cos,TAU=2*Math.PI,Z={w:[0,0,0],c:[0,0,0],b:[0,0,0],t:[0,0,0],h:[0,0,0]};
 // les bras le long du corps, paumes vers les cuisses
 const bas=(e=.10,z=.05)=>({f:[.30,.30],ml:[e,-.95,z],ol:[[0,-1,.12],[0,.12,1]],el:[.4,0,-1],mr:[e,-.95,z],or:[[0,-1,.12],[0,.12,1]],er:[.4,0,-1]});
@@ -18,16 +18,23 @@ const KITSUNE={
  regarde:{...Z,c:[-.02,-.01,0],b:[0,14,-3],t:[-4,20,2],h:[-6,44,3],pl:[.02,0,.14,4,0],pr:[.05,0,-.12,28,0],ml:[.10,-.90,.16],ol:[[.02,-.86,.50],[.2,.5,.84]],el:[.6,-.1,-.8],mr:[.16,-.90,-.04],or:[[.02,-.94,.34],[.2,.34,.92]],er:[.5,-.1,-.9]}};
 KITSUNE.garde={...KITSUNE.debout,mr:[.24,-.80,.10],or:[[.10,-.72,.62],[.84,-.44,.26]],ml:[.13,-.84,.30],f:[1,1]};
 KITSUNE.marche=marche({...KITSUNE.debout,ml:[.06,-.92,.10],ol:[[0,-.95,.3],[.1,.3,.95]]},{T:1.16,A:.33,x:.02,l:.06,bal:.018,bas:-.035});
+// recevoir, tenir ce qu'on ne connaît pas, sursauter, faire signe à une ombre, courir sabre bas, frapper
+Object.assign(KITSUNE,{prend:{...KITSUNE.debout,t:[4,6,0],h:[10,4,0],mr:[.02,-.34,.74],or:[[-.1,.10,1],[-1,.1,0]],er:[.6,-.9,-.2],f:[1,.2]},
+ examine:{...KITSUNE.debout,t:[2,-4,0],h:[16,-14,5],ml:[-.02,-.16,.62],ol:[[0,.05,1],[0,1,-.1]],el:[.8,-.8,-.2],mr:[-.10,-.24,.56],or:[[-.8,.3,.5],[0,.6,.8]],er:[.8,-.8,-.2],f:[.9,.5]},
+ recul:{...KITSUNE.debout,b:[-6,0,0],t:[-16,-8,0],h:[-10,10,6],c:[0,-.05,-.10],ml:[.10,.30,.60],ol:[[0,.7,.7],[0,.7,-.7]],el:[.8,-.6,-.2],mr:[.40,-.20,.40],or:[[.4,.6,.7],[0,1,0]],er:[.8,-.6,-.2],pl:[.04,0,.22,4,0],pr:[.06,0,-.26,24,8],f:[.9,.1]},
+ frappe:{...KITSUNE.debout,b:[8,-10,0],t:[6,-16,0],h:[-6,20,0],c:[0,-.14,.06],mr:[.04,.62,.42],ml:[.02,.56,.38],or:[[0,.9,.3],[0,-.3,.9]],ol:[[0,.8,.4],[0,-.4,.8]],er:[.9,-.2,.1],el:[.9,-.2,.1],pl:[.05,0,.42,4,0],pr:[.06,0,-.36,20,24],f:[1,1]}});
+KITSUNE.salueO=t=>({...KITSUNE.debout,h:[-4,0,4],mr:[.10+.20*S(t*7),-.02,.62],or:[[0,1,.1],[0,.1,-1]],er:[.6,-1,0],f:[1,.05]});
+KITSUNE.course=t=>M.courseK(t*1.05);
 const CUMAN={
  debout:{...Z,c:[.03,-.02,0],b:[-3,-8,2],t:[-8,-2,-2],h:[6,12,3],pl:[.15,0,.16,22,0],pr:[.15,0,-.12,34,0],ml:[.16,-.62,.24],ol:[[-.85,-.45,.25],[-.2,.8,.5]],el:[1,.1,-.4],mr:[.22,-.92,.10],or:[[.05,-.92,.4],[.2,.4,.9]],er:[.7,-.1,-.7]},
  defie:{...Z,c:[.03,-.02,.02],b:[-4,-16,2],t:[-10,-10,-3],h:[8,22,6],pl:[.15,0,.24,20,0],pr:[.17,0,-.16,40,0],ml:[.16,-.62,.24],ol:[[-.85,-.45,.25],[-.2,.8,.5]],el:[1,.1,-.4],mr:[.10,-.14,.92],or:[[0,.05,1],[-.9,.4,0]],er:[.7,-.6,-.4]},
  bras:{...Z,c:[0,-.02,0],b:[-3,0,0],t:[-10,0,0],h:[10,0,0],pl:[.17,0,.04,24,0],pr:[.17,0,-.04,24,0],ml:[-.24,-.34,.42],ol:[[-.95,.2,.1],[0,.3,.95]],el:[.9,-.6,.2],mr:[-.24,-.40,.52],or:[[-.95,.1,.1],[0,.2,.98]],er:[.9,-.6,.2]}};
 CUMAN.marche=marche({...CUMAN.debout,ml:[.24,-.88,.10],ol:[[.05,-.92,.4],[.2,.4,.9]]},{T:1.24,A:.36,x:.13,l:.08,bal:.035,bas:-.05});
-export const POSES={soeur:SOEUR,'kitsune-jadis':KITSUNE,'cuman-jadis':CUMAN};
+export const POSES={soeur:SOEUR,kitsune:KITSUNE,'kitsune-jadis':KITSUNE,'cuman-jadis':CUMAN};
 // les poses où la lame est sortie ; ailleurs elle est au fourreau
-const EN_MAIN={'kitsune-jadis':['garde'],'cuman-jadis':['defie']};
+const EN_MAIN={'kitsune-jadis':['garde','course','frappe'],'cuman-jadis':['defie']};
 /** Un personnage prêt à poser : `const f=await figurant(charger,clone,'soeur');f.jouer('montre');f.maj(dt)`. */
 export async function figurant(charger,clone,nom){const c=await charger(nom),a=new Acteur(clone(c.x),c.infos,nom.split('-')[0],1);a.t=0;a.pose='debout';
  /** Le sabre en main, ou au fourreau. */ const O=k=>a.corps.B[k];a.arme=v=>{const x=O('armeR'),y=O('rangee');if(y){x.scale.setScalar(v?1:.0001);y.scale.setScalar(v?.0001:1)}};a.arme(false);
  a.jouer=(q,d=.45)=>{a.pose=q;if(EN_MAIN[nom])a.arme(EN_MAIN[nom].includes(q));a.passer(q,d)};
- a.maj=dt=>{a.t+=dt;const q=POSES[nom][a.pose];let p=structuredClone(typeof q=='function'?q(a.t):q);const s=S(a.t*TAU/3.4);p.t[0]+=s*1.1;p.h[1]+=S(a.t*TAU/7.3)*2.4;p.ml[1]+=s*.006;p.mr[1]+=s*.006;a.afficher(direct(p),dt)};a.afficher(direct(POSES[nom].debout instanceof Function?POSES[nom].debout(0):structuredClone(POSES[nom].debout)),0);return a}
+ a.maj=dt=>{a.t+=dt;const q=POSES[nom][a.pose];let p=structuredClone(typeof q=='function'?q(a.t):q);const s=S(a.t*TAU/3.4);p.t[0]+=s*1.1;p.h[1]+=S(a.t*TAU/7.3)*2.4;if(p.ml){p.ml=[p.ml[0],p.ml[1]+s*.006,p.ml[2]];p.mr=[p.mr[0],p.mr[1]+s*.006,p.mr[2]]}a.afficher(direct(p),dt)};a.afficher(direct(POSES[nom].debout instanceof Function?POSES[nom].debout(0):structuredClone(POSES[nom].debout)),0);return a}

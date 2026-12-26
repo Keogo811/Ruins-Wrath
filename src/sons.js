@@ -20,11 +20,16 @@ export const couper=()=>(muet=!muet,c&&(sortie.gain.value=muet?0:1),muet),voix=n
 // ---- récit : ambiances en boucle et bruits de mise en scène, chargés seulement pour l'histoire
 let ir=null,brr=null,br=null;const bou={};
 export const chargerRecit=async()=>{if(ir)return;try{const u=n=>new URL('../sons/'+n,import.meta.url).href;[ir,brr]=await Promise.all([fetch(u('recit.json')).then(r=>r.json()),fetch(u('recit.ogg')).then(r=>r.arrayBuffer())])}catch(e){console.warn('Récit sans bruitages',e)}};
-const pret=async()=>{if(!br&&brr&&c){const b=brr;brr=null;try{br=await c.decodeAudioData(b)}catch(e){console.warn('Récit illisible',e)}}};
-export async function bruit(n,{v=1,h=1}={}){temoin.f?.('recit:'+n,v,h);await pret();if(!br||muet||c.state!='running'||!ir[n])return;const f=ir[n][Math.random()*ir[n].length|0],s=c.createBufferSource(),g=c.createGain();s.buffer=br;s.playbackRate.value=h;g.gain.value=v;s.connect(g).connect(sortie);s.start(0,f[0],f[1]);journal.f?.({b:'r',o:f[0],d:f[1],h,v});der['recit:'+n]=c.currentTime}
+// la campagne a sa propre banque, chargée seulement quand on y entre
+let ir2=null,br2=null,brr2=null;export const chargerCampagne=async()=>{if(ir2)return;try{const u=n=>new URL('../sons/'+n,import.meta.url).href;[ir2,brr2]=await Promise.all([fetch(u('campagne.json')).then(r=>r.json()),fetch(u('campagne.ogg')).then(r=>r.arrayBuffer())])}catch(e){console.warn('Campagne sans sons',e)}};
+/** Durée d'une réplique, pour caler le plan et le sous-titre. */
+export const duree=n=>ir2?.[n]?.[0]?.[1]||0;
+const ou=n=>ir2?.[n]&&br2?[ir2[n],br2]:ir?.[n]&&br?[ir[n],br]:null;
+const pret=async()=>{if(!br2&&brr2&&c){const b=brr2;brr2=null;try{br2=await c.decodeAudioData(b)}catch(e){console.warn('Campagne illisible',e)}}if(!br&&brr&&c){const b=brr;brr=null;try{br=await c.decodeAudioData(b)}catch(e){console.warn('Récit illisible',e)}}};
+export async function bruit(n,{v=1,h=1}={}){temoin.f?.('recit:'+n,v,h);await pret();const K=ou(n);if(!K||muet||c.state!='running')return;const f=K[0][Math.random()*K[0].length|0],s=c.createBufferSource(),g=c.createGain();s.buffer=K[1];s.playbackRate.value=h;g.gain.value=v*(n[1]=='_'?.75+.25*vol:1);s.connect(g).connect(sortie);s.start(0,f[0],f[1]);journal.f?.({b:'r',o:f[0],d:f[1],h,v});der['recit:'+n]=c.currentTime}
 /** Ambiance en boucle : v = 0 l'éteint. d : durée du fondu. */
 export async function ambiance(n,v,d=1.5){v*=.34; // la musique porte la scène, le décor reste dessous
- await pret();if(!br||!ir[n])return;let b=bou[n];if(!b){if(!v)return;const f=ir[n][0],s=c.createBufferSource(),g=c.createGain();s.buffer=br;s.loop=true;s.loopStart=f[0]+.02;s.loopEnd=f[0]+f[1]-.02;g.gain.value=0;s.connect(g).connect(sortie);s.start(0,f[0]+Math.random()*f[1]*.5);b=bou[n]={g,v:0}}if(b.v==v)return;b.v=v;const t=c.currentTime;b.g.gain.cancelScheduledValues(t);b.g.gain.setValueAtTime(b.g.gain.value,t);b.g.gain.linearRampToValueAtTime(v,t+d)}
+ await pret();const K=ou(n);if(!K)return;let b=bou[n];if(!b){if(!v)return;const f=K[0][0],s=c.createBufferSource(),g=c.createGain();s.buffer=K[1];s.loop=true;s.loopStart=f[0]+.02;s.loopEnd=f[0]+f[1]-.02;g.gain.value=0;s.connect(g).connect(sortie);s.start(0,f[0]+Math.random()*f[1]*.5);b=bou[n]={g,v:0}}if(b.v==v)return;b.v=v;const t=c.currentTime;b.g.gain.cancelScheduledValues(t);b.g.gain.setValueAtTime(b.g.gain.value,t);b.g.gain.linearRampToValueAtTime(v,t+d)}
 export const silence=(d=1)=>{for(const n in bou)ambiance(n,0,d)},etatRecit=()=>Object.fromEntries(Object.entries(bou).map(([n,b])=>[n,b.v]));
 const der={},vu={};export const etat=()=>({c:c?.state,bande:bande?.duration,der:{...der}});
 /** Joue un son ; o.v : volume, o.h : hauteur, o.x : gauche/droite (-1 à 1). */
