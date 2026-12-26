@@ -4,9 +4,9 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 
 ![Ruins Wrath](img/accueil.jpg)
 
-Prototype. Clavier et souris.
+Prototype. Clavier et souris. Le jeu est en anglais ; un bouton du menu le passe en français.
 
-**Commencer** lance l'ouverture, jouable avec Brother. **Arène** propose vingt vagues d'ennemis avec les trois combattants. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur (prototype). **Bande-annonce** montre le jeu en une minute et demie, filmée avec le moteur du jeu.
+**Start** lance l'ouverture, jouable avec Brother ; elle reprend à la dernière étape atteinte (**Continue**). **Arène** propose vingt vagues d'ennemis avec les trois combattants. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur (prototype). **Bande-annonce** montre le jeu en une minute et demie, filmée avec le moteur du jeu.
 
 ## Jouer en local
 
@@ -73,9 +73,9 @@ Chaque étape demande une seule chose nouvelle. Une consigne courte donne la tou
 |---|---|---|
 | La cour | Une ombre penchée sur lui, puis une statue hors de portée | Frappe, avance, fonce |
 | La rue | La pierre avance plus vite qu'un marcheur et prend de la vie, deux ombres en hauteur | Cours, tire |
-| Le passage | Quatre duels, un seul adversaire à la fois | Pare deux fois, esquive et contre deux fois |
+| Le passage | Cinq duels, un seul adversaire à la fois | Pare deux fois, esquive et contre deux fois, puis esquive un coup rouge, que rien ne pare |
 | Le souvenir | Le film d'un combat maîtrisé | Aucune : on regarde ce que Brother sait faire |
-| La place | Une onde de pierre lui prend la moitié de sa vie, puis la foule se réveille | Achève pour reprendre de la vie, dirige tes coups, alterne esquive et coup, attaque spéciale, enchaîne les exécutions, ne les lâche pas |
+| La place | Une onde de pierre lui prend la moitié de sa vie, puis la foule se réveille | Achève pour reprendre de la vie, dirige tes coups, renvoie une balle, alterne esquive et coup, attaque spéciale, enchaîne les exécutions, ne les lâche pas |
 | Le vide | La rue s'est effondrée | Saute, cours sur le mur, rebondis, grimpe |
 | La terrasse | L'oeil se lève au-dessus de la ville | Aucune : on regarde |
 | Le parvis | Un colosse cuirassé, sauf à la nuque | Saute sur lui, frappe sa nuque, saute quand il se secoue |
@@ -116,7 +116,7 @@ La **fureur** appartient au joueur. Trois crans, remplis en frappant, en parant,
 
 La **peur** appartient aux ennemis. Chaque exécution et chaque contre la fait monter, plus vite s'ils s'enchaînent en moins de huit secondes. Les ennemis hésitent, puis paniquent un par un, selon leur courage. Un ennemi en panique peut être exécuté sans être à genoux. Être touché fait baisser la peur. Les géants ne fuient pas.
 
-La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur est au plus haut, il faut encore enchaîner les mises à mort sans être touché : une barre rouge se remplit. Pleine, tout fuit pendant huit secondes. Les géants se jettent à quatre pattes, la phalange se brise, la marée s'écarte. Un géant déjà entamé peut être exécuté. Ensuite ils se ressaisissent, plus courageux, et la terreur suivante coûte plus cher. Tant qu'elle dure, le joueur a la présence d'un adversaire de duel : ombre géante étirée devant lui, lumière qui baisse, caméra au ras du sol, regard qui laisse un trait, et la signature de son personnage.
+La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur est au plus haut, il faut encore enchaîner les mises à mort sans être touché : une barre rouge se remplit. Pleine, tout fuit pendant huit secondes. Les géants se jettent à quatre pattes, la phalange se brise, la marée s'écarte. Un géant déjà entamé peut être exécuté. Ensuite ils se ressaisissent, plus courageux, et la terreur suivante coûte plus cher. Tant qu'elle dure, le joueur a la présence d'un adversaire de duel : ombre géante étirée devant lui, lumière qui baisse, caméra au ras du sol, regard qui laisse un trait, et la signature de son personnage. Le combattant court et s'élance aussi plus vite.
 
 ## Ennemis
 
@@ -225,6 +225,8 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/sang.js`, `modeles/gerbe.webp`, `modeles/tache.webp` | Le sang : gerbes, gouttelettes, éclaboussures |
 | `src/bande.js` | Mémoire de la scène et rejeu en 3D |
 | `src/realisateur.js` | Choix et notation des plans du montage |
+| `src/langue.js` | Textes anglais et français, choix de la langue |
+| `src/figurants.js` | Personnages de cinématique : la petite soeur, Kitsune et Cuman autrefois ; poses, marche, arme en main ou au fourreau |
 | `src/habillage.js` | L'interface redessinée sur la vidéo |
 | `src/enregistreur.js`, `src/lib/mp4-muxer.js` | Montage des meilleurs moments et écriture du mp4 (mp4-muxer 5.2.1, licence MIT) |
 | `src/defaites.js` | Les neuf chutes |
@@ -246,7 +248,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
 | `src/geants.js` | Scènes sur les géants : exécutions, contre par le bras, assauts, descente |
 | `video/vitrine-1.mp4`, `video/vitrine-2.mp4` | Bande-annonce du menu, en deux parties enchaînées sur une coupe de la musique ; plans, tournage et montage dans `atelier/film/` |
-| `video/maitrise.mp4` | Film d'un combat, tourné dans le jeu par `atelier/essais/fm.py` |
+| `video/maitrise-en.mp4`, `video/maitrise.mp4` | Film d'un combat, tourné dans le jeu par `atelier/essais/fm.py`, en anglais et en français |
 | `src/lycoris.js` | Fleurs qui montrent le chemin |
 | `src/spectres.js` | Fantôme de la soeur, foule de pierre, oiseaux, oeil et éclats de la scène d'ouverture |
 | `src/terrain.js` | Règles communes aux décors : sols, vides, murs, trajets des ennemis, caméra |
@@ -269,4 +271,4 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 
 Hugo Kingkeomanivong (Keogo811) et Claude.
 
-La morphologie de base des personnages vient de MakeHuman (CC0). Les armes, la petite soeur et l'oeil géant viennent de Low Ruins. Les enregistrements sont tous en CC0 et les répliques de Red Kitsune viennent d'une voix de synthèse libre, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`.
+La morphologie de base des personnages vient de MakeHuman (CC0). Les armes, l'oeil géant et le personnage de la petite soeur viennent de Low Ruins. Les enregistrements sont tous en CC0 et les répliques de Red Kitsune viennent d'une voix de synthèse libre, voir `sons/SOURCES.md`. Instruments des musiques : voir `musiques/SOURCES.md`.

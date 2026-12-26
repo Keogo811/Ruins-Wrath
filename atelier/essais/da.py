@@ -1,0 +1,4 @@
+from essai import *
+with sync_playwright() as p:
+    g=ouvrir(p,'brother',480,270)
+    print(g.evaluate('''async()=>{const o=[];for(const n of['brother','kitsune','cuman']){G.difficulte('normale');await G.choisir(n);const h=G.heros,J=G.J;const un=(ter)=>{for(const q of G.EN){q.lache();q.vivant=false;q.g.visible=false}J.foule?.vider();J.civils?.vider();h.raz();h.pos.set(0,0,-10);J.camCap=0;G.e.bas.clear();for(let i=0;i<20;i++){G.pas(1/60);for(const q of G.EN)q.vivant=false}J.tterr=ter?8:0;const z=h.pos.z;cmd('esquive',{dir:[0,1]});for(let i=0;i<40;i++){G.pas(1/60);for(const q of G.EN)q.vivant=false}const d=h.pos.z-z;h.pos.set(0,0,-10);G.e.bas.add('KeyW');G.e.bas.add('ShiftLeft');for(let i=0;i<60;i++)G.pas(1/60);const v=h.vloc;G.e.bas.clear();J.tterr=0;return[d.toFixed(2),v.toFixed(1)]};o.push(n+' normal '+un(0)+' terreur '+un(1))}return o.join('\\n')}'''),g.err)

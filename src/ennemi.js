@@ -78,7 +78,7 @@ export class Ennemi extends Acteur{
   this.t+=dt;this.tmonte+=dt;if(this.tmonte>2.6&&!J.ecole){this.tmonte=0;this.attaquer(ENNEMI.secoue,.2)}else if(this.tmonte>6){this.tmonte=0;this.attaquer(ENNEMI.secoue,.2)}this.passer('porte',.3);const p=direct(ENNEMI.attente(this.t)),s=Math.sin(this.t*5.2);return{...p,b:[p.b[0],p.b[1]+s*7,p.b[2]],t:[p.t[0]-4,p.t[1]+s*12,p.t[2]+s*5],h:[p.h[0]-10,p.h[1]+s*22,p.h[2]],mr:[.30,.62,-.05+.2*s],ml:[.30,.50,.20-.2*s]}}
  // ---------------------------------------------------------------- briques de comportement
  /** Lance une attaque : clip avec `touche`, l'instant de l'impact. */
- attaquer(clip,f=.12){this.etat='frappe';this.clip=clip;this.t=0;this.touche=false;this.lueur=false;this.x0=null;this.reste=9;const J=this.J,s=clip!==ENNEMI.secoue&&!this.lecon&&J?.corse;this.rg=!!(s&&clip.rouge&&(clip.rouge>1||Math.random()<J.dif.peril));this.ret=s&&Math.random()<J.dif.fein?al(.18,.42):0;if(this.rg)this.rougir(J);this.passer('frappe'+Math.random(),f)}
+ attaquer(clip,f=.12){if(this.lecon=='rouge')clip=ENNEMI.assaut;this.etat='frappe';this.clip=clip;this.t=0;this.touche=false;this.lueur=false;this.x0=null;this.reste=9;const J=this.J,s=clip!==ENNEMI.secoue&&!this.lecon&&J?.corse;this.rg=!!(s&&clip.rouge&&(clip.rouge>1||Math.random()<J.dif.peril));this.ret=s&&Math.random()<J.dif.fein?al(.18,.42):0;if(this.lecon=='rouge')this.rg=true;if(this.rg)this.rougir(J);this.passer('frappe'+Math.random(),f)}
  /** Le signal d'une attaque imparable. */
  rougir(J){const p=this.os('head');J.fx.eclat(p,1.1*Math.sqrt(this.ech),['#ffffff','#ff2418'],.30);J.part.etincelles(p,V(0,1,0),18,'#ff2418',1.2);son('surprise',{v:.75,h:.62})}
  /** Joue l'attaque en cours ; renvoie null quand elle est finie. */
