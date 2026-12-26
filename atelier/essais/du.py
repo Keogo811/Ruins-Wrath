@@ -1,7 +1,11 @@
-# du.py : temps pendant lequel le joueur est tenu par une attaque imparable, mené au bout ou enchaîné
 from essai import *
+import http.server
 with sync_playwright() as p:
-  for n in ['brother','kitsune','cuman']:
-    g=ouvrir(p,n,480,270);E=g.evaluate
-    print(n,E('''async a=>{G.difficulte('facile');await G.choisir(n=a,a=='cuman'?'kitsune':'cuman');const h=G.heros,R=G.troupe.x[0],O=[];let q=0;while(!G.J.entree&&q++<400)G.pas(1/60);G.J.entree?.fin();
-     for(let i=0;i<8;i++){for(let j=0;j<30;j++)G.pas(1/60);h.fureur=100;h.pv=999;R.pv=900;R.garde=0;R.etat='marche';R.att=9;R.rouge=false;R.run=null;h.pos.set(0,0,0);R.pos.set(0,0,2);R.hy=0;cmd('special');let t=0,c=0;G.pas(1/60);const ti=h.act?.clip?.titre||h.etat;let libre=null;while(h.act&&t<3){G.pas(1/60);t+=1/60;if(i>3&&!c&&t>.12){c=1;cmd('coup');}if(libre==null&&h.act?.libre)libre=+t.toFixed(2);if((h.act?.clip?.titre||'')!=ti)break}O.push(ti+' '+t.toFixed(2)+(i>3?' suivi':'')+(libre!=null?' libre '+libre:''))}return O}'''.replace('n=a','a'),n),g.err)
+    g=recit(p,960,540);E=g.evaluate;R=[]
+    g.wait_for_function("!document.getElementById('jouer').disabled",timeout=200000,polling=300)
+    E("()=>document.querySelector('#chaps button[data-c=d1c]').click()");g.wait_for_function("window.G?.recit?.libre&&G.recit.actif",timeout=200000,polling=300);g.wait_for_timeout(800);E("()=>{for(let i=0;i<120;i++)G.pas(1/60)}");E("()=>document.getElementById('acc').click()");g.wait_for_timeout(300)
+    g.screenshot(path='out/duq.png');print(E("(()=>{const r=document.getElementById('duo').getBoundingClientRect(),q=document.elementFromPoint(r.x+9,r.y+9);return [document.getElementById('accueil').hidden,r.x,r.y,q?.id,q?.tagName].join()})()"))
+    E("document.getElementById('duo').click()");g.wait_for_timeout(300);R.append(vue(g,'1'));E("document.querySelector('.p[data-n=brother]').click()");g.wait_for_timeout(300);R.append(vue(g,'2'));E("document.querySelector('.p[data-n=kitsune]').click()")
+    g.wait_for_function("!document.getElementById('pause').hidden",timeout=200000,polling=300);R.append(vue(g,'3'));E("document.querySelector('#go').click()");g.wait_for_timeout(500)
+    for i in range(3):E("()=>{G.reprendre;for(let i=0;i<120;i++)G.pas(1/60)}");R.append(vue(g,E("[document.getElementById('hud').className,G.EN.filter(q=>q.vivant).map(q=>q.type).join(),G.bilan().vague].join(' ')")))
+    print(g.err);planche(R,3,'out/du.jpg');g.context.browser.close()

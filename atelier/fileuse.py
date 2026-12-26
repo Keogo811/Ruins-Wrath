@@ -1,10 +1,10 @@
-# La Fileuse : une veuve de marbre noir sans jambes. Son corps finit en fuseau, son visage est sous le voile, des fils rouges partent de ses doigts.
+# La Fileuse : une veuve de marbre noir perchée sur deux aiguilles, comme une danseuse sur ses pointes. Son visage est sous le voile, des fils rouges partent de ses doigts.
 from kit import *
 from corps import *
 R=np.random.default_rng(5);b=femme();J=b.J;hc=b.hc;l=b.lk;yb=J['root'][1]+.07;yn=J['neck01'][1]
 tr=sum(b.W[:,b.idx[k]] for k in('root','spine05','spine03','spine01'))
 # buste corseté, bras gantés jusqu'à l'épaule
-V,F=b.region((l['head']<.4)&(b.V[:,1]>yb-.10)&(l['finger']<.4),.002,[sub(1)]);V,F=bl(V,F,[dec(.30)]);b.add(V,F,'marbre','auto',1,55)
+V,F=b.region((l['head']<.4)&(b.V[:,1]>yb-.06)&(l['finger']<.4),.002,[sub(1)]);V,F=bl(V,F,[dec(.30)]);b.add(V,F,'marbre','auto',1,55)
 V,F=b.region((tr>.55)&(b.V[:,1]<yn-.10)&(b.V[:,1]>yb-.04),.010,[sub(1),sol(.004)],lambda V:.0022*np.sin(np.arctan2(V[:,0],V[:,2])*30));V,F=bl(V,F,[dec(.4)]);b.add(V,F,'soie','auto',1,50)
 def surf(x,y,s=1,e=.012):
     h=b.bvh.ray_cast(Vector((x,y,.5*s)),Vector((0,0,-s)));return A(h[0])+A([0,0,e*s]) if h[0] else A([x,y,.05*s])
@@ -13,27 +13,62 @@ for i in range(7):
     y=yb+.03+i*.030
     for s in(1,-1):
         P=[surf(s*(.030-.060*t),y+.030*t,1,.0175) for t in np.linspace(0,1,6)];V,F=sweep(P,.0030,.0030,5);b.add(V,F,'fil','spine03' if i>3 else 'spine05',1,70)
-# fuseau : la robe se resserre sous les hanches, s'ouvre, puis finit en pointe
-pr=[(.142,.02),(.170,-.06),(.215,-.18),(.262,-.32),(.250,-.40),(.170,-.47),(.112,-.52),(.108,-.60),(.170,-.66),(.186,-.69),(.160,-.73),(.092,-.80),(.066,-.92),(.043,-1.08),(.022,-1.24),(.004,-1.40)]
-wq=lambda P,W,ix:W.__setitem__((slice(None),ix['root']),1.)
-rr=np.interp;ys=np.linspace(-.02,1.40,72);rs=gaussian_filter(np.interp(ys,[-y for _,y in pr],[r for r,_ in pr]),1.1);n=80;G=[];F=[]
-for j,(y,r) in enumerate(zip(ys,rs)):
+# les jambes : deux longues jambes de marbre, perchées sur des aiguilles. Elle ne pose jamais le pied
+EX=robe_os(yb,.80)
+for e in 'LR':
+    V,F=b.region((l['upperleg01']+l['lowerleg01']>.30)&(l['foot']<.80)&(b.V[:,0]*(1 if e=='L' else -1)>.0),.0035,[sub(1)]);V,F=bl(V,F,[dec(.34)]);b.add(V,F,'marbre','auto',1,60)
+V,F=b.region((b.V[:,1]<yb-.02)&(b.V[:,1]>J['upperleg01.L'][1]-.075)&(tr>.25),.0045,[sub(1)]);V,F=bl(V,F,[dec(.34)]);b.add(V,F,'soie','auto',1,60)
+sol_=b.V[:,1].min();PT=[]
+for s,e in((1,'L'),(-1,'R')):
+    c=J['foot.'+e];h0=c[1]-sol_;pd='foot.'+e
+    # chausson pointu : le cou-de-pied se cambre, puis tout descend droit
+    ax=[c+A([0,.095,-.014]),c+A([0,.030,.004]),c+A([0,-.020,.030]),c+A([0,-.070,.036]),c+A([0,-.115,.026]),c+A([0,-.150,.018])]
+    V,F=sweep(crv(ax,22),np.interp(np.linspace(0,1,22),[0,.2,.45,.7,.9,1],[.031,.031,.033,.029,.020,.012]),np.interp(np.linspace(0,1,22),[0,.2,.45,.7,.9,1],[.035,.036,.038,.032,.021,.012]),14,up=(0,0,1));b.add(V,F,'marbre',pd,1,60)
+    t=ax[-1];V,F=lathe([(.003,.030),(.0185,.026),(.0205,.012),(.016,.002),(.0105,-.012),(.0085,-.05),(.0060,-.13),(.0030,-.19),(.0006,-.235)],14);b.add(V+t,F,'or',pd,1,45);PT.append(t[1]-.235-sol_)
+    v,F=torus(.0375,.0042,24,6);b.add(v+c+A([0,.072,-.012]),F,'or',pd,1,60)
+    # le fil rouge monte en croix le long du mollet et se noue sous le genou, comme des rubans de danseuse
+    g=J['lowerleg01.'+e];C0=c+A([0,.085,-.008]);
+    for q in(0,1):
+        P=[]
+        for u in np.linspace(0,1,70):
+            y=C0[1]+(g[1]-.055-C0[1])*u;a=(1 if q else -1)*(u*2.15*2*math.pi)+math.pi/2*0;m=C0*(1-u)+(g+A([0,-.055,0]))*u;d=A([math.sin(a),0,math.cos(a)]);o=A([m[0],y,m[2]]);h=b.bvh.ray_cast(Vector(o+d*.16),Vector(-d),.16);r=(A(h[0])-o)@d if h[0] else .045;P.append(o+d*(max(.02,r)+.0065))
+        V,F=sweep(P,.0046,.0030,5);b.add(V,F,'fil','auto' if 0 else 'lowerleg01.'+e,1,70)
+    # jarretière : anneau d'or et trois tours de fil à la cuisse
+    hj=J['upperleg01.'+e];kj=J['lowerleg01.'+e]
+    for u,m_,r_ in((.40,'or',.0050),(.43,'fil',.0036),(.445,'fil',.0036),(.46,'fil',.0036)):
+        o=hj*(1-u)+kj*u;P=[]
+        for a in np.linspace(0,2*math.pi,34):
+            d=A([math.sin(a),0,math.cos(a)]);h=b.bvh.ray_cast(Vector(o+d*.20),Vector(-d),.20);r=(A(h[0])-o)@d if h[0] else .07;P.append(r)
+        rm=np.median(P)*1.12;P=gaussian_filter(np.minimum(A(P[:-1]),rm),1.2,mode='wrap');P=[o+A([math.sin(a),0,math.cos(a)])*(r+.0050) for a,r in zip(np.linspace(0,2*math.pi,34),np.r_[P,P[0]])]
+        V,F=sweep(P,r_,r_,6);b.add(V,F,m_,'upperleg01.'+e,1,60)
+print('aiguilles',PT)
+# ceinture, puis la robe : ouverte devant, quatre couches de pétales déchirés qui s'allongent vers l'arrière
+at=anneau(b,yb+.004,.012,.040,.006,'marbre','root',cz=.012);anneau(b,yb+.026,.0185,.008,.0045,'or','root',cz=.012);anneau(b,yb-.018,.0185,.008,.0045,'or','root',cz=.012)
+wj=jupe(b,yb,.80,.62,.045,cz=.0)
+def petale(ac,la,L,ev0,bomb,mat,seed,lis=True,bout=1.5):
+    """Un pétale long, pointu, au bord déchiré ; il s'évase puis retombe."""
+    r=np.random.RandomState(seed);n=20;m=22;G=[];F=[];de=gaussian_filter(r.randn(n+1),1.1)*.028
+    for i in range(n+1):
+        u=i/n*2-1
+        for j in range(m+1):
+            q=j/m;w=la/2*(1-.10*q)*(1-max(0,(q-.42)/.58)**bout*.96);a=ac+u*w;p,d=at(a);l=L*(1-.10*abs(u))+de[i]*q
+            G.append(p+d*(.004+ev0*q**.85*1.0-bomb*.42*q**2.6+.010*math.sin(u*7+seed)*q**.6+.004*math.sin(u*17)*q)+A([0,-.006-q*l,-.05*q*q*(1 if math.cos(math.radians(ac))<0 else 0)]))
     for i in range(n):
-        a=2*math.pi*i/n+.9*y;pl=.016*min(1,max(0,y)*3.2)*(math.sin(a*13+3*y)+.4*math.sin(a*21))*(1-ss(.44,.52,y)+.3*ss(.78,.90,y));G.append((math.sin(a)*(r+pl)*1.05,yb-y,math.cos(a)*(r+pl)*.94+.010))
-for j in range(len(ys)-1):
-    for i in range(n):k=(i+1)%n;F.append((j*n+i,(j+1)*n+i,(j+1)*n+k,j*n+k))
-b.add(A(G),F,'marbre',wq,1,55)
-# le fil rouge enroulé au creux du fuseau, et un tour qui se défait
-P=[];N=16
-for t in np.linspace(0,1,N*22):
-    a=2*math.pi*N*t;y=.518+.088*t;r=np.interp(y,ys,rs)+.006+.004*math.sin(t*40);P.append((math.sin(a)*r*1.05,yb-y,math.cos(a)*r*.94+.010))
-V,F=sweep(P,.0052,.0045,5);b.add(V,F,'fil','root',1,70)
-for q in range(3):
-    a0=q*2.1+.5;P=[(math.sin(a0+t*(2.2+q*.4))*(np.interp(.62,ys,rs)+.02+.13*t**1.4),yb-.60-.24*t-.10*math.sin(t*3.1+q),math.cos(a0+t*(2.2+q*.4))*(np.interp(.62,ys,rs)+.02+.12*t**1.4)) for t in np.linspace(0,1,18)];V,F=sweep(crv(P,26),.0030,.0030,5);b.add(V,F,'fil','root',1,70)
-# anneaux d'or du fuseau, pointe d'or
-for y,e,h in((.0,.012,.016),(.505,.012,.014),(.622,.012,.014),(.80,.010,.020),(.94,.006,.009),(1.10,.006,.007)):
-    r=np.interp(y,ys,rs)+e;v,F=torus(1.,h/2/r,40,6);b.add(A(v)*A([r*1.05,r,r*.94])+A([0,yb-y,.010]),F,'or','root',1,60)
-v,F=lathe([(.028,.02),(.030,.0),(.012,-.05),(.016,-.07),(.005,-.13),(.001,-.22)],12);b.add(v+A([0,yb-1.27,.010]),F,'or','root',1,40)
+        for j in range(m):F.append((i*(m+1)+j,(i+1)*(m+1)+j,(i+1)*(m+1)+j+1,i*(m+1)+j+1))
+    v,f=bl(G,F,[sol(.0028)]);b.add(v,f,mat,wj,1,75)
+    if lis:
+        bd=[G[j] for j in range(m+1)]+[G[i*(m+1)+m] for i in range(1,n)]+[G[n*(m+1)+j] for j in range(m,-1,-1)];V,F=sweep(bd,.0030,n=5);b.add(V,F,'fil',wj,1,70)
+# dessous sombre et rouge, long derrière
+for k,(ac,la,L,ev,bo,mt,li) in enumerate((
+    (180,74,1.02,.36,.34,'soie',0),(142,60,.98,.34,.30,'soie',0),(-142,60,.98,.34,.30,'soie',0),(104,54,.84,.30,.26,'soie',0),(-104,54,.84,.30,.26,'soie',0),
+    (162,56,.92,.40,.34,'marbre_s',1),(-162,56,.92,.40,.34,'marbre_s',1),(122,54,.82,.37,.30,'marbre_s',1),(-122,54,.82,.37,.30,'marbre_s',1),(84,46,.62,.31,.22,'marbre_s',1),(-84,46,.62,.31,.22,'marbre_s',1),
+    (0,46,.74,.10,.04,'soie',0),(0,40,.66,.115,.05,'marbre_s',1),(26,26,.34,.12,.06,'marbre_s',1),(-26,26,.34,.12,.06,'marbre_s',1),(180,60,.44,.33,.20,'marbre_s',1),(136,52,.40,.31,.18,'marbre_s',1),(-136,52,.40,.31,.18,'marbre_s',1),(96,46,.34,.27,.16,'marbre_s',1),(-96,46,.34,.27,.16,'marbre_s',1),(60,38,.27,.20,.12,'marbre_s',1),(-60,38,.27,.20,.12,'marbre_s',1))):petale(ac,la,L,ev,bo,mt,k+3,li)
+# une chaînette d'or et des bobines pendent aux hanches
+for s in(1,-1):
+    p,n=at(s*72);q,_=at(s*28);P=[p+n*.012,(p+q)/2+n*.03+A([0,-.085,.01]),q+_*.012];V,F=sweep(crv(P,16),.0030,.0030,5);b.add(V,F,'or','root',1,60)
+    for k in range(2):
+        p,n=at(s*(40+17*k));o=p+n*.028+A([0,-.055-.03*k,0]);v,F=lathe([(.002,.030),(.013,.028),(.013,.022),(.008,.019),(.008,-.019),(.013,-.022),(.013,-.028),(.002,-.030)],12);b.add(v+o,F,'or','root',1,40);v,F=lathe([(.0085,.018),(.0125,.012),(.0130,0),(.0125,-.012),(.0085,-.018)],12);b.add(v+o,F,'fil','root',1,60)
+        V,F=sweep([p+n*.010,p+n*.022+A([0,-.018,0]),o+A([0,.030,0])],.0018,n=4);b.add(V,F,'or','root',1,60)
 # mains : gants ; de longues aiguilles prolongent les doigts
 for s,e in((1,'L'),(-1,'R')):
     V,F=b.region((l['finger']+l['wrist'])*(b.V[:,0]*s>0)>.35,.0022,[]);b.add(V,F,'marbre','auto',1,55)
@@ -88,5 +123,5 @@ for k,(q,sg) in enumerate(((.22,.0),(.29,1.),(.355,.0))):
 # deux fils tombent de l'auréole
 for s in(1,-1):
     P=[C+dir_(an[0 if s<0 else -1])*.30,A([s*.36,yn-.10,-.10]),A([s*.33,yn-.36,-.12]),A([s*.36,yn-.62,-.10])];V,F=sweep(crv(P,18),.0028,.0028,4,up=(0,0,1));b.add(V,F,'fil','spine01' if 0 else 'head',1,70);v,F=lathe([(.001,-.10),(.009,-.03),(.006,.02),(.002,.03)],8);b.add(v+P[-1],F,'or','head',1,50)
-M_=dict(marbre=dict(c='#1b1922',r=.3,k='laque',aok=.5),soie=dict(c='#3a1420',r=.8,k='tissu',ds=True),voile=dict(c='#24212c',r=.9,k='tissu',ds=True),fil=dict(c='#e01020',r=.5,e=[1.,.05,.05],ao=0),**{'or':dict(c='#e8b04a',r=.3,m=.6,k='metal',ao=0)})
-if __name__=='__main__':b.export('out/fileuse.glb',M_)
+M_=dict(marbre=dict(c='#1b1922',r=.3,k='laque',aok=.5),marbre_s=dict(c='#1f1c27',r=.8,k='tissu',ds=True),soie=dict(c='#6d1322',r=.8,k='tissu',ds=True),voile=dict(c='#24212c',r=.9,k='tissu',ds=True),fil=dict(c='#e01020',r=.5,e=[1.,.05,.05],ao=0),**{'or':dict(c='#e8b04a',r=.3,m=.6,k='metal',ao=0)})
+if __name__=='__main__':b.export('out/fileuse.glb',M_,EX)

@@ -11,6 +11,7 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 | ![Red Kitsune exécute deux statues](docs/kitsune.webp) | ![Brother ouvre la phalange à coups de parades](docs/phalange.webp) |
 | ![Le Champion contre Red Kitsune](docs/champion.webp) | ![Exécution d'un géant](docs/geant.webp) |
 | ![Duel entre Red Kitsune et Rogue Cuman](docs/duel.webp) | ![Exécution à deux : Brother tient, Kitsune passe](docs/ensemble.webp) |
+| ![La Fileuse relève deux morts, puis Brother lui arrache son lasso](docs/fileuse.webp) | ![Au loin, les phares se rallument, et le ciel ouvre les yeux](docs/phare.webp) |
 | ![La Porcelaine éclate, son coeur reste en l'air](docs/porcelaine.webp) | ![Un, deux, trois : l'oeil s'ouvre](docs/un-deux-trois.webp) |
 
 **Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et chaque chapitre a son bouton. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose vingt-huit vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
@@ -115,7 +116,7 @@ Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temp
 
 À deux, celui qu'on ne joue pas se bat seul et récupère ; si le joueur tombe, l'autre prend sa place. Achever un ennemi quand le partenaire est proche peut déclencher une exécution à deux.
 
-![Cible levée](docs/cible-levee.webp) ![Le phare](docs/phare.webp) ![La charge](docs/charge.webp)
+![Cible levée](docs/cible-levee.webp) ![La charge](docs/charge.webp)
 
 Chaque chapitre joué d'un bout à l'autre reçoit une note, affichée à côté de son bouton. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
 
@@ -176,8 +177,8 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Ombre | Reprise de Low Ruins. Esquive, se cache derrière les colonnes, s'accroche aux murs, fond dans le sol et ressort dans le dos |
 | Golem | Arrache une colonne ou un bloc du sol et le lance |
 | Colosse | Géant, frappe tout ce qui l'entoure |
-| Porcelaine | Une duelliste, deux lames, tailles, croix, fentes et vrilles. Elle pare une partie des coups et des balles. Usée, elle éclate, et son coeur d'or reste en l'air deux secondes : une balle la finit, sinon elle se recolle, dorée et plus vive. Une exécution ou un contre la brise pour de bon |
-| Fileuse | Flotte sur un fuseau, une auréole d'aiguilles dans le dos. Son fil rouge relie un allié, qui frappe plus souvent et encaisse bien mieux : lame, balle ou élan coupent le fil et sonnent les deux bouts. Volées d'aiguilles, et une chute la pointe en avant, qui la laisse plantée un instant |
+| Porcelaine | Une duelliste, deux lames, tailles, croix, fentes et vrilles. De loin, son bras se défait en tessons et claque comme un fouet. Trop frappée, elle file en éclats autour du joueur et se recolle dans son dos : une balle ou un coup sur le coeur qui passe la met à genoux. Usée ou contrée, elle éclate, et son coeur d'or reste en l'air : un clic droit net bondit le lui arracher, et les tessons partent sur tous les autres ; une balle suffit aussi. Sinon elle se recolle, dorée et plus vive. Seule une exécution l'achève du premier coup |
+| Fileuse | Perchée sur deux aiguilles, comme une danseuse sur ses pointes. Elle relève les morts au bout de ses fils : trancher le fil les fait retomber, la tuer les fait tomber tous. Sans mort à portée, son fil renforce un allié. Son lasso attrape le joueur et le tire vers sa jambe ; paré, c'est elle qui vole jusqu'à lui, à genoux. Volées d'aiguilles, et une chute pointes en avant qui la laisse plantée |
 | Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
 | Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
@@ -299,6 +300,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/phare.js` | La chaussée, la mer de pierre, la baleine et le phare |
 | `src/duo.js`, `src/deux.js` | Le partenaire, l'échange, les exécutions à deux |
 | `src/brises.js` | La Porcelaine et la Fileuse |
+| `src/coeur.js` | Le coeur de la Porcelaine, arraché en plein vol |
 | `src/neufs.js` | Gestes ajoutés au répertoire de chacun |
 | `src/style.js` | Rang de style, notes, pactes |
 | `src/progres.js` | Exploits, couleurs, records, et leurs écrans |
@@ -397,6 +399,12 @@ La chaussée du phare, les pactes de la Traversée, les couleurs à débloquer.
 <img src="docs/evolution/45-chaussee.jpg" alt="La chaussée du phare" width="48%"> <img src="docs/evolution/44-pactes.jpg" alt="Le choix d'un pacte" width="48%">
 
 <img src="docs/evolution/43-teintes.jpg" alt="Red Kitsune dans ses six couleurs" width="98%">
+
+### 26 décembre, l'après-midi : un accueil, des jambes, une autre fin
+
+La Fileuse perd son fuseau et gagne deux jambes. Elle et la Porcelaine ont chacune leur mécanique. Les scènes de duel se jouent aussi dans la campagne, l'adversaire y a une vie de plus, et le chapitre V se termine autrement. L'accueil change de tableau selon le mode choisi.
+
+<img src="docs/evolution/46-accueil.jpg" alt="Le nouvel accueil" width="98%">
 
 ## Auteurs
 

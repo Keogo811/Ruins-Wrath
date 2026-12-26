@@ -23,7 +23,7 @@ const bras=(h,p,o)=>{const m=h.nom=='brother'?'l':'r',r={...p};r['m'+m]=o.m;if(o
 const gauche=(h,p,m,o)=>({...p,deux:0,ml:m,ol:direct({de:h.nom,...structuredClone(GARDES[h.nom]),ol:o},h.nom=='brother'?'L':'R').ol});
 const pis=(h,p,m,o)=>{const k=h.nom=='brother'?'r':'l';const g=direct({de:h.nom,...structuredClone(GARDES[h.nom]),['o'+k]:o},h.nom=='brother'?'L':'R');return{...p,deux:0,['m'+k]:m,['o'+k]:g['o'+k]}};
 const deuxM=(h,m,c,t,o=[[0,.2,1],[0,1,-.2]])=>{const g=direct({de:h.nom,...structuredClone(GARDES[h.nom]),ol:o,or:o},h.nom=='brother'?'L':'R');return{...direct(garde[h.nom](h.tg)),ml:m,mr:m,ol:g.ol,or:g.or,c:[0,c,0],t:[t,0,0],deux:0}};
-const GESTE={
+export const GESTE={
  // tournoiement, lame tendue ; massue à deux mains ; pistolet braqué ; pas lent ; réception un genou au sol ; charge portée à bout de bras
  tourne:(h,u,dt,s)=>[bras(h,enLair(h.nom,1),{m:[.86,-.10,.22],o:[[.92,0,.38],[0,1,0]]}),s.pli||0,2*PI*(s.tours||1)*u],
  massue:(h,u,dt)=>{h.tg+=dt;const k=u<.42?lisse(u/.42):1,f=u<.42?0:Math.min(1,(u-.42)/.16),y=-.30+1.18*k-1.40*f,z=.55-.50*k+.70*f;return[deuxM(h,[.04,y,z],-.06-.20*f,-16*k+48*f,f>.4?[[0,-.6,.8],[0,.8,.6]]:[[0,.9,-.4],[0,.4,.9]]),.10*f,0]},

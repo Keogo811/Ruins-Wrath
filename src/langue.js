@@ -16,7 +16,13 @@ Change de héros|Switch hero
 Celui qui attend récupère|The one waiting recovers
 La Porcelaine tire ses lames|The Porcelain draws its blades
 La Fileuse tend ses fils|The Weaver strings her threads
-Tire sur le cœur avant qu’elle se recolle|Shoot the heart before it mends itself
+Arrache-lui le cœur, ou tire dessus|Rip out its heart, or shoot it
+Cœur touché|Heart hit
+Cœur arraché|Heart ripped out
+Elle relève les morts : tranche leurs fils|She raises the dead: cut their threads
+Les marionnettes tombent|The puppets fall
+Fil attrapé|Thread caught
+Prise au lasso : pare-le pour la tirer à toi|Lassoed: parry it to pull her in
 Cœur brisé|Heart broken
 Recollée : plus rapide|Mended: faster now
 Tranche le fil rouge, ou tire dessus|Cut the red thread, or shoot it

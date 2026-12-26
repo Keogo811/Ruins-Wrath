@@ -1,6 +1,6 @@
 # Sources des musiques
 
-Dix-sept morceaux originaux (`nouveaux.py` pour les onze derniers) et le thème de l'ouverture en trois couches (`lycoris-*.ogg`), écrits et générés par `atelier/musique/`, sans voix.
+Six morceaux originaux et le thème de l'ouverture en trois couches (`lycoris-*.ogg`), écrits et générés par `atelier/musique/`, sans voix.
 
 | Instruments | Origine | Licence |
 |---|---|---|

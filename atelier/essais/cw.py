@@ -24,7 +24,7 @@ with sync_playwright() as p:
             E("()=>{G.pas(1/60);G.heros.executer(Q,G.J)}");film(g,nom,66 if not i else 74)
         if 'malentendu' in quoi:etape(g,'d1c');film(g,'malentendu',150)
         if 'oeil' in quoi:etape(g,'m5c');E('()=>{for(let i=0;i<7.4*60;i++)G.pas(1/60)}');film(g,'oeil',170,pas=2)
-        if 'fin' in quoi:etape(g,'m6c');E("()=>{for(let i=0;i<9*60;i++)G.pas(1/60)}");film(g,'fin',260,pas=3)
+        if 'fin' in quoi:etape(g,'m6c');E("()=>{for(let i=0;i<28.9*60;i++)G.pas(1/60)}");film(g,"fin",176,pas=3)
         print(g.err[:3],E('JSON.stringify(window.LG||0)'));g.context.browser.close()
     for nom,n,titre,cible in(('sculpteur','brother','Le sculpteur','danseuse'),('fourreau','kitsune','Le bruit du fourreau','porcelaine'),('siege','cuman','Prenez place','statue')):
         if nom not in quoi:continue
