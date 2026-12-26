@@ -289,6 +289,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
 | `outils/campagne.py` | Foule, mer et musique de fête de la campagne |
+| `outils/en-ligne.sh` | Met la version actuelle en ligne |
 | `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
 | `atelier/foule/` | Cuisson et allègement des poses de la foule |

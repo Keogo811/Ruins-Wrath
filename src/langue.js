@@ -19,6 +19,7 @@ Duel|Duel
 Bande-annonce|Trailer
 Commencer|Start
 Le jeu ne démarre pas ici|The game cannot start here
+Il faut une carte graphique : active l’accélération matérielle du navigateur, ou essaie sur un ordinateur|It needs 3D graphics: turn on hardware acceleration in your browser, or try on a computer
 Clavier et souris. Un casque aide.|Keyboard and mouse. Headphones help.
 Chargement…|Loading…
 Arène. Choisis ton combattant.|Arena. Choose your fighter.
