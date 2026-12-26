@@ -1,6 +1,6 @@
 // Le vocabulaire de chaque combattant et ses chorégraphies : dix enchaînements, dix contres, dix exécutions chacun.
 // Technique : d distance à l'impact · a pied qui avance · l lame · u une main · k [durée, pose, impact] · impact [type, zone, sens, force, réaction, recul]
-import{composer}from'./choregraphe.js';import{CLIPS,COUPS}from'./mouvements.js';import{DUELS}from'./duels.js';import{JUSTE}from'./justesse.js';import{brutales,partager,SCENES}from'./brutal.js';
+import{composer}from'./choregraphe.js';import{CLIPS,COUPS}from'./mouvements.js';import{DUELS}from'./duels.js';import{JUSTE}from'./justesse.js';import{brutales,partager,SCENES}from'./brutal.js';import{neufs}from'./neufs.js';
 const G1=[-1,.2,0],D1=[1,.2,0],AV=[0,1,0],BAS=[0,-1,0];
 // ================================================================ BROTHER — couteau à gauche, pistolet à droite
 const couAv=[[0,-.86,.5],[0,.5,.86]],pic=[[0,.95,.25],[0,.25,-.97]],arme=[[-.12,.02,1],[0,1,0]];
@@ -162,6 +162,7 @@ export const TECHNIQUES={brother:B,kitsune:K,cuman:C};brutales(TECHNIQUES);parta
 for(const[n,L]of[['brother',eB],['kitsune',eK],['cuman',eC]])L.push(...SCENES[n].exec);
 eK.push(...eK2);
 eB.push(['Peloton de tête',['empoigne','front','pompe_tete'],{plan:null}],['Vidange',['botte_k','stg_sol'],{plan:null}],['Coup de masse',['crosse_pompe','masse_pompe','masse_pompe'],{plan:null}]);
+neufs(TECHNIQUES,{brother:{combo:cB,contre:kB,exec:eB},kitsune:{combo:cK,contre:kK,exec:eK},cuman:{combo:cC,contre:kC,exec:eC}});
 const faire=(n,lib,L,genre)=>L.map(([titre,S,o],i)=>composer(n,lib,S,{genre,titre,j:JUSTE[n]?.[genre]?.[i],...o}));
 // ce qui frappe : lame par défaut pour les techniques l, sinon la partie du corps
 const ARMES={'brother':{'p_crosse':'mainR','p_saisie':'mainR','crosse':'mainR','crosse_rev':'mainR','coude':'coude','epaule':'ep','botte':'piedR','botte_k':'piedR','genou':'genou','tir_ventre':'tir','tir_double':'tir','tir_tete':'tir','balayette':'piedR','casse_genou':'piedR','front':'tete','empoigne':'mainL','projette':'mainL','talon':'piedR','tir_sol':'tir','stg':'tir','pompe':'tir','pompe_vol':'tir','pompe_tete':'tir','stg_sol':'tir'},'kitsune':{'pommeau':'mainR','pied':'piedR','pied_k':'piedR','tir_grace':'tir'},'cuman':{'p_balaie':'mainL','p_pied':'piedR','botte':'piedR','botte_k':'piedR','poing':'mainL','crochet':'mainL','gifle':'mainL','gifle_r':'mainL','garde_poing':'mainR','tete':'tete','genou':'genou','haut':'piedR','retourne':'piedR','hache':'piedR','fauche':'piedR','chasse':'piedR','nuque':'mainL','jette':'mainL','pied_poitrine':'piedR','tir_sol':'tir'}};

@@ -4,7 +4,7 @@ const TOL=.085,DOUBLE=.27; // tolérance pour les deux clics, délai de la doubl
 export function entrees(cv){
  const e={bas:new Set,dx:0,dy:0,tir:false,verrou:false,actif:false,file:[],t:0};let g=null,d=null,dg=-9,dt_=-9,der='',lx=null,ly=null;
  const pousse=(q,o)=>e.file.push({q,t:e.t,...o});
- addEventListener('keydown',v=>{if(!e.actif)return;if(DIR[v.code]||v.code=='Space')v.preventDefault();if(v.repeat)return;e.bas.add(v.code);if(DIR[v.code]){if(der==v.code&&e.t-dt_<DOUBLE){pousse('esquive',{dir:DIR[v.code]});dt_=-9}else dt_=e.t;der=v.code}if(v.code=='Space')pousse('saut');if(v.code=='KeyR')pousse('recharge')});
+ addEventListener('keydown',v=>{if(!e.actif)return;if(DIR[v.code]||v.code=='Space')v.preventDefault();if(v.repeat)return;e.bas.add(v.code);if(DIR[v.code]){if(der==v.code&&e.t-dt_<DOUBLE){pousse('esquive',{dir:DIR[v.code]});dt_=-9}else dt_=e.t;der=v.code}if(v.code=='Space')pousse('saut');if(v.code=='KeyR')pousse('recharge');if(v.code=='KeyE')pousse('relais')});
  addEventListener('keyup',v=>e.bas.delete(v.code));addEventListener('blur',()=>{e.bas.clear();e.tir=false;g=d=null});
  addEventListener('contextmenu',v=>{if(e.actif||v.target==cv)v.preventDefault()});
  addEventListener('mousedown',v=>{if(!e.actif)return;if(v.button==0){g=e.t;if(d&&!d.s&&e.t-d.t<.20){d={t:d.t,f:1,s:1};g=null;e.tir=false;pousse('special')}}if(v.button==2){if(g!==null&&e.t-g<TOL){g=null;d={t:e.t,f:1,s:1};pousse('special')}else if(e.tir){e.tir=false;g=null;d={t:e.t,f:1,s:1};pousse('special')}else d={t:e.t}}});

@@ -1,6 +1,29 @@
 // Les deux langues. L'anglais est la première : c'est elle qu'on voit en arrivant. Le français se choisit au menu et se retient.
 // Le code garde ses phrases en français ; « dit » donne celle qui s'affiche. Une paire par ligne : français | anglais.
 const PAIRES=`Ruins Wrath|Ruins Wrath
+IV. Le malentendu|IV. The misunderstanding
+V. Un, deux, trois|V. One, two, three
+Le malentendu|The misunderstanding
+Un, deux, trois|One, two, three
+Un, deux, trois…|One, two, three…
+Quand l’œil s’ouvre, ne touche plus à rien|When the eye opens, let go of everything
+Ne bouge plus|Freeze
+Jusqu’au phare|Head for the lighthouse
+Arrête-toi quand l’œil s’ouvre|Stop when the eye opens
+Cours sur la vague|Run along the wave
+Saute contre la paroi en courant|Jump at the wall while running
+Change de héros|Switch hero
+Celui qui attend récupère|The one waiting recovers
+La Porcelaine tire ses lames|The Porcelain draws its blades
+La Fileuse tend ses fils|The Weaver strings her threads
+Tire sur le cœur avant qu’elle se recolle|Shoot the heart before it mends itself
+Cœur brisé|Heart broken
+Recollée : plus rapide|Mended: faster now
+Tranche le fil rouge, ou tire dessus|Cut the red thread, or shoot it
+Fil tranché|Thread cut
+Porcelaine|Porcelain
+Fileuse|Weaver
+Partenaire|Partner
 Terreur|Terror
 coups|hits
 Clic gauche + clic droit|Left click + right click
@@ -434,6 +457,45 @@ Main tendue|Outstretched hand
 Pont de pierre|Stone bridge
 Remonte la manche|Up the sleeve
 Vague|Wave
+Style|Style
+La lettre en haut à droite monte quand tu varies : parades, esquives, contres, enchaînements différents, exécutions. Elle tombe quand tu es touché. À partir de S, tu frappes plus fort|The letter at the top right rises when you vary: parries, dodges, counters, different combos, executions. It drops when you are hit. From S up, you hit harder
+Dans la campagne, quand vous êtes deux : change de héros. Celui qui attend récupère|In the campaign, when two of you fight: switch hero. The one waiting recovers
+La Traversée|The Crossing
+Rouleau|Steamroller
+Deux semelles|Both soles
+Tailleur de pierre|Stonemason
+Coup du lapin|Rabbit punch
+Mille aiguilles|A thousand needles
+Dentelle|Lacework
+Trois hauteurs|Three heights
+Averse|Downpour
+Le faucon|The falcon
+Piqué|Stoop
+Piqué du faucon|Falcon stoop
+Le bruit du fourreau|The sound of the sheath
+Volte et talon|Spin and heel
+Ivresse|Drunken
+Kazatchok|Kazachok
+Cabaret|Cabaret
+Derviche|Dervish
+Soir de fête|Party night
+La danse|The dance
+Les oreilles|Both ears
+Prenez place|Have a seat
+Catapulte|Catapult
+Marteau|Hammer
+Sous le ciel|To the sky
+Le sculpteur|The sculptor
+Par la grande porte|Out the front door
+Fin de contrat|Contract ended
+Je t’en prie|After you
+À toi|Yours
+Cible levée|Target up
+Exploits|Feats
+La Traversée. Une seule vie, un pacte toutes les deux vagues.|The Crossing. One life, a pact every two waves.
+Encore un souffle|One more breath
+La traversée s’arrête ici|The crossing ends here
+Le malentendu|The misunderstanding
 À l’abordage|Boarding party
 Écume|Foam`;
 const EN=new Map,FR=new Map;for(const l of PAIRES.split('\n')){const i=l.lastIndexOf('|'),f=l.slice(0,i),e=l.slice(i+1);EN.set(f,e);if(!FR.has(e))FR.set(e,f)}

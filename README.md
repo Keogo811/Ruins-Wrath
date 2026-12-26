@@ -10,9 +10,10 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 |---|---|
 | ![Red Kitsune exécute deux statues](docs/kitsune.webp) | ![Brother ouvre la phalange à coups de parades](docs/phalange.webp) |
 | ![Le Champion contre Red Kitsune](docs/champion.webp) | ![Exécution d'un géant](docs/geant.webp) |
-| ![Duel entre Red Kitsune et Rogue Cuman](docs/duel.webp) | ![La charge finale de la campagne](docs/charge.webp) |
+| ![Duel entre Red Kitsune et Rogue Cuman](docs/duel.webp) | ![Exécution à deux : Brother tient, Kitsune passe](docs/ensemble.webp) |
+| ![La Porcelaine éclate, son coeur reste en l'air](docs/porcelaine.webp) | ![Un, deux, trois : l'oeil s'ouvre](docs/un-deux-trois.webp) |
 
-**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et chaque chapitre a son bouton. **Arena** propose vingt vagues d'ennemis avec les trois combattants. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
+**Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et chaque chapitre a son bouton. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose vingt-huit vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
 
 Le jeu en vidéo : [bande-annonce, première partie](video/vitrine-1.mp4), [seconde partie](video/vitrine-2.mp4), [un combat maîtrisé](video/maitrise-en.mp4).
 
@@ -39,6 +40,7 @@ Puis ouvrir `http://localhost:8000`. Three.js 0.170 est chargé depuis jsDelivr.
 | Clic gauche | Tir |
 | Clic droit | Enchaînement, parade au bon moment, plongeon en l'air |
 | Les deux clics | Exécution d'un ennemi à genoux ou en panique, sinon attaque spéciale (un cran de fureur) |
+| E | À deux, dans la campagne : changer de héros |
 | V | Montage vidéo des meilleurs moments |
 | Échap, M | Pause, couper le son |
 
@@ -50,11 +52,11 @@ Puis ouvrir `http://localhost:8000`. Three.js 0.170 est chargé depuis jsDelivr.
 
 L'écran de pause propose un entraînement sans dégâts : parades, enchaînements et exécutions à volonté, avec le nom de chaque mouvement. Une case permet d'afficher ces noms aussi dans l'arène.
 
-Chaque combattant possède dix enchaînements, dix contres et quatorze exécutions, tirés au sort sans répétition.
+Chaque combattant possède une quinzaine d'enchaînements, autant de contres et une vingtaine d'exécutions, tirés au sort sans répétition.
 
 ## Exécutions brutales
 
-Quatre des quatorze exécutions démembrent, avec caméra et ralentis réglés à la main.
+Sept de ces exécutions ont leur caméra et leurs ralentis réglés à la main ; les quatre premières démembrent.
 
 | Brother | Red Kitsune | Rogue Cuman |
 |---|---|---|
@@ -62,6 +64,11 @@ Quatre des quatorze exécutions démembrent, avec caméra et ralentis réglés �
 | Coup de main | Au bout de la lame | Arrête de te frapper |
 | Échine | Sans un regard | À bout de bras |
 | Semelle | Kaishaku | Les yeux dans les yeux |
+| Le sculpteur | Le bruit du fourreau | Prenez place |
+| Par la grande porte | Piqué du faucon | Soir de fête |
+| Fin de contrat | Mille aiguilles | Derviche |
+
+![Le sculpteur](docs/sculpteur.webp) ![Le bruit du fourreau](docs/fourreau.webp)
 
 - Une tête bottée ou un bouclier lancé frappe les ennemis sur sa trajectoire. Les murs l'arrêtent.
 - Un porteur de bouclier peut finir par le sien ; Kitsune, elle, rend la lance.
@@ -103,7 +110,14 @@ Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temp
 | III. La voyageuse | Personne, tout se regarde | Quelques heures plus tôt, Kitsune débarque un jour de fête. L'oeil s'ouvre, la pierre remonte du large, un rocher tombe. Elle y trouve des soldats figés, un pistolet, et s'équipe |
 | III. Protège-les | Red Kitsune, trois combats | L'agora, le marché, le port. Les statues poursuivent les civils : une flèche rouge désigne celui qui va être rattrapé. S'ils tombent tous, le combat reprend au début. À la fin, elle voit Brother, et elle charge |
 
-Cette partie s'arrête quand les lames se touchent. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
+| IV. Le malentendu | Brother ou Red Kitsune, au choix | On prend un côté, au bouton gauche ou droit. Le duel ne se termine pas : quelqu'un, que seul Brother voit, est assis entre les lames. Puis la rue se réveille, et il faut se battre dos à dos |
+| V. Un, deux, trois | Les deux, touche E | La chaussée du phare, sur une mer de pierre. L'oeil ferme les paupières, compte, les rouvre : ce qui bouge est frappé, et tout le monde se fige, ennemis compris. Au bout, le Champion |
+
+À deux, celui qu'on ne joue pas se bat seul et récupère ; si le joueur tombe, l'autre prend sa place. Achever un ennemi quand le partenaire est proche peut déclencher une exécution à deux.
+
+![Cible levée](docs/cible-levee.webp) ![Le phare](docs/phare.webp) ![La charge](docs/charge.webp)
+
+Chaque chapitre joué d'un bout à l'autre reçoit une note, affichée à côté de son bouton. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
 
 ![Une proue, des cheveux et du vent](docs/cheveux.webp) ![Le garde rend son salut](docs/salut.webp) ![Chaque étal a quelque chose pour elle](docs/offrandes.webp)
 
@@ -120,6 +134,18 @@ Tout s'enclenche seul, sans touche dédiée.
 ## Cadence
 
 Alterner esquives et coups sans temps mort fait monter la cadence, jusqu'à six. Chaque palier ajoute 10 % de dégâts et accélère les exécutions. Un coup part avant la fin de l'esquive. La direction tenue choisit la cible : on passe d'un ennemi à l'autre sans s'arrêter. Être touché remet la cadence à zéro.
+
+## Style
+
+Une lettre, de D à W, monte quand on varie : parades, esquives, contres, enchaînements différents, exécutions. Répéter la même chose rapporte de moins en moins, être touché fait tomber le rang. À partir de S, les coups portent plus fort. Le rang tenu en moyenne, les dégâts reçus et les morts donnent la note du chapitre ou de la traversée.
+
+## La Traversée
+
+Une vie. Toutes les deux vagues, trois pactes au hasard, il faut en signer un : un don, un prix. Seize en tout (Verre, Dernière balle, Lame nue, Dominos, Danse rouge, Invitation…), et ils se cumulent. Les cinq meilleurs scores de chaque combattant sont gardés.
+
+## Exploits et couleurs
+
+Vingt-deux exploits, dont un sur le jardinage. Ils ouvrent cinq jeux de couleurs par combattant, à choisir sur l'écran de sélection. Tout reste dans le navigateur, rien n'est envoyé.
 
 ## Géants
 
@@ -150,12 +176,14 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Ombre | Reprise de Low Ruins. Esquive, se cache derrière les colonnes, s'accroche aux murs, fond dans le sol et ressort dans le dos |
 | Golem | Arrache une colonne ou un bloc du sol et le lance |
 | Colosse | Géant, frappe tout ce qui l'entoure |
+| Porcelaine | Une duelliste, deux lames, tailles, croix, fentes et vrilles. Elle pare une partie des coups et des balles. Usée, elle éclate, et son coeur d'or reste en l'air deux secondes : une balle la finit, sinon elle se recolle, dorée et plus vive. Une exécution ou un contre la brise pour de bon |
+| Fileuse | Flotte sur un fuseau, une auréole d'aiguilles dans le dos. Son fil rouge relie un allié, qui frappe plus souvent et encaisse bien mieux : lame, balle ou élan coupent le fil et sonnent les deux bouts. Volées d'aiguilles, et une chute la pointe en avant, qui la laisse plantée un instant |
 | Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
 | Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
-| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute. Entre deux vies, une scène parmi trois : le poids (passer sous l'épée et lui grimper dans le dos), le marchepied (courir sur la lame plantée), l'estoc |
+| Champion | Le duel, vagues 14 et 28, et la fin du chapitre V. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute. Entre deux vies, une scène parmi trois : le poids (passer sous l'épée et lui grimper dans le dos), le marchepied (courir sur la lame plantée), l'estoc |
 
-La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arène.
+La marée et la grappe n'apparaissent pas dans l'ouverture ; la Grappe reste dans l'arène.
 
 ## Civils (prototype)
 
@@ -267,6 +295,13 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/justesse.js` | Corrections mesurées pour que chaque coup touche (générées par `atelier/essais/juste.py`) |
 | `src/corps.js` | Squelette, cinématique inverse, inertie des tissus et des armes |
 | `src/poses.js` | Fondus, visée, saut, esquive |
+| `src/suite.js` | Chapitres IV et V, et le regard de l'oeil |
+| `src/phare.js` | La chaussée, la mer de pierre, la baleine et le phare |
+| `src/duo.js`, `src/deux.js` | Le partenaire, l'échange, les exécutions à deux |
+| `src/brises.js` | La Porcelaine et la Fileuse |
+| `src/neufs.js` | Gestes ajoutés au répertoire de chacun |
+| `src/style.js` | Rang de style, notes, pactes |
+| `src/progres.js` | Exploits, couleurs, records, et leurs écrans |
 | `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
 | `src/campagne.js` | Chapitres II et III : scènes, combats, enchaînements |
 | `src/plateau.js` | Mouvements de caméra, fondus et filés, communs à toutes les scènes |
@@ -285,7 +320,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/phalange.js`, `src/maree.js`, `src/grappe.js` | Les trois ennemis de masse |
 | `src/rendu3d.js`, `src/rendu.js` | Rendu dessin animé, contours, encre |
 | `src/effets.js`, `src/sons.js`, `src/entrees.js` | Impacts, lecture des sons, clavier et souris |
-| `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés ; `lycoris` est le thème de l'ouverture, en trois couches réglées par l'action |
+| `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés ; dix-sept morceaux sans paroles, le moins récemment entendu passe d'abord ; `lycoris` est le thème de l'ouverture, en trois couches réglées par l'action |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
 | `outils/campagne.py` | Foule, mer et musique de fête de la campagne |
@@ -350,6 +385,18 @@ La petite soeur, avant et après :
 Kitsune et Cuman d'autrefois, pour les cinématiques, et Kitsune qui gagne enfin un cou :
 
 <img src="docs/evolution/33-kitsune-autrefois.jpg" alt="Red Kitsune d'autrefois" width="32%"> <img src="docs/evolution/34-cuman-autrefois.jpg" alt="Rogue Cuman d'autrefois" width="32%"> <img src="docs/evolution/35-kitsune-cou-avant-apres.jpg" alt="Red Kitsune, le cou avant et après" width="32%">
+
+### 26 décembre, la suite : à deux contre l'oeil
+
+La Porcelaine et la Fileuse, à la taille d'un homme.
+
+<img src="docs/evolution/41-porcelaine.jpg" alt="La Porcelaine" width="48%"> <img src="docs/evolution/42-fileuse.jpg" alt="La Fileuse" width="48%">
+
+La chaussée du phare, les pactes de la Traversée, les couleurs à débloquer.
+
+<img src="docs/evolution/45-chaussee.jpg" alt="La chaussée du phare" width="48%"> <img src="docs/evolution/44-pactes.jpg" alt="Le choix d'un pacte" width="48%">
+
+<img src="docs/evolution/43-teintes.jpg" alt="Red Kitsune dans ses six couleurs" width="98%">
 
 ## Auteurs
 

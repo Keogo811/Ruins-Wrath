@@ -53,6 +53,9 @@ export const REAC={
  tire_tete:[R([12,0,0],[42,0,0],[-4,0,0],[0,-.10,-.16],[.02,-.10,.62],[.02,-.10,.62]),R([10,0,0],[34,0,0],[-22,0,0],[0,-.07,-.18],[.04,-.02,.66],[.04,-.02,.66])],
  bras_g:[R([0,-16,0],[12,-26,4],[4,-6,6],[0,-.04,.05],[.06,.0,1.0],[.40,-.50,.30]),R([0,-14,0],[10,-24,4],[-4,-6,6],[0,-.04,.05],[.06,.0,1.0],[.40,-.50,.30])],
  bras_2:[R([0,0,0],[10,0,0],[-14,0,0],[0,-.03,.04],[.40,.06,.92],[.40,.06,.92]),R([0,0,0],[4,0,0],[-24,0,0],[0,-.03,.04],[.46,.06,.90],[.46,.06,.90])],
+ // criblée : elle n'a pas le temps de plier, elle tressaute
+ crible_g:[R([-3,-8,4],[-6,-14,8],[-16,-10,8],[.03,.0,-.04],[.52,-.10,.44],[.36,-.40,.30]),R([-2,-4,2],[0,-8,5],[-12,-6,5],[.02,-.02,-.02],[.46,-.24,.42],[.40,-.40,.36])],
+ crible_d:[R([-3,8,-4],[-6,14,-8],[-16,10,-8],[-.03,.0,-.04],[.36,-.40,.30],[.52,-.10,.44]),R([-2,4,-2],[0,8,-5],[-12,6,-5],[-.02,-.02,-.02],[.40,-.40,.36],[.46,-.24,.42])],
  choc_sol:[null,null]};
 const DEV={ // bras de la statue rejetés par la parade
  g:R([-4,26,-6],[-6,34,-12],[-10,28,-8],[-.05,-.02,-.05],[.10,.30,.72],[.86,.36,.06]),d:R([-4,-26,6],[-6,-34,12],[-10,-28,8],[.05,-.02,-.05],[.86,.36,.06],[.10,.30,.72]),
@@ -69,7 +72,7 @@ const RETARD=.020; // l'arme a une masse : elle arrive un instant après la main
 const axe=m=>{const d=[m[0]-.24,m[1]+.22,m[2]+.12],l=Math.hypot(...d)||1;d.forEach((_,i)=>d[i]/=l);const u=Math.abs(d[1])>.8?[0,.3,1]:[-.2,1,0];return[d,u]},droites=p=>({...p,...(p.ml?{ol:axe(p.ml)}:{}),...(p.mr?{or:axe(p.mr)}:{})});
 /** lib : techniques ; S : suite de noms ; o.genre : combo, contre ou exec. */
 export function composer(nom,lib,S,o={}){
- const q=S.map(n=>{const x=lib[n];if(!x)throw new Error(`${nom} : technique inconnue ${n}`);return x}),K=[],EV=[],HI=[],seg=[],P=PIEDS[nom];let t=0,Z=0,cap=0,X=0,D=q[0].d+(o.genre=='contre'?.12:.34);const F={L:P.L[0][2],R:P.R[1][2]};const D0=D;
+ const q=S.map(n=>{const x=lib[n];if(!x)throw new Error(`${nom} : technique inconnue ${n}`);return x}),K=[],EV=[],HI=[],seg=[],P=PIEDS[nom];let t=0,Z=0,cap=0,X=0,D=o.loin??q[0].d+(o.genre=='contre'?.12:.34);const F={L:P.L[0][2],R:P.R[1][2]};const D0=D;
  K.push([0,{de:nom,...(nom=='kitsune'&&o.genre!='combo'?{}:{})}]);
  q.forEach((x,i)=>{const deb=t,iH=x.k.findIndex(k=>k[2]),Zc=D-x.d+(o.j?.[HI.length]?.[0]||0),av=Zc-Z,cote=x.a||(F.L>F.R?'R':'L'),z0=Z;let cum=0;const tot=x.k.slice(0,iH+1).reduce((s,k)=>s+k[0],0);
   x.k.forEach(([dt,p0,ev,plus],j)=>{if(!j)dt+=o.souffle?.[i]||0;t+=dt;if(plus)for(const e of plus)EV.push(typeof e[0]=='number'?[+(t+e[0]).toFixed(4),...e.slice(1)]:[+t.toFixed(4),...e]);cum+=dt;const p={...(j?{}:BASE[nom]),...(!j&&nom!='cuman'&&p0.arme===undefined?{arme:null}:{}),...(x.u&&!j&&nom=='kitsune'?{deux:[0],...(x.u==2?{rg:[0]}:{})}:{}),...p0};ajuste(p,x,ev?o.j?.[HI.length]:j&&x.k[j-1][2]?o.j?.[HI.length-1]:x.k[j+1]?.[2]?o.j?.[HI.length]:0,ev?1:.6);delete p.hx;delete p.tour;delete p.x;

@@ -4,7 +4,7 @@
 import{journal,tampons}from'./sons.js';import{morceau}from'./musique.js';import{Bande,Rejeu}from'./bande.js';import{Realisateur,hasard}from'./realisateur.js';import{habiller}from'./habillage.js';import{dit}from'./langue.js';import*as T3 from'three';
 const IPS=30,GARDE=9,BUDGET=80,CIBLE=42;
 // tempo mesuré de chaque thème, et l'instant où il devient fort : les coupes tombent sur le temps
-const TEMPO={atash:[156,.312,69],'frater-ferrum':[138,.353,83],kolossos:[176,.277,99],'requiem-saxi':[72,.781,119],'sanguis-lapis':[76,.74,76],'shiroi-kaze':[168,.29,91]};
+const TEMPO={atash:[156,.312,69],'frater-ferrum':[138,.353,83],kolossos:[176,.277,99],'requiem-saxi':[72,.781,119],'sanguis-lapis':[76,.74,76],'shiroi-kaze':[168,.29,91],duellum:[146,0,32.9],pharos:[132,0,58.2],'rex-ruinae':[132,0,87.3],vesper:[69,0,55.7],saltatio:[104,0,58.8],umbrae:[152,0,86.8],ira:[178,0,70.1],aurum:[84,0,57.1],'frater-ferrum-ii':[102,0,61.2],'shiroi-kaze-ii':[104,0,69.2],'atash-ii':[164,0,64.4]};
 const MAX={parade:3,special:4,mur:2,exec:4,melee:4,serie:1,coup:2,terreur:1,entree:1,geant:2};
 const octets=x=>!x?undefined:x instanceof ArrayBuffer?new Uint8Array(x.slice(0)):new Uint8Array(x.buffer,x.byteOffset,x.byteLength).slice();
 const V3=(x=0,y=0,z=0)=>new T3.Vector3(x,y,z);
