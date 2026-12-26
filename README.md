@@ -260,7 +260,6 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/campagne.js` | Chapitres II et III : scènes, combats, enchaînements |
 | `src/cite.js` | La cité antique, le navire, le rocher et sa grotte, l'onde de pierre |
 | `src/vie.js` | Les habitants : passants, marchands, danseurs, gardes, et ce qu'il en reste quand l'onde passe |
-| `src/figurants.js` | Les personnages en costume de scène |
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
 | `src/geants.js` | Scènes sur les géants : exécutions, contre par le bras, assauts, descente |
 | `video/vitrine-1.mp4`, `video/vitrine-2.mp4` | Bande-annonce du menu, en deux parties enchaînées sur une coupe de la musique ; plans, tournage et montage dans `atelier/film/` |
