@@ -49,6 +49,14 @@ const P_={brother:{ouvre:[['epaule','crosse','crosse_rev'],['revers','retour','g
   repond:[['p_balaie','crochet','remonte'],['p_sabre','tete','genou','poing'],['p_pied','sabre_d','sabre_g'],['p_recule','gifle','gifle_r','crochet'],['p_balaie','taille','garde_poing']],
   final:[['p_balaie','genou','retourne'],['p_sabre','tete','retourne'],['p_pied','crochet','botte'],['p_balaie','poing','crochet','retourne']]}};
 const vus={},tirer=(n,g)=>{const k=n+g,L=P_[n][g];let s=vus[k];if(!s?.length)s=vus[k]=L.map((_,i)=>i).sort(()=>Math.random()-.5);return L[s.pop()]};
+/** Une phrase où elle change de place : à chaque coup, l'angle d'où elle frappe, en degrés autour de l'ennemi. */
+const O=(S,orb)=>Object.assign(S,{orb});
+{const k=P_.kitsune;k.ouvre=[O(['tire','ciseaux','kesa_d'],[0,150,-70]),O(['kiriage','volte','tire'],[0,-140,70]),O(['yoko','tire','eventail'],[0,170,340]),['tsuki','tire','volte'],O(['kesa','kesa_d','tire','ciseaux'],[0,120,240,360])];
+ k.repond=[['p_age','tire','volte'],O(['p_glisse','kesa','tire','eventail'],[0,0,150,-60]),['p_gauche','tire','dessous','dechire'],['p_bas','empale','vrille','ciseaux'],O(['p_age','kiriage','volte','kesa_d'],[0,0,-160,60]),O(['p_gauche','tire','yoko','ciseaux'],[0,0,180,330])];
+ k.final=[['p_age','empale','vrille','arrache'],O(['p_glisse','kesa','empale','arrache'],[0,0,165,165]),['p_gauche','tire','dessous','dechire'],O(['p_bas','tire','volte','ciseaux','pied'],[0,0,150,-90,0]),O(['p_age','eventail','volte','iai'],[0,0,180,360]),O(['p_age','tire','kesa_d','dessous','dechire'],[0,0,130,-110,-110])]}
+const COLLE=new Set(['empale','vrille','dessous','dechire','arrache']);
+/** Le Cuman et sa grenade. */
+export const BOMBES=[['p_balaie','tete','bombe_pose','botte'],['p_sabre','genou','bombe_jet','bombe_tir'],['p_pied','crochet','bombe_pose','retourne'],['p_recule','gifle','bombe_jet','bombe_tir']];
 export const PHRASES=P_;
 /** Les coups et les gardes de chacun, pour celui qui reçoit la phrase. */
 const COUP_=[[W1,C1],[W2,C2],[W3,C3],[W4,C4]],BLOC_=[{y:-8,inc:-4,bas:.18,cz:-.06,hp:-4,m:[-.10,.40,.44],L:[-.82,.54,.16]},{y:22,inc:2,bas:.17,cz:-.04,m:[-.20,.08,.48],L:[-.28,.94,.20]},{y:-34,inc:2,bas:.17,cz:-.04,m:[.34,.06,.42],L:[.14,.96,.18]}];
@@ -61,10 +69,24 @@ export const coup=(n,i)=>fait('c'+n+i,()=>{const[w,c]=COUP_[i%4];return clip(n,[
  fige=n=>fait('g'+n,()=>clip(n,[[0,F(n,GARDE_,FA)],[2,F(n,GARDE_,FA)]]));
 /** Le corps qui encaisse suit la partition de la statue, mais ses poignets sont les siens : l'arme reste dans l'axe de l'avant-bras. */
 export const poignets=(n,q)=>{const g=lire(fige(n),0);return{...q,el:g.el,er:g.er,sain:1}};
+// ================================================================ l'éclair : Red Kitsune, deux lames, et l'ennemi au milieu
+const DEUXL={g:[.40,-.30,.30],gd:[.3,-.2,.9],gL:[.2,.95,.1],gp:[.9,-.3,-.3]};
+export const eclair=()=>fait('ecl',()=>{const f=(o,Q)=>F('kitsune',{...DEUXL,...o},Q),FX={G:[.12,.60,6],D:[-.16,-.56,40,0,40]},GX={G:[.16,-.56,-30,0,40],D:[-.12,.60,-4]},
+ A={y:-46,inc:34,bas:.36,m:[.82,.06,.24],L:[.90,.16,.40],po:[.9,-.4,-.3],g:[.20,-.10,.56],gd:[-.8,0,.6],gL:[.2,.96,.2]},B={y:46,inc:36,bas:.36,m:[-.36,-.20,.56],L:[-.84,.10,-.50],po:[.9,-.3,.1],g:[.78,.0,.24],gd:[.3,.1,-.95],gL:[-.50,-.30,.80]},K=[[0,{...f({...GARDE_,g:[.18,-.62,.10],gd:[-.2,-.2,.95],gL:[.1,.75,.65]},FA),arme:null}],[.16,{...f({y:34,inc:18,bas:.24,m:[-.10,-.30,.56],L:[-.60,.50,.62],g:[.14,-.66,.04],gd:[-.2,-.2,.95],gL:[.1,.75,.65]},FA),arme:'waki_r'}],[.34,{...f({y:-10,inc:-4,bas:.06,m:[-.10,.20,.60],L:[-.62,.74,.20],g:[-.10,.10,.62],gd:[-.7,.2,.7],gL:[.55,.80,.0]},FA),arme:'waki_r'}],[.52,f({y:40,inc:40,bas:.46,cz:-.06,m:[-.40,-.40,.30],L:[-.70,-.10,-.70],g:[.62,-.20,-.10],gd:[.3,.1,-.95],gL:[-.4,.6,.7]},FB)]];
+ for(let i=0;i<8;i++)K.push([.60+i*.16,f(i%2?B:A,i%2?GX:FX)],[.68+i*.16,f(i%2?{...B,y:20}:{...A,y:-60},i%2?GX:FX)]);
+ // dos à l'ennemi : elle glisse, se redresse, et la petite lame rentre au fourreau
+ K.push([1.94,f({y:-50,inc:30,bas:.48,m:[.84,-.10,.10],L:[.90,-.06,-.40],g:[.80,-.10,.0],gd:[.3,.1,-.95],gL:[-.5,.5,.7]},FX)],[2.30,f({y:-44,inc:26,bas:.46,m:[.82,-.14,.08],L:[.90,-.10,-.40],g:[.78,-.14,.0],gd:[.3,.1,-.95],gL:[-.5,.5,.7]},FX)],[2.72,{...f({y:-6,inc:4,bas:.12,hp:6,m:[.56,-.62,.10],L:[.66,-.70,.20],g:[.24,-.30,.42],gd:[-.4,-.2,.9],gL:[.1,.8,.6]},FA),arme:'waki_r'}],[2.98,{...f({y:10,inc:6,bas:.10,hp:10,m:[.56,-.66,.08],L:[.60,-.76,.20],g:[.16,-.60,.10],gd:[-.2,-.2,.95],gL:[.1,.75,.65]},FA),arme:null}],[3.10,f({y:12,inc:10,bas:.10,hp:16,m:[.56,-.68,.08],L:[.60,-.78,.18],g:[.15,-.66,.05],gd:[-.2,-.2,.95],gL:[.1,.75,.65]},FA)],[3.9,f({y:10,inc:6,bas:.08,hp:8,m:[.54,-.68,.10],L:[.60,-.78,.18],g:[.16,-.66,.06],gd:[-.2,-.2,.95],gL:[.1,.75,.65]},FA)]);
+ return clip('kitsune',K,[],[[.52,1.96]])});
+/** Celui qui est au milieu : il pare une fois, puis il ne voit plus que des traits. */
+export const cible=n=>fait('cib'+n,()=>{const f=(o,Q=LARGE)=>F(n,{...o,...LIBRE[n]},Q),P=[{y:-34,inc:20,cote:8,bas:.16,m:[.50,-.10,.30],L:[.4,.8,.3]},{y:36,inc:14,cote:-10,bas:.18,m:[.10,-.40,.50],L:[-.2,.6,.75]},{y:10,inc:-18,dos:1,bas:.08,haut:1,hp:-16,m:[.60,.10,.10],L:[.6,.7,.2]},{y:-20,inc:34,bas:.24,m:[.24,-.54,.40],L:[.1,.3,.95]}];
+ const K=[[0,f(GARDE_,FA)],[.34,f(GARDE_,FA)],[.58,F(n,BLOC_[0],LARGE)]];for(let i=0;i<8;i++)K.push([.72+i*.16,i?f(P[(i*3)%4]):F(n,BLOC_[1],LARGE)]);
+ K.push([2.05,f({y:0,inc:8,bas:.10,haut:1,m:[.40,-.60,.16],L:[.3,-.2,.93]})],[2.96,f({y:0,inc:6,bas:.09,haut:1,m:[.40,-.62,.14],L:[.3,-.2,.93]})],[3.06,f({y:-14,inc:-20,dos:1,bas:.04,haut:1,hp:-24,m:[.66,.10,.10],L:[.6,.6,.4],g:[.62,.10,.10]})],[3.34,f({y:6,inc:34,hp:14,bas:.58,cz:-.04,m:[.30,-.78,.30],L:[-.1,-.2,.97],g:[.24,-.80,.30]},{G:[.17,.34,10],D:[-.15,-.50,8,.02,74]})],[3.9,f({y:4,inc:30,hp:4,bas:.56,cz:-.02,m:[.28,-.76,.32],L:[-.1,-.2,.97],g:[.24,-.80,.30]},{G:[.17,.34,10],D:[-.15,-.50,8,.02,74]})]);
+ return clip(n,K)});
 /** Écrit une mêlée. noms : [le joueur, le rival] ; premier : qui ouvre (0 ou 1) ; n : nombre de phrases ; pare : la première est déjà une parade ; suites : phrases imposées. */
-export function melee(noms,{premier=1,n=3,pare=false,suites}={}){const R=[];let t=pare?0:.34,x=premier;for(let i=0;i<n;i++){const der=i==n-1,ct=i>0||pare,g=der?'final':ct?'repond':'ouvre',nom=noms[x],S=suites?.[i]||tirer(nom,g),bl=[];S.forEach((_,j)=>{if(j>=(ct?1:0)&&j<S.length-1&&Math.random()<.42)bl.push(j)});
-  const c=composer(nom,TECHNIQUES[nom],S,{genre:ct?'contre':'combo',plan:null,sain:1,pare:bl});c.V.sain=1;const h=c.impacts,tp=ct?h[0][0]:0,av=ct?.24-tp:0,d=h.at(-1)[0];
-  R.push({x,c,ct,tp,bl:h.filter(q=>bl.includes(q[5])).map(q=>q[0]),vb:Math.random()*12|0,deb:t,t0:t+av,d,der,S,fin:t+av+d+(der?0:.12)});t=R[i].fin;x=1-x}
+export function melee(noms,{premier=1,n=3,pare=false,suites,bombe}={}){const R=[];let t=pare?0:.34,x=premier;for(let i=0;i<n;i++){const der=i==n-1,ct=i>0||pare,g=der?'final':ct?'repond':'ouvre',nom=noms[x],S=suites?.[i]||(bombe&&der&&nom=='cuman'?BOMBES[bombe===true?Math.random()*BOMBES.length|0:bombe-1]:tirer(nom,g)),bl=[],orb=S.orb;S.forEach((_,j)=>{if(j>=(ct?1:0)&&j<S.length-1&&!COLLE.has(_)&&!COLLE.has(S[j+1])&&!/^bombe/.test(_)&&Math.random()<.38)bl.push(j)});
+  const c=composer(nom,TECHNIQUES[nom],S,{genre:ct?'contre':'combo',plan:null,sain:1,pare:bl,souffle:orb&&S.map((_,j)=>j&&orb[j]!==orb[j-1]?.07:0)});c.V.sain=1;const h=c.impacts,tp=ct?h[0][0]:0,av=ct?.24-tp:0,d=h.at(-1)[0];
+  /* elle file entre deux coups : [départ, arrivée, angle] */const vo=[];if(orb)for(let j=1;j<S.length;j++)if(orb[j]!==orb[j-1]){const a=h.filter(q=>q[5]==j-1).at(-1)?.[0]??0,b=h.find(q=>q[5]==j)?.[0];vo.push([a+.045,b-.05,orb[j-1]*Math.PI/180,orb[j]*Math.PI/180])}
+  R.push({x,c,ct,tp,vo,o0:orb?orb[0]*Math.PI/180:0,bl:h.filter(q=>bl.includes(q[5])).map(q=>q[0]),vb:Math.random()*12|0,deb:t,t0:t+av,d,der,S,fin:t+av+d+(der?0:.12)});t=R[i].fin;x=1-x}
  return R}
 /** Pour les vérifications : chaque phrase, montée seule, et ce que vit celui qui l'encaisse. */
-export const EXTRA=n=>Object.fromEntries(Object.entries(P_[n]).flatMap(([g,L])=>L.map((S,i)=>[g+i,composer(n,TECHNIQUES[n],S,{genre:g=='ouvre'?'combo':'contre',plan:null,sain:1})])));
+export const EXTRA=n=>Object.fromEntries((n=='kitsune'?[['x1',['tire','ciseaux','volte']],['x2',['empale','vrille','arrache']],['x3',['dessous','dechire','eventail','couche','cloue']]].map(([k,S])=>[k,composer(n,TECHNIQUES[n],S,{genre:'combo',plan:null,sain:1})]):[]).concat(Object.entries(P_[n]).flatMap(([g,L])=>L.map((S,i)=>[g+i,composer(n,TECHNIQUES[n],S,{genre:g=='ouvre'?'combo':'contre',plan:null,sain:1})]))));

@@ -275,12 +275,20 @@ c96(b,'L')
 p,n=at(98);ax=nz(A([-.10,-.42,-1.]));sd=n;y0=p+n*.030+A([0,-.015,.12]);q=[y0+ax*(t*1.24)+A([0,-.055*(t**2)*-1-.02,0]) for t in np.linspace(0,1,28)];V,F=sweep(q,np.r_[.0125,np.full(26,.0118),.0085],np.r_[.0215,np.full(26,.0205),.013],14,up=n);b.add(V,F,'blanc','root',1,50)
 for t,m_ in((.0,'or'),(.10,'cordon_r'),(.16,'cordon_r'),(.965,'or')):i=t*27;j=int(i);c=A(q[j])+(A(q[min(27,j+1)])-A(q[j]))*(i-j);v,f=lathe([(.0132,-.010),(.0140,-.008),(.0140,.008),(.0132,.010)],16,1,1.62);b.add(place(v,c,y=ax,x=n),f,m_,'root')
 p,n=at(80);ax=nz(A([-.05,-.40,-1.]));y1=p+n*.034+A([0,.030,.085]);mw=lambda V:place(np.asarray(V),y1,y=ax,x=n)
-q=[(0,t*.50,.045*t*t) for t in np.linspace(0,1,16)];V,F=sweep(q,np.r_[np.full(15,.0112),.008],np.r_[np.full(15,.0185),.012],12,up=(1,0,0));V=V[:,[0,1,2]];b.add(mw(V),F,'rouge_l','root',1,50)
-for y,m_ in((.012,'or'),(.10,'cordon_b'),(.15,'cordon_b'),(.490,'or')):v,f=lathe([(.0125,-.008),(.0132,-.006),(.0132,.006),(.0125,.008)],14,1,1.58);b.add(mw(v+A([0,y,.045*(y/.5)**2])),f,m_,'root')
-v,f=lathe([(.028,-.002),(.0295,0),(.028,.002)],32);b.add(mw(v+A([0,-.004,0])),f,'or','root');v,f=lathe([(.0105,-.195),(.0118,-.19),(.0108,-.10),(.0112,-.008)],12,1,1.35);b.add(mw(v),f,'blanc_s','root',1,60);v,f=lathe([(.0115,-.204),(.0125,-.200),(.0125,-.186),(.0115,-.183)],12,1,1.35);b.add(mw(v),f,'or','root')
+WL=.60;q=[(0,t*(WL+.02),.055*t*t) for t in np.linspace(0,1,16)];V,F=sweep(q,np.r_[np.full(15,.0112),.008],np.r_[np.full(15,.0185),.012],12,up=(1,0,0));V=V[:,[0,1,2]];b.add(mw(V),F,'rouge_l','root',1,50)
+for y,m_ in((.012,'or'),(.10,'cordon_b'),(.15,'cordon_b'),(WL+.010,'or')):v,f=lathe([(.0125,-.008),(.0132,-.006),(.0132,.006),(.0125,.008)],14,1,1.58);b.add(mw(v+A([0,y,.055*(y/(WL+.02))**2])),f,m_,'root')
+v,f=lathe([(.028,-.002),(.0295,0),(.028,.002)],32);b.add(mw(v+A([0,-.004,0])),f,'or','dosA');v,f=lathe([(.0105,-.195),(.0118,-.19),(.0108,-.10),(.0112,-.008)],12,1,1.35);b.add(mw(v),f,'blanc_s','dosA',1,60);v,f=lathe([(.0115,-.204),(.0125,-.200),(.0125,-.186),(.0115,-.183)],12,1,1.35);b.add(mw(v),f,'or','dosA')
 for i in range(8):
     for s in(1,-1):
-        for sd in(1,-1):V,F=sweep([(sd*(.0118+.0007*(s>0))*math.cos(a),-.172+i*.0215+s*.0105*a/1.25,.0152*math.sin(a)) for a in np.linspace(-1.25,1.25,6)],.0032,.0010,4,up=(sd,0,0));b.add(mw(V),F,'cordon_r','root',1,70)
+        for sd in(1,-1):V,F=sweep([(sd*(.0118+.0007*(s>0))*math.cos(a),-.172+i*.0215+s*.0105*a/1.25,.0152*math.sin(a)) for a in np.linspace(-1.25,1.25,6)],.0032,.0010,4,up=(sd,0,0));b.add(mw(V),F,'cordon_r','dosA',1,70)
+# la lame du second sabre, au fourreau : elle en sort quand la main gauche la tire
+ys=np.linspace(0,1,24);V=[];F=[]
+for t in ys:
+    y=t*WL;c=.055*t*t;w=.0150*(1-.20*t);k_=1-ss(.95,1,t);V+=[(0,y,c-w*(1 if t<.95 else 1)*max(k_,.02)),(.0032*(1-.25*t),y,c-w*.05*k_),(.0028*(1-.25*t),y,c+w*.72),(0,y,c+w*.92),(-.0028*(1-.25*t),y,c+w*.72),(-.0032*(1-.25*t),y,c-w*.05*k_)]
+for i in range(23):
+    for j in range(6):F.append((i*6+j,(i+1)*6+j,(i+1)*6+(j+1)%6,i*6+(j+1)%6))
+F+=[tuple(range(6)),tuple(23*6+i for i in range(5,-1,-1))];b.add(mw(A(V)+A([0,.004,0])),F,'lame','dosA',1,14)
+mv=lambda *v:mw(A([v]))[0];DOS=dict(waki=dict(os='dosA',par='root',lame=1,main=mv(0,-.10,0).tolist(),canon=nz(mv(0,1,0)-mv(0,0,0)).tolist(),haut=nz(mv(0,0,-1)-mv(0,0,0)).tolist(),garde=mv(0,.03,0).tolist(),bouche=mv(0,WL,.055).tolist()))
 # sacoches à chargeurs modernes : ceinture et flanc de la cuirasse
 bc=lambda a:(lambda p,n:(p+n*.020+A([0,-.010-.016*(1+math.cos(math.radians(a+62)))/2,0]),n))(*at(a))
 Q=[bc(a) for a in np.linspace(0,360,61)];V,F=strap([x[0] for x in Q],.026,.0045,A([x[1] for x in Q]));b.add(V,F,'cuir_n','root');p,n=bc(0);v,f=box(.034,.030,.008,.003);b.add(place(v,p+n*.004,y=(0,1,0),z=n),f,'acier_s','root')
@@ -298,4 +306,4 @@ M_=dict(laque_n=dict(c='#15151a',r=.4,k='laque',ds=True),pompon=dict(c='#d09a48'
  arme_noir=dict(c='#141619',r=.42,m=.5,k='metal'),arme_acier=dict(c='#454b53',r=.32,m=.9,k='metal'),noyer=dict(c='#5a3019',r=.45,k='bois'),lame=dict(c='#c9ced6',r=.14,m=.95))
 del M_['or_'];M_['or']=dict(c='#b98b3c',r=.28,m=.95)
 g=[[12,28,20],[58,76,50]];pose=dict(y=-.022,x=.0,rot=dict(root=[0,-6,4.5],spine05=[0,3,-4],spine03=[-4,4,-4],spine01=[-3,5,-2.5],neck01=[2,0,3],head=[4,7,2]),aim={'clavicle_L':['upperarm01_L',[1,.02,-.04]],'upperarm01_L':['lowerarm01_L',[.36,-1,-.12]],'lowerarm01_L':['wrist_L',[.08,-.88,.48]],'upperarm01_R':['lowerarm01_R',[-.44,-1,-.08]],'lowerarm01_R':['wrist_R',[-.24,-.95,.20]]},pieds=dict(L=dict(x=.035,z=.185,yaw=6,genou=[.10,0,1]),R=dict(x=-.075,z=-.13,yaw=-14,genou=[-.02,0,1])),main=dict(R=dict(d=[.16,-.80,-.56],up=[-.44,-.58,.70],poing=[g[1],g[1]]),L=dict(d=[.02,-.74,.67],up=[.1,.67,.74],poing=g)))
-if __name__=='__main__':b.export('out/kitsune.glb',M_,extra,meta=dict(pose=pose,pts=dict(lame=['armeR',bm([[0,Y0+.03,0]])[0].tolist(),bm([[0,Y0+L_,-.075]])[0].tolist()],canon=bouche(b))))
+if __name__=='__main__':b.export('out/kitsune.glb',M_,extra+[('dosA','root',A(DOS['waki']['main']))],meta=dict(pose=pose,pts=dict(dos=DOS,lame=['armeR',bm([[0,Y0+.03,0]])[0].tolist(),bm([[0,Y0+L_,-.075]])[0].tolist()],canon=bouche(b))))

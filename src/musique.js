@@ -7,6 +7,8 @@ const piste=n=>{const a=new Audio(new URL(`../musiques/${F[n]}.mp3`,import.meta.
 const lancer=n=>{const p=piste(n);pistes.push(p);p.a.play().catch(()=>{p.mort=true})};
 /** Passe au thème demandé ; ne fait rien s'il joue déjà. */
 export function jouer(n){if(n===nom)return;nom=n;for(const p of pistes)p.but=0;L.but=n=='lycoris'?1:0;if(n&&!L.but)lancer(n);if(!h)h=setInterval(maj,50)}
+/** Fichier du thème en cours, pour le montage. */
+export const morceau=()=>F[nom]&&nom!='calme'?F[nom]:F.combat;
 export const volume=v=>{if(v!==undefined)vol=v;return vol},couperMusique=m=>{muet=m};
 // ---- les couches
 const NOMS=['fond','course','combat'],MIX=[[1.75,0,0],[1.35,1.25,0],[1.05,1.0,1.0]],L={but:0,k:0,n:0,brut:null,b:null,s:null,g:null,m:null,v:[1.75,0,0]};

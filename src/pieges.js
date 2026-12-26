@@ -1,6 +1,10 @@
 // Les pièges du Cuman : une grenade à mèche qu'il fait rouler, qui s'arme et attend. Une balle la fait sauter, même entre ses bottes.
 import*as T from'three';import{son}from'./sons.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),al=(a,b)=>a+(b-a)*Math.random(),hd=c=>new T.Color(c).multiplyScalar(10),R=2.5,VUE=1.9;
+/** La grenade à mèche : une coque, une bague, une braise. */
+export function grenade(fx){const c=new T.MeshToonMaterial({color:'#2a2422'}),b=new T.MeshToonMaterial({color:'#8a6a2c'}),g=new T.Group(),a=new T.Mesh(new T.IcosahedronGeometry(.12,1),c),t=new T.Mesh(new T.TorusGeometry(.122,.018,5,16),b),o=new T.Mesh(new T.SphereGeometry(.042,8,6),new T.MeshBasicMaterial({color:hd('#ff3a22')}));t.rotation.x=Math.PI/2;o.position.y=.14;g.add(a,t,o);g.visible=false;fx.add(g);g.braise=o;return g}
+/** La déflagration : tout ce qu'on en voit et en entend, sans les dégâts. */
+export function exploser(J,c,g=1){const s=c.clone();s.y=J.monde.sol(c.x,c.z,c.y+.2)+.03;J.fx.onde(s,5.2*g,.4);J.fx.onde(s,8*g,.6);J.fx.eclat(c,3.0*g,['#ffffff','#ff7a22'],.26);J.fx.eclat(c.clone().add(V(0,.3,0)),2.1*g,['#fff2c0','#ffb030'],.36);J.fx.poussiere(s,18,.5*g,3.6);J.part.fumee(c,10,.42*g);J.part.fissure(s,2.4*g);J.part.etincelles(c,V(0,1,0),70,'#ff8a2a',2.2);J.fx.debris(c,V(0,4.5,0),22,.03,.10,2.2,3);if(c.y-s.y<1.4)J.labourer(s,1.5*g);J.trembler(.95);J.choc(.10,.022);J.enc=Math.max(J.enc,.035);son('geant',{v:1,h:1.2});son('gros')}
 export class Pieges{
  constructor(J,fx,k){this.k=k;this.J=J;const c=new T.MeshToonMaterial({color:'#2a2422'}),b=new T.MeshToonMaterial({color:'#8a6a2c'});
   this.L=Array.from({length:6},()=>{const g=new T.Group(),a=new T.Mesh(new T.IcosahedronGeometry(.15,1),c),t=new T.Mesh(new T.TorusGeometry(.152,.02,5,16),b),o=new T.Mesh(new T.SphereGeometry(.045,8,6),new T.MeshBasicMaterial({color:hd('#ff3a22')})),q=new T.Mesh(new T.RingGeometry(.955,1,44),new T.MeshBasicMaterial({color:hd('#ff3a22'),transparent:true,depthWrite:false,side:T.DoubleSide}));t.rotation.x=Math.PI/2;o.position.y=.17;q.rotation.x=-Math.PI/2;q.position.y=-.09;g.add(a,t,o,q);g.visible=false;fx.add(g);return{g,o,q,on:false}})}

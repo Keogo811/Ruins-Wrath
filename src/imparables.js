@@ -64,6 +64,8 @@ const brother={
   [1.28,{...Bb,w:[0,1.55,0],G:[.15,1.85,6],D:[-.17,1.25,48,0,14]}]],{base:Bb,ev:[[.40,'tir','torse',[0,.1,1],1.6],[.405,'gros','torse',[0,.1,1],1.5],[.74,'tir','tete',[0,1,.2],1.6],[.745,'gros','tete',[0,1,.2],2]],plombs:[.40,.74],coups:[.40,.74],titre:'La chevrotine'})};
 // ================================================================ RED KITSUNE : elle n'insiste pas, elle passe
 const Kg={G:[.02,.26,4],D:[-.06,-.20,52]},Kb={m:[.24,-.80,.04],L:[.84,-.44,.26],g:[.13,-.80,.30],gL:[0,.54,.84],inc:2,bas:.08,cz:-.02,y:-34,...Kg};
+/** Une place autour de l'ennemi, supposé à 2,5 m : a en degrés, face à lui, les pieds avec. */
+const tour=a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),x=-1.5*s,z=2.5-1.5*c,f=(X,Z,k)=>[x+X*c+Z*s,z-X*s+Z*c,a+k];return{w:[x,z,a],G:f(.10,.36,6),D:f(-.14,-.40,46)}};
 const kitsune={
  /** La lune montante : dégainée de l'autre hanche, elle emporte la lame et la lanceuse vers le ciel. */
  lune:geste(.56,[[0,{w:[0,0,0],...Kb}],
@@ -102,7 +104,33 @@ const kitsune={
   [.66,{by:12,ty:16,inc:34,bas:.34,cz:.12,w:[0,3.10,360],m:[-.16,-.36,.86],L:[-.24,-.40,.88],g:[.54,-.20,-.50],gL:[.6,.4,-.4],G:[.14,3.60,364],D:[-.16,2.50,400,0,40]}],
   [.74,{by:20,ty:36,inc:40,bas:.52,cz:.12,cote:-10,w:[0,3.60,360],m:[-.48,-.50,.44],L:[-.90,-.26,-.34],g:[.56,-.30,-.46],gL:[.6,.4,-.4],G:[.14,4.12,364],D:[-.30,2.72,410,0,30]}],
   [.98,{by:20,ty:36,inc:38,bas:.52,cz:.10,cote:-8,w:[0,3.95,360],m:[-.48,-.50,.42],L:[-.90,-.20,-.38],g:[.56,-.26,-.46],gL:[.6,.4,-.4],G:[.14,4.46,364],D:[-.30,3.06,410,0,30]}],
-  [1.30,{...Kb,w:[0,3.95,360],G:[.02,4.21,364],D:[-.06,3.75,412]}]],{base:Kb,tr:[[.50,.80]],ev:[[.66,'gros','torse',[-.8,-1,0],1.6]],titre:'Le faucon'})};
+  [1.30,{...Kb,w:[0,3.95,360],G:[.02,4.21,364],D:[-.06,3.75,412]}]],{base:Kb,tr:[[.50,.80]],ev:[[.66,'gros','torse',[-.8,-1,0],1.6]],titre:'Le faucon'}),
+ /** La toile rouge : quatre coupes, quatre côtés. Les deux sabres, et l'ennemi au centre. */
+ toile:geste(.34,[[0,{w:[0,0,0],...Kb}],
+  [.16,{y:36,inc:26,bas:.34,cz:-.02,m:[.30,-.60,.0],L:[.80,-.40,.44],g:[.14,-.68,.04],gd:[-.3,-.1,.95],gL:[.1,.75,.65],arme:'waki_r',D:[-.10,-.30,50,0,20]}],
+  [.28,{y:24,inc:22,bas:.30,cz:.04,w:[0,.70,0],m:[.52,-.34,.0],L:[.80,-.10,-.58],g:[.10,-.50,.40],gd:[-.6,.1,.8],gL:[.3,.7,.3],D:[-.10,1.14,10]}],
+  [.34,{y:-28,inc:12,bas:.24,cz:.10,...tour(0),m:[.60,-.20,-.10],L:[.70,.20,-.68],g:[-.02,.06,.80],gd:[-.75,.35,.56],gL:[.45,.55,-.70]}],
+  [.42,{y:-50,inc:26,bas:.36,cz:.02,...tour(-60),m:[.72,.0,.20],L:[.90,.20,-.38],g:[-.24,.20,.56],gd:[-.6,.6,.4],gL:[.5,.3,-.8]}],
+  [.49,{y:14,inc:18,bas:.32,cz:.10,...tour(-95),m:[-.14,-.10,.90],L:[-.30,.05,.95],g:[.62,-.10,-.10],gd:[.3,.1,-.95],gL:[-.4,.6,.7],arme:'waki'}],
+  [.58,{y:40,inc:24,bas:.36,cz:.02,...tour(-170),m:[-.46,-.20,.46],L:[-.84,.10,-.40],g:[.76,.10,.10],gd:[.4,0,-.9],gL:[.90,.20,.10]}],
+  [.65,{y:-20,inc:22,bas:.34,cz:.10,...tour(-215),m:[.50,-.10,.50],L:[.80,.20,.56],g:[-.04,.0,.84],gd:[-.8,0,.5],gL:[-.10,.10,.99]}],
+  [.75,{y:-34,inc:6,bas:.20,cz:.04,...tour(-300),m:[.70,.30,.10],L:[.80,.50,-.34],po:[1,.1,-.2],g:[.70,.30,.10],gd:[.2,.5,.85],gL:[.80,.50,-.34]}],
+  [.83,{y:0,inc:26,bas:.34,cz:.16,...tour(-360),m:[-.04,-.04,.86],L:[-.40,.10,.91],g:[-.04,-.10,.82],gd:[-.8,-.3,.5],gL:[-.40,.06,.91]}],
+  [.92,{y:0,inc:34,bas:.40,cz:.14,m:[-.34,-.36,.58],L:[-.86,-.20,.46],g:[-.34,-.40,.54],gd:[-.6,-.5,.6],gL:[-.86,-.20,.46]}],
+  [1.10,{y:-20,inc:12,bas:.18,m:[.30,-.60,.30],L:[.80,-.30,.50],g:[.14,-.64,.10],gd:[-.2,-.2,.95],gL:[.1,.75,.65],arme:null}],
+  [1.34,{...Kb,w:[0,1.05,-360],G:[.02,1.31,-356],D:[-.06,.85,-308]}]],{base:Kb,tr:[[.28,.94]],ev:[[.34,'coup','torse',[1,.7,0],1.2],[.49,'coup','torse',[-1,.1,0],1.3],[.65,'coup','tete',[1,0,0],1.4],[.83,'gros','tete',[0,-.3,1],2]],titre:'La toile rouge'}),
+ /** Jusqu'à la garde : elle entre, elle tourne la lame, elle repart avec. */
+ garde:geste(.40,[[0,{w:[0,0,0],...Kb}],
+  [.18,{y:-52,inc:22,bas:.38,cz:-.08,m:[.26,-.36,-.16],L:[.02,.08,.99],po:[.9,-.1,-.6],g:[-.04,-.02,.62],gd:[-.6,0,.8],gL:[0,1,0],arme:'waki_r',D:[-.12,-.40,50,0,30]}],
+  [.32,{y:-54,inc:34,bas:.36,cz:.04,w:[0,1.30,0],m:[.24,-.34,-.12],L:[.0,.10,.99],po:[.9,-.1,-.6],g:[-.02,.0,.60],gd:[-.6,0,.8],gL:[0,1,0],G:[.10,.90,6,.05,30],D:[-.08,1.80,10,.10,0]}],
+  [.40,{y:34,inc:28,bas:.40,cz:.24,w:[0,2.30,0],m:[-.12,-.14,.86],L:[.0,.08,1],d:[0,-1,.1],g:[.16,.14,.58],gd:[-.6,0,.8],gL:[0,1,0],G:[.10,1.90,30,0,50],D:[-.08,2.78,6]}],
+  [.52,{y:30,inc:26,bas:.38,cz:.22,m:[-.10,-.10,.72],L:[.0,.08,1],d:[-1,0,.1],g:[.16,.16,.58],gd:[-.6,0,.8],gL:[0,1,0]}],
+  [.58,{y:36,inc:8,bas:.26,cz:.22,m:[-.12,.04,.72],L:[.0,.22,.97],d:[.1,1,0],g:[.18,.18,.56],gd:[-.6,0,.8],gL:[0,1,0]}],
+  [.68,{y:20,inc:0,bas:.18,cz:.04,m:[-.06,.0,.68],L:[.0,.06,1],d:[0,-1,.1],g:[.50,-.10,.30],gd:[.2,0,.95],gL:[0,1,0],G:[.02,2.62,4,.60,0]}],
+  [.75,{y:40,inc:-22,bas:.16,cz:-.06,w:[0,2.10,0],m:[.44,-.08,-.10],L:[.30,.20,.93],d:[.3,-.9,.1],g:[.66,.04,.0],gd:[.2,0,.95],gL:[0,1,0],G:[-.02,3.06,2,.78,-46]}],
+  [.90,{y:10,inc:0,bas:.18,cz:.0,m:[.60,-.20,-.10],L:[.80,-.30,.50],g:[.50,-.20,.20],gd:[.2,0,.95],gL:[0,1,0],G:[.04,2.50,6,.20,0]}],
+  [1.08,{y:-20,inc:10,bas:.16,m:[.40,-.60,.10],L:[.80,-.44,.40],g:[.14,-.62,.10],gd:[-.2,-.2,.95],gL:[.1,.75,.65],arme:null,G:[.06,2.40,6]}],
+  [1.30,{...Kb,w:[0,2.10,0],G:[.02,2.36,4],D:[-.06,1.90,52]}]],{base:Kb,tr:[[.32,.44],[.68,.84]],ev:[[.40,'coup','torse',[0,.1,1],2.2],[.58,'coup','torse',[0,1,0],1.6],[.75,'gros','torse',[0,.1,1],2.2]],percees:[.40],titre:'Jusqu’à la garde'})};
 // ================================================================ ROGUE CUMAN : il prévient toujours, mais jamais de ce qu'il fait
 const Cg={G:[.17,.20,22],D:[-.17,-.14,38]},Cb={m:[.22,-.34,.36],L:[.30,.80,-.52],po:[.6,-.5,-.6],g:[.26,-.80,.20],gd:[-.05,-.86,.50],gL:[.1,.5,.86],gp:[.9,-.1,-.5],inc:-10,bas:.05,cz:-.02,y:-18,hp:4,...Cg};
 const pist={g:[.44,-.30,-.40],gd:[.4,-.2,-.8],gL:[.2,.9,0]};
@@ -147,11 +175,12 @@ const cuman={
   [1.58,{...Cb,w:[0,1.66,360],G:[.17,1.86,382],D:[-.17,1.52,398]}]],{base:Cb,tr:[[.60,.74],[.88,1.12]],ev:[[.70,'gros','torse',[0,.1,1],1.5],[1.00,'gros','torse',[1,-.2,0],1.4]],titre:'Le dos tourné'})};
 export const ROUGES={brother,kitsune,cuman};
 /** Dans les mains du joueur, aucun de ces gestes n'attend : on entre dans le mouvement déjà lancé, plus vite, et on en sort sur le dernier coup. [départ, vitesse] */
-export const VIF={belier:[.26,1.75],equarrir:[.24,1.75],vider:[.22,1.85],rafale:[.14,1.55],chevrotine:[.14,1.6],lune:[.38,1.65],petales:[.18,2.1],faucon:[.22,1.75],sable:[.26,1.75],reverence:[.60,1.65],dos:[.54,1.7]};
+export const VIF={belier:[.26,1.75],equarrir:[.24,1.75],vider:[.22,1.85],rafale:[.14,1.55],chevrotine:[.14,1.6],lune:[.38,1.65],petales:[.18,2.1],faucon:[.22,1.75],toile:[.18,1.45],garde:[.18,1.6],sable:[.26,1.75],reverence:[.60,1.65],dos:[.54,1.7]};
 for(const n in ROUGES)for(const k in ROUGES[n]){const c=ROUGES[n][k];c.lame=n=='brother'?'L':'R';c.id=k;c.carte=t=>t;compiler(c,GARDES)}
 /** Un coup de fusil à pompe : une gerbe, un nuage, et l'air qui claque. */
 export function chevrotine(J,a,q){for(let i=0;i<8;i++){const d=q.d.clone().add(V((Math.random()-.5)*.22,(Math.random()-.5)*.16,(Math.random()-.5)*.22)).normalize();J.fx.tir(q.p,q.p.clone().addScaledVector(d,4+Math.random()*5))}J.fx.eclat(q.p,1.9,['#ffffff','#ff9a3a'],.12);J.part.fumee?.(q.p,7,.22,q.d);J.part.etincelles(q.p,q.d.clone(),34,'#ffb04a',1.5);J.trembler?.(.55);J.choc(.05,.012);if(J.duel||J.tterr>0)J.fx.briserAir(q.p.clone().addScaledVector(q.d,.5),1.1);son('tir',{h:.55});son('gros',{v:.8,h:.9});setTimeout(()=>son('recharge',{v:.7,h:.8}),170)}
 /** La poussière, les détonations et la pierre qui accompagnent le geste, entre t0 et t1. */
 export function accents(J,a,clip,t0,t1){const f=a.avant(V()),n=a.nom;if(clip.sable&&t0<clip.sable&&t1>=clip.sable){const p=a.os('foot_R').clone();p.y=Math.max(p.y,.3);J.fx.poussiere(p.clone().addScaledVector(f,.8),16,.34,3.4);J.part.fumee?.(p,8,.26,f.clone().setY(.45));J.part.etincelles(p,f.clone().setY(.7),20,'#d8c49a',1.2);son('sol')}
+ for(const t of clip.percees||[])if(t0<t&&t1>=t){const p=a.os('spine01').addScaledVector(f,1.35);son('tranche',{h:.72});if(J.duel)J.saigner(p,f.clone().setY(.12),1.4);J.trembler?.(.3)}
  for(const t of clip.coups||[])if(t0<t&&t1>=t){const c=a.corps.canon?.();const o=a.canon?a.canon():null;if(o||c){const q=o||c;if(clip.plombs?.includes(t))chevrotine(J,a,q);else{J.fx.eclat(q.p,q.arme?1:.7,TON[n],.08);J.part.fumee?.(q.p,2,.08,q.d);if(q.arme){J.fx.tir(q.p,q.p.clone().addScaledVector(q.d,9));J.trembler?.(.20);J.part.douille(q.p.clone().addScaledVector(q.d,-.5),V(Math.cos(a.cap),.7,-Math.sin(a.cap)).multiplyScalar(-1))}son('tir')}}}
  if(clip.sol&&t0<clip.touche&&t1>=clip.touche){const p=a.pos.clone().addScaledVector(f,1.1);J.fx.onde(p.clone().setY(p.y+.05),5,.5);J.fx.poussiere(p,14,.3,3);J.part.fissure(p,3);J.fx.debris(p,V(0,3,0),20,.015,.05);J.secouer(.024);son('gros')}}

@@ -31,6 +31,7 @@ Puis ouvrir `http://localhost:8000`. Three.js 0.170 est chargé depuis jsDelivr.
 | Clic gauche | Tir |
 | Clic droit | Enchaînement, parade au bon moment, plongeon en l'air |
 | Les deux clics | Exécution d'un ennemi à genoux ou en panique, sinon attaque spéciale (un cran de fureur) |
+| V | Montage vidéo des meilleurs moments |
 | Échap, M | Pause, couper le son |
 
 ## Parade, esquive parfaite et contre
@@ -158,6 +159,9 @@ Tous parent une partie des balles ; Red Kitsune et le Cuman en renvoient. Chaque
 - **Signatures** : Red Kitsune laisse un sillage rouge quand elle file, les coups de Brother fendent la réalité comme un miroir, chaque pas et chaque coup du Cuman creusent le sol et les murs. Pour le joueur comme pour l'adversaire.
 - **Scènes** : quand l'adversaire perd une vie, les deux combattants se jettent l'un sur l'autre. Trois formes, tirées sans répétition : lames verrouillées, échange où il place sa signature, et mêlée. Une mêlée enchaîne trois ou quatre phrases de coups, de parades et de reprises jusqu'au coup qui projette ; elles sont tirées au sort dans le répertoire des deux combattants. Une parade parfaite en ouvre parfois une courte, que le joueur gagne. Entrée les passe.
 - **Brother** sort les armes de son dos : fusil d'assaut et fusil à pompe, dans deux attaques imparables (la rafale, la chevrotine), dans les contres, les exécutions et les scènes.
+- **Red Kitsune** tire son second sabre : attaques à deux lames, empalements, déplacements éclair autour de l'ennemi. Deux attaques imparables de plus (la toile rouge, jusqu'à la garde), et une scène à elle, l'éclair : huit traversées, puis toutes les coupures s'ouvrent quand la lame rentre au fourreau.
+- **Rogue Cuman** a sa grenade dans les scènes et les mises à mort. Le joueur ne peut pas la lancer lui-même.
+- **Sang** : entre combattants, chaque coup qui porte fait une gerbe, des gouttes et des taches au sol et aux murs. Les statues n'en ont pas.
 - **Fin** : l'adversaire vient achever le joueur vaincu ; sa propre chute a aussi sa scène.
 - **Attitudes** : quatre gestes par combattant, faits en marchant. Ce ne sont pas des ouvertures : il pare et reprend aussitôt.
 
@@ -168,6 +172,14 @@ Chaque combattant a trois chutes, selon le coup reçu. Le reste du monde s'étei
 ## Cratères et secousses
 
 Les coups lourds creusent la pierre, au sol et sur les murs : héros, Champion, golems, colosses. Ceux du Cuman labourent le sol : grand trou, répliques autour, fentes et blocs projetés. Les marques restent jusqu'au changement de décor, ou jusqu'à ce que de nouvelles les remplacent. La caméra tremble selon la force du coup et sa distance ; la pause permet de régler ou de couper ces tremblements.
+
+## Enregistreur
+
+Le jeu se filme pendant qu'on joue, sans l'interface, et ne garde que les moments forts : scènes, exécutions, parades parfaites, attaques spéciales, chutes, terreur, géants. **V**, ou « Montage du combat » dans la pause, en fait une vidéo d'environ 45 secondes : coupes calées sur le tempo du thème, sons du combat, une seule musique, titre à la fin.
+
+- **Télécharger le mp4** est la seule façon de garder la vidéo. Rien n'est écrit ni envoyé : fermer la page efface tout.
+- **Autre montage** choisit d'autres plans.
+- 1080p ou 720p selon l'écran, 30 images par seconde. Il faut Chrome ou Edge ; « Filmer les meilleurs moments », dans la pause, coupe l'enregistreur. Il est coupé d'office en qualité légère, et s'arrête seul si le jeu ralentit.
 
 ## Décors de l'arène
 
@@ -208,6 +220,8 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/assaut.js` | L'attaque du joueur lancée depuis un mur |
 | `src/scenes.js` | Scènes à deux des duels, mise à mort du joueur, chutes : distances, coups et caméra |
 | `src/partitions.js` | Poses et enchaînements des scènes : verrou, échange, mêlées |
+| `src/sang.js` | Gerbes, gouttes et taches des duels |
+| `src/enregistreur.js`, `src/lib/mp4-muxer.js` | Montage des meilleurs moments et écriture du mp4 (mp4-muxer 5.2.1, licence MIT) |
 | `src/defaites.js` | Les neuf chutes |
 | `src/crateres.js` | Cratères au sol et sur les murs |
 | `src/secousse.js` | Tremblements de la caméra |

@@ -1,6 +1,6 @@
 from kit import *
 from corps import *
-b=homme(.9,.3,ech=1.045,jambes=1.10,mains=1.13);J=b.J;hc=b.hc;K=1.17
+b=homme(.9,.3,ech=1.118,jambes=1.10,mains=1.13);J=b.J;hc=b.hc;K=1.17
 MO=A([0,0,0.])
 H=lambda P:np.asarray(P)*K+hc+A([0,.004,-.012])
 def head(VF,mat,c=1.,cr=38):b.add(H(np.asarray(VF[0])+MO),VF[1],mat,'head',c,cr)

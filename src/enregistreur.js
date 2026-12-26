@@ -1,0 +1,57 @@
+// L'enregistreur : il filme pendant qu'on joue, sans l'interface, et ne garde que les grands moments. À la demande il en fait un montage en mp4.
+// Tout reste en mémoire. Rien n'est écrit ni envoyé : fermer la page efface tout, seul le téléchargement conserve le film.
+import{journal,tampons}from'./sons.js';import{morceau}from'./musique.js';
+const IPS=30,CLE=15,GARDE=9,BUDGET=110,CIBLE=42;
+// tempo mesuré de chaque thème, et l'instant où il devient fort : les coupes tombent sur le temps
+const TEMPO={atash:[156,.312,69],'frater-ferrum':[138,.353,83],kolossos:[176,.277,99],'requiem-saxi':[72,.781,119],'sanguis-lapis':[76,.74,76],'shiroi-kaze':[168,.29,91]};
+const MAX={parade:3,special:4,mur:2,exec:4,melee:4,serie:1,coup:2,terreur:1,entree:1,geant:2};
+const octets=x=>!x?undefined:x instanceof ArrayBuffer?new Uint8Array(x.slice(0)):new Uint8Array(x.buffer,x.byteOffset,x.byteLength).slice();
+export class Enregistreur{
+ constructor(toile,J){this.toile=toile;this.J=J;this.pret=false;this.actif=true;this.M=[];this.C=[];this.S=[];this.n=0;this.der=-1;this.titre=['',''];this.passe=null;this.id=0;this.perdu=0;journal.f=e=>{if(!this.enc)return;e.t=J.temps;this.S.push(e);if(this.S.length>6000)this.S.splice(0,1500);return e}}
+ static get possible(){return typeof VideoEncoder!='undefined'&&typeof VideoFrame!='undefined'&&typeof OffscreenCanvas!='undefined'}
+ /** Choisit la taille et le codeur : H.264 si le navigateur sait l'écrire, matériel d'abord. */
+ async preparer(leger){if(!Enregistreur.possible)return false;const h=!leger&&this.toile.height>=1000?1080:720,w=h*16/9;if(this.enc&&this.H==h)return true;this.arreter();
+  const L=[];for(const c of['avc1.640028','avc1.4d0028','avc1.42e028','avc1.42001f','vp09.00.40.08','av01.0.08M.08'])for(const a of['prefer-hardware','no-preference'])L.push({codec:c,width:w,height:h,bitrate:h==1080?12e6:7e6,framerate:IPS,latencyMode:'realtime',hardwareAcceleration:a,...(c.startsWith('avc')?{avc:{format:'avc'}}:{})});
+  let ok=null;for(const c of L)try{if((await VideoEncoder.isConfigSupported(c)).supported){ok=c;break}}catch{}
+  if(!ok)return false;this.cfg=ok;this.W=w;this.H=h;this.meta=null;this.cv=new OffscreenCanvas(w,h);this.g=this.cv.getContext('2d',{alpha:false,desynchronized:true});
+  this.enc=new VideoEncoder({output:(c,m)=>{if(m?.decoderConfig)this.meta=this.meta||{decoderConfig:{...m.decoderConfig,description:octets(m.decoderConfig.description)}};const d=new Uint8Array(c.byteLength);c.copyTo(d);const e={t:c.timestamp/1e6,k:c.type=='key',d};(this.carte||this.C).push(e)},error:e=>{console.warn('Enregistreur arrêté',e.message);this.enc=null;this.pret=false}});
+  this.enc.configure(ok);this.n=0;this.pret=true;return true}
+ arreter(){try{this.enc?.close()}catch{}this.enc=null;this.pret=false;this.C=[];this.M=[];this.S=[];this.passe=null}
+ /** Une image du jeu, juste après le rendu. t : horloge du jeu. */
+ image(t){if(!this.pret||!this.actif||this.carte)return;if(t<this.der)this.der=t-1;if(t-this.der<1/IPS-.004)return;if(this.enc.encodeQueueSize>4){this.perdu++;return}this.der=t;const{width:a,height:b}=this.toile,r=16/9,sw=Math.min(a,b*r),sh=sw/r;this.g.drawImage(this.toile,(a-sw)/2,(b-sh)/2,sw,sh,0,0,this.W,this.H);this.signer();this.coder(t);if(!(this.n%30))this.ranger(t)}
+ coder(t){const f=new VideoFrame(this.cv,{timestamp:Math.round(t*1e6),alpha:'discard'});this.enc.encode(f,{keyFrame:this.n++%CLE==0});f.close()}
+ signer(){const g=this.g,k=this.H/1080;g.font=`800 ${30*k}px "Saira Condensed","Arial Narrow",sans-serif`;g.textAlign='right';g.textBaseline='alphabetic';g.fillStyle='rgba(0,0,0,.45)';g.fillText('RUINS WRATH',this.W-34*k,this.H-32*k);g.fillStyle='rgba(255,255,255,.82)';g.fillText('RUINS WRATH',this.W-36*k,this.H-34*k)}
+ // ---------------------------------------------------------------- les moments
+ /** Un instant fort autour de maintenant. */
+ fort(type,s,avant=.6,apres=1){const t=this.J.temps;if(!this.pret)return;const d=this.M.at(-1);if(d&&d.type==type&&d.b>t-.3&&!d.ouvert){d.b=Math.max(d.b,t+apres);d.s=Math.max(d.s,s)+.4;return}this.M.push({type,s,a:t-avant,b:t+apres,id:++this.id})}
+ ouvrir(type,s,avant=.4){if(!this.pret)return null;const m={type,s,a:this.J.temps-avant,b:1e9,ouvert:true,id:++this.id};this.M.push(m);return m}
+ clore(m,apres=.3,max=6){if(!m||!m.ouvert)return;m.ouvert=false;m.b=Math.min(this.J.temps+apres,m.a+max)}
+ /** Oublie ce qui n'appartient à aucun moment ; au-delà du budget, les plus faibles partent d'abord. */
+ ranger(t){let tot=0;for(const m of this.M)tot+=Math.min(m.b,t)-m.a;while(tot>BUDGET){const L=this.M.filter(m=>!m.ouvert);if(!L.length)break;const f=L.reduce((a,b)=>b.s<a.s?b:a);tot-=f.b-f.a;this.M.splice(this.M.indexOf(f),1)}
+  const M=this.M;this.C=this.C.filter(c=>c.t>t-GARDE||M.some(m=>c.t>=m.a-CLE/IPS-.1&&c.t<=m.b+.7))}
+ /** Un nouveau combat commence. Le précédent reste montable tant que celui-ci n'a rien donné. */
+ nouveau(a,b){if(this.M.some(m=>m.s>=5)&&this.M.length>2)this.passe={M:this.M,C:this.C,S:this.S,titre:this.titre};this.M=[];this.C=[];this.S=[];this.titre=[a,b];this.der=-1}
+ get source(){const ok=x=>x&&x.M.filter(m=>m.s>=3).length>=2;return ok(this)&&(this.M.some(m=>m.s>=6)||!this.passe)?this:ok(this.passe)?this.passe:ok(this)?this:null}
+ // ---------------------------------------------------------------- le montage
+ choisir(o,varier=0){const t=this.J.temps,vu={},U=[];let tot=0;const L=o.M.map(m=>({...m,b:Math.min(m.b,t)})).filter(m=>m.b-m.a>.5).map(m=>({...m,v:m.s+(varier?(Math.random()-.5)*5:0)})).sort((a,b)=>b.v-a.v);
+  for(const m of L){if((vu[m.type]||0)>=(MAX[m.type]??3)||m.s<4.2&&tot>14)continue;/* deux moments qui se touchent se partagent le temps ; le plus fort garde le sien */for(const q of U)if(m.a<q.b&&m.b>q.a){if(m.b>q.b)m.a=Math.max(m.a,q.b+.03);else if(m.a<q.a)m.b=Math.min(m.b,q.a-.03);else m.b=m.a}if(m.b-m.a<.9)continue;const d=Math.min(m.b-m.a,m.type=='entree'?3:5.8);if(tot+d>CIBLE+3)continue;U.push(m);tot+=d;vu[m.type]=(vu[m.type]||0)+1;if(tot>CIBLE)break}
+  return U.sort((a,b)=>a.a-b.a)}
+ async monter({varier=0,progres=()=>{}}={}){const o=this.source;if(!o||!this.enc)throw new Error('rien');progres(.05);if(!this.carte)await this.enc.flush();this.n=0;const nom=morceau(),[bpm,ph,t0]=TEMPO[nom]||TEMPO['sanguis-lapis'],pas=60/bpm*(bpm>120?2:1),U=this.choisir(o,varier),F=[],SC=[];let T=0;
+  for(const m of U){const C=o.C.filter(c=>c.t>=m.a-CLE/IPS-.02&&c.t<=m.b+.6);let i=C.findIndex(c=>c.k);if(i<0)continue;for(let j=i;j<C.length;j++)if(C[j].k&&C[j].t<=m.a+.02)i=j;const a=C[i].t,plein=Math.min(m.type=='entree'?3:6,m.b-a),d=Math.max(1,Math.round(plein/pas))*pas;let f=0,der=a;for(let j=i;j<C.length&&C[j].t<a+d-.005;j++){/* une coupe dans l'enregistrement : le plan s'arrête là */if(C[j].t-der>.5)break;der=C[j].t;F.push({d:C[j].d,k:C[j].k,t:T+C[j].t-a});f++}if(!f)continue;const l=Math.min(d,der-a+1/IPS);SC.push({a,l,T});T+=l;}
+  if(!F.length)throw new Error('rien');progres(.15);
+  // la carte de fin, codée par la même main pour que tout tienne dans une seule piste
+  const FIN=2.6,Tf=T;this.carte=[];try{const N=Math.round(FIN*IPS);for(let i=0;i<N;i++){this.finir(i/IPS,o.titre);this.coder(1e4+i/IPS);if(this.enc.encodeQueueSize>8)await new Promise(r=>setTimeout(r,4))}await this.enc.flush();for(const c of this.carte)F.push({d:c.d,k:c.k,t:Tf+c.t-1e4})}finally{this.carte=null;this.n=0}
+  T=Tf+FIN;progres(.35);const son=await this.sonoriser(o,SC,Tf,T,nom,ph,t0,pas);progres(.6);
+  const{Muxer,ArrayBufferTarget}=await import('./lib/mp4-muxer.js');let ac=null;if(son&&typeof AudioEncoder!='undefined')for(const c of[{codec:'mp4a.40.2',n:'aac'},{codec:'opus',n:'opus'}])try{const g={codec:c.codec,sampleRate:48000,numberOfChannels:2,bitrate:192000};if((await AudioEncoder.isConfigSupported(g)).supported){ac={g,n:c.n};break}}catch{}
+  const cod=this.cfg.codec.startsWith('avc')?'avc':this.cfg.codec.startsWith('vp09')?'vp9':'av1',mx=new Muxer({target:new ArrayBufferTarget(),video:{codec:cod,width:this.W,height:this.H,frameRate:IPS},...(ac?{audio:{codec:ac.n,numberOfChannels:2,sampleRate:48000}}:{}),fastStart:'in-memory'});
+  F.forEach((c,i)=>{const s=F[i+1]?.t??T;mx.addVideoChunkRaw(c.d,c.k?'key':'delta',Math.round(c.t*1e6),Math.max(1,Math.round((s-c.t)*1e6)),this.meta)});
+  if(ac){let er=null;const e=new AudioEncoder({output:(c,m)=>mx.addAudioChunk(c,m),error:x=>er=x});e.configure(ac.g);const n=son.length,L=son.getChannelData(0),R=son.getChannelData(1),B=4800;for(let i=0;i<n;i+=B){const k=Math.min(B,n-i),d=new Float32Array(k*2);d.set(L.subarray(i,i+k),0);d.set(R.subarray(i,i+k),k);const a=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:k,numberOfChannels:2,timestamp:Math.round(i/48000*1e6),data:d});e.encode(a);a.close();if(e.encodeQueueSize>30)await new Promise(r=>setTimeout(r,2))}await e.flush();e.close();if(er)throw er}
+  mx.finalize();progres(1);const blob=new Blob([mx.target.buffer],{type:'video/mp4'});return{blob,duree:T,plans:U.map(m=>m.type),w:this.W,h:this.H,codec:cod,son:ac?.n||null,titre:o.titre}}
+ /** La dernière image : le titre, sur un noir qui s'ouvre. */
+ finir(t,[a,b]){const g=this.g,W=this.W,H=this.H,k=H/1080,io=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};g.fillStyle='#07090c';g.fillRect(0,0,W,H);const s=1.22-.22*io(t/.16)+.012*t;g.save();g.translate(W/2,H*.46);g.scale(s,s);g.textAlign='center';g.textBaseline='middle';g.font=`800 ${250*k}px "Saira Condensed","Arial Narrow",sans-serif`;g.fillStyle='#d3131f';g.globalAlpha=io(t/.10);g.fillText('RUINS WRATH',0,0,W*.92);g.restore();if(a){g.textAlign='center';g.textBaseline='middle';g.globalAlpha=io((t-.35)/.3);g.fillStyle='#f1eee6';g.font=`600 ${50*k}px "Saira Condensed","Arial Narrow",sans-serif`;g.fillText(b?`${a} contre ${b}`:a,W/2,H*.66)}g.globalAlpha=1;const f=io((t-2.2)/.4);if(f>0){g.fillStyle=`rgba(0,0,0,${f})`;g.fillRect(0,0,W,H)}}
+ /** Rejoue hors ligne les sons entendus pendant chaque plan, sous une seule musique. */
+ async sonoriser(o,SC,Tf,T,nom,ph,t0,pas){const B=await tampons();const c=new OfflineAudioContext(2,Math.ceil(T*48000),48000),z=c.createDynamicsCompressor(),zg=c.createGain(),bs=c.createGain(),bm=c.createGain();z.threshold.value=-8;z.ratio.value=8;z.attack.value=.004;z.release.value=.16;zg.gain.value=.74;z.connect(zg).connect(c.destination);bs.gain.value=.85;bs.connect(z);bm.connect(z);
+  if(B)for(const s of SC)for(const e of o.S){const q=e.t-s.a;if(q<-.02||q>s.l-.03)continue;const b=B[e.b];if(!b)continue;const n=c.createBufferSource(),g=c.createGain();n.buffer=b;n.playbackRate.value=e.h;const t=s.T+Math.max(0,q);g.gain.setValueAtTime(e.v,t);/* rien ne déborde sur le plan suivant, sauf une courte traîne */const fin=Math.min(t+e.d/e.h,s.T+s.l+.25);if(t+e.d/e.h>fin){g.gain.setValueAtTime(e.v,Math.max(t,fin-.22));g.gain.linearRampToValueAtTime(0,fin)}n.connect(g).connect(bs);n.start(t,e.o,e.d);n.stop(fin+.02)}
+  try{const r=await fetch(new URL(`../musiques/${nom}.mp3`,import.meta.url));if(!r.ok)throw r.status;const b=await new OfflineAudioContext(2,1,48000).decodeAudioData(await r.arrayBuffer()),n=c.createBufferSource();n.buffer=b;n.loop=true;const debut=ph+Math.round((Math.max(0,Math.min(t0-Tf*.62,b.duration-T-1))-ph)/pas)*pas;bm.gain.setValueAtTime(0,0);bm.gain.linearRampToValueAtTime(.62,.25);bm.gain.setValueAtTime(.62,Math.max(.3,T-1.3));bm.gain.linearRampToValueAtTime(0,T-.05);n.connect(bm);n.start(0,Math.max(0,debut))}catch(e){console.warn('Montage sans musique',e)}
+  return c.startRendering()}
+}
