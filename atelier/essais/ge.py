@@ -10,9 +10,10 @@ def scene(g,nom,genre,n,golem,R,pas=.16,mx=30):
             R.append(vue(g,'fin '+str(s)));break
         R.append(vue(g,f'{nom} {r} {k*pas:.2f} {s[1]}'));E('s=>av(s)',pas);k+=1
     return r,k*pas,s
+PAS=float(__import__('os').environ.get('PAS','.30'))
 if __name__=='__main__':
     with sync_playwright() as p:
         nom=sys.argv[1];g=ouvrir(p,nom,480,320);g.add_style_tag(content='#hud{display:none}');R=[];tot=[]
         for q in sys.argv[2:]:
-            a=q.split(':');print(scene(g,nom,a[0],int(a[1]) if len(a)>1 else 0,len(a)>2,R))
+            a=q.split(':');print(scene(g,nom,a[0],int(a[1]) if len(a)>1 else 0,len(a)>2,R,PAS))
         print(g.err);planche(R,8,f'out/ge_{nom}_{sys.argv[2][0]}.jpg')

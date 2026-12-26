@@ -465,6 +465,21 @@ Le tour du donjon|Around the keep
 Attention à l’arbre|Timber
 Assieds-toi|Sit down
 Rends-moi ce bras|Give me a hand
+Trop près|Too close
+Tout seul|All by himself
+Descente de lit|Bedside rug
+En passant|Just passing
+Applaudissements|Applause
+Les honneurs|The honours
+Poing contre poing|Fist for fist
+Place assise|Seated
+Il y a quelqu’un ?|Anyone home?
+Sans détour|No detour
+Trois pas|Three steps
+Du front|Headfirst
+Genou à terre|On one knee
+Ressac|Undertow
+Mauvaise tête|Hard head
 Corrida|Bullfight
 Arrache-cœur|Heart ripper
 Coup d’éperon|Spur kick

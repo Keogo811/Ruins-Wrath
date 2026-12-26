@@ -17,7 +17,7 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 
 **Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et **Chapters** ouvre n'importe lequel des huit chapitres. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose vingt-huit vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire étant mené par l'ordinateur. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
 
-Le jeu en vidéo : [bande-annonce, première partie](video/vitrine-1.mp4), [seconde partie](video/vitrine-2.mp4), [un combat maîtrisé](video/maitrise-en.mp4).
+La bande-annonce est filmée dans le moteur du jeu, avec un extrait de partie, interface comprise. Le jeu en vidéo : [bande-annonce, première partie](video/vitrine-1.mp4), [seconde partie](video/vitrine-2.mp4), [un combat maîtrisé](video/maitrise-en.mp4).
 
 ## Jouer en local
 
@@ -159,7 +159,9 @@ Vingt-deux exploits, dont un sur le jardinage. Ils ouvrent cinq jeux de couleurs
 - Élan vers un géant : appui sur sa jambe, coups à hauteur du ventre, salto arrière.
 - Parade ou contre : son bras planté au sol devient un chemin jusqu'à son visage, puis jusqu'à ses épaules.
 - Sur ses épaules : quatre séries de coups à la suite. Les deux clics avec un cran de fureur ouvrent son dos de haut en bas.
-- À genoux : sept exécutions par combattant, tirées sans répétition, avec leurs propres plans de caméra. Le décor y participe : pilier arraché, bras retourné contre son géant, tête enfoncée dans le sol.
+- À genoux : dix exécutions par combattant, tirées sans répétition, avec leurs propres plans de caméra. Le décor y participe : pilier arraché, bras retourné contre son géant, tête enfoncée dans le sol.
+- Les trois dernières font travailler le géant lui-même : il attrape Brother et le regrette, il applaudit Kitsune, qui n'est plus entre ses mains, il cogne du poing contre celui du Cuman.
+- Trois contres par le bras et trois assauts sur les épaules par combattant.
 
 ## Projectiles
 
@@ -340,6 +342,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `outils/en-ligne.sh` | Met la version actuelle en ligne |
 | `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
+| `atelier/geants/` | Les modèles des géants proposés |
 | `atelier/foule/` | Cuisson et allègement des poses de la foule |
 | `atelier/essais/` | Essais automatiques et mesure des contacts (Playwright), à lancer depuis un dossier qui contient le jeu sous `jeu/` |
 | `atelier/musique/` | Partitions et orchestre qui génèrent les musiques ; `couches.py` pour le thème de l'ouverture |
@@ -423,6 +426,17 @@ Trois chapitres de plus, un boss qui n'est qu'une paire de mains, une difficult�
 
 <img src="docs/evolution/47-accueil-anime.jpg" alt="L'accueil animé" width="48%"> <img src="docs/evolution/48-accueil-arene.jpg" alt="Le tableau de l'arène" width="48%">
 <img src="docs/evolution/49-chapitres.jpg" alt="Le choix du chapitre" width="98%">
+
+### 26 décembre, la nuit : plus grand qu'un géant
+
+Cinq propositions pour deux géants bien plus hauts que les autres. Aucune n'est encore dans le jeu.
+
+<img src="docs/evolution/50-prop-victoire.jpg" alt="La Victoire" width="32%"> <img src="docs/evolution/51-prop-voilee.jpg" alt="La Voilée" width="32%"> <img src="docs/evolution/52-prop-temple.jpg" alt="Le Temple" width="32%">
+<img src="docs/evolution/53-prop-taureau.jpg" alt="Le Taureau d'airain" width="48%"> <img src="docs/evolution/54-prop-saturne.jpg" alt="Saturne" width="48%">
+
+Neuf exécutions de plus sur les géants, et une nouvelle bande-annonce.
+
+<img src="docs/evolution/55-bande-annonce.jpg" alt="La nouvelle bande-annonce en six images" width="98%">
 
 ## Auteurs
 
