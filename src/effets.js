@@ -5,11 +5,11 @@ export const TON={brother:['#f2f2f2','#c0181c'],kitsune:['#ffffff','#e01e2c'],cu
 export function effets(s,cam,m){
  const fx=new T.Group();s.add(fx);const mb=(c,o={})=>new T.MeshBasicMaterial({color:HD(c),side:T.DoubleSide,transparent:true,depthWrite:false,...o});
  const etoile=(n,a,b)=>{const p=[];for(let i=0;i<n*2;i++){const t=i/(n*2)*Math.PI*2,q=i%2?b*al(.7,1.3):a*al(.55,1.15);p.push(new T.Vector2(Math.cos(t)*q,Math.sin(t)*q))}return new T.ShapeGeometry(new T.Shape(p))};
- const EC=Array.from({length:12},()=>{const g=new T.Group();g.add(new T.Mesh(etoile(9,1,.22),mb('#fff')),new T.Mesh(etoile(8,.62,.16),mb('#fff')));g.children[1].position.z=.01;g.visible=false;g.t=9;fx.add(g);return g});let ie=0;
+ const EC=Array.from({length:12},()=>{const g=new T.Group();g.add(new T.Mesh(etoile(9,1,.22),mb('#fff')),new T.Mesh(etoile(8,.62,.16),mb('#fff')));g.children[1].position.z=.01;for(const c of g.children)c.userData.repere='face';g.visible=false;g.t=9;fx.add(g);return g});let ie=0;
  const ON=Array.from({length:5},()=>{const o=new T.Mesh(new T.RingGeometry(.93,1,56),mb('#fff'));o.rotation.x=-Math.PI/2;o.visible=false;o.t=9;fx.add(o);return o});let io=0;
  const TI=Array.from({length:8},()=>{const o=new T.Mesh(new T.BoxGeometry(.016,.016,1),mb('#fff'));o.visible=false;o.t=9;fx.add(o);return o});let it=0;
- const pg=new T.CircleGeometry(1,9),PO=Array.from({length:60},()=>{const m=new T.Mesh(pg,mb('#cdbfb1'));m.visible=false;m.t=9;m.v=V();fx.add(m);return m});let ip=0;
- const TR=Array.from({length:3},()=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),mb('#fff'));m.visible=false;m.t=9;fx.add(m);return m});let itr=0;
+ const pg=new T.CircleGeometry(1,9),PO=Array.from({length:60},()=>{const m=new T.Mesh(pg,mb('#cdbfb1'));m.userData.repere='face';m.visible=false;m.t=9;m.v=V();fx.add(m);return m});let ip=0;
+ const TR=Array.from({length:3},()=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),mb('#fff'));m.userData.repere='face';m.visible=false;m.t=9;fx.add(m);return m});let itr=0;
  const gm=new T.DataTexture(new Uint8Array([120,120,190,255]),4,1,T.RedFormat);gm.needsUpdate=true;
  const NE=620,ecl=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshToonMaterial({color:'#8d8778',gradientMap:gm}),NE),EP=Array.from({length:NE},()=>({p:V(),v:V(),r:V(),a:V(),s:0,vie:0}));ecl.frustumCulled=false;ecl.castShadow=true;s.add(ecl);let ii=0;const ob=new T.Object3D();ob.scale.setScalar(0);ob.updateMatrix();EP.forEach((_,i)=>ecl.setMatrixAt(i,ob.matrix));
  const vv=V();
@@ -32,7 +32,7 @@ export function effets(s,cam,m){
   const g=new T.BufferGeometry();for(const[k,v]of[['position',P],['ce',C],['al',R],['ba',B]])g.setAttribute(k,new T.Float32BufferAttribute(v,3));g.setAttribute('ex',new T.Float32BufferAttribute(E,1));
   const o=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:{t:{value:0},tm:m?m.U.tm:{value:null},res:m?m.U.res:{value:new T.Vector2(1,1)}},vertexShader:`attribute vec3 ce,al,ba;attribute float ex;uniform float t;varying vec3 b;varying vec2 s;varying float k,x;void main(){b=ba;x=ex;s=al.xy;k=max(0.,t-.09);float n=smoothstep(0.,.035,t),q=max(0.,1.-k*2.6);vec3 p=ce+(position-ce)*q+ce*k*vec3(1.6,1.6,0.)+al*k*vec3(.5,.5,2.2);p.z+=al.z*.05;p*=n;vec4 w=modelMatrix*vec4(p,1.);w.y-=k*k*3.2;gl_Position=projectionMatrix*viewMatrix*w;}`,
    fragmentShader:`uniform sampler2D tm;uniform vec2 res;uniform float t;varying vec3 b;varying vec2 s;varying float k,x;void main(){vec2 u=gl_FragCoord.xy/res;u=(u-.5)*(1.-.10*abs(s.x))+.5+s*.055;vec4 c=texture2D(tm,clamp(u,.01,.99));vec3 r=mix(vec3(.10,.03,.04),c.rgb,step(.5,c.a));r=min(r,vec3(1.));float g=dot(r,vec3(.3,.59,.11));r=mix(r,vec3(g)*vec3(1.05,.78,.76),.30)*(.90+.16*s.y);
-    float e=x>.5?min(b.x,b.y):min(b.x,min(b.y,b.z)),w=fwidth(e);if(e<w*.8)r=vec3(7.,.6,.45);else if(e<w*(1.7+.8*s.x))r=vec3(.004);gl_FragColor=vec4(r,1.);}`}));o.visible=false;o.t=9;o.frustumCulled=false;fx.add(o);return o});let ibr=0;
+    float e=x>.5?min(b.x,b.y):min(b.x,min(b.y,b.z)),w=fwidth(e);if(e<w*.8)r=vec3(7.,.6,.45);else if(e<w*(1.7+.8*s.x))r=vec3(.004);gl_FragColor=vec4(r,1.);}`}));o.userData.repere='face';o.visible=false;o.t=9;o.frustumCulled=false;fx.add(o);return o});let ibr=0;
  const r={groupe:fx,matieres:new Map(),
   /** Une brisure dans l'air, en p, de rayon g. */
   briserAir(p,g=.8){const o=BR[ibr++%BR.length];o.t=0;o.visible=true;o.material.uniforms.t.value=0;o.position.copy(p).addScaledVector(vv.copy(cam.position).sub(p).normalize(),.22);o.quaternion.copy(cam.quaternion);o.rotateY(al(-.5,.5));o.rotateX(al(-.4,.4));o.rotateZ(al(0,6.28));o.scale.setScalar(g*.52)},

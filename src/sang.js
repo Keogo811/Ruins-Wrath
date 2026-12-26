@@ -1,29 +1,53 @@
-// Le sang des duels : une gerbe plate et pointue au moment du choc, des gouttes étirées qui retombent, et ce qu'elles laissent sur le sol et les murs.
+// Le sang des duels. La gerbe est du liquide simulé d'avance (atelier/sang) : des filets qui s'étirent, se pincent et se brisent en fines gouttes.
+// Autour, de vraies gouttelettes en trois dimensions, et sur le sol et les murs les éclaboussures orientées qu'elles y laissent.
 // Les statues n'en ont pas ; ces effets ne servent qu'entre combattants.
 import * as T from 'three';
-const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),al=(a,b)=>a+(b-a)*Math.random(),HAUT=V(0,1,0),Z=V(0,0,1);
+const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),al=(a,b)=>a+(b-a)*Math.random(),HAUT=V(0,1,0),X=V(1,0,0),Z=V(0,0,1);
+/** Des carrés dessinés en un lot, chacun avec sa case de la planche : q = (case, case suivante, mélange, opacité). */
+function carres(url,cols,rangs,n,geo,o={}){const t=new T.TextureLoader().load(new URL(url,import.meta.url).href);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
+ const m=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide,color:new T.Color(1.45,1.2,1.2),...o});
+ m.onBeforeCompile=s=>{s.vertexShader='attribute vec4 q;varying vec4 vq;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvq=q;');
+  s.fragmentShader='varying vec4 vq;\nvec2 ca(float c,vec2 u){return vec2((mod(c+.5,'+cols+'.)-.5+u.x)/'+cols+'.,1.-(floor((c+.5)/'+cols+'.)+1.-u.y)/'+rangs+'.);}\n'+s.fragmentShader.replace('#include <map_fragment>','vec2 u=clamp(vMapUv,.006,.994);vec4 A=texture2D(map,ca(vq.x,u)),B=texture2D(map,ca(vq.y,u));float al=mix(A.a,B.a,vq.z);vec3 co=mix(A.rgb*A.a,B.rgb*B.a,vq.z)/max(al,.004);diffuseColor=vec4(diffuse*co,min(1.,al*1.9)*vq.w);if(diffuseColor.a<.02)discard;')};
+ m.customProgramCacheKey=()=>'carres'+cols+rangs;const i=new T.InstancedMesh(geo,m,n),q=new T.InstancedBufferAttribute(new Float32Array(n*4),4);q.setUsage(T.DynamicDrawUsage);geo.setAttribute('q',q);i.frustumCulled=false;i.q_=q;return i}
 export function sang(J,fx,cam){
- const ng=150,nt=90,M=new T.Matrix4(),Q=new T.Quaternion(),S=V(),u=V(),w=V(),mat=(c,o={})=>new T.MeshBasicMaterial({color:c,side:T.DoubleSide,...o}),nul=(o,n)=>{M.makeScale(0,0,0);for(let i=0;i<n;i++)o.setMatrixAt(i,M);o.frustumCulled=false;fx.add(o);return o},R1='#a50d18',R2='#5e070e';
- // gouttes : des larmes orientées par leur vitesse
- const gg=(()=>{const g=new T.SphereGeometry(1,6,5),p=g.attributes.position;for(let i=0;i<p.count;i++){const z=p.getZ(i);if(z<0){const k=1+z*.75;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k,z*1.9)}}return g})();
- const go=nul(new T.InstancedMesh(gg,mat('#ffffff'),ng),ng),G=Array.from({length:ng},()=>({p:V(),v:V(),e:.02,t:9,sol:0,o:0})),c=new T.Color();for(let i=0;i<ng;i++)go.setColorAt(i,c.set(R1));let ig=0;
- // taches : une étoile molle, avec ses éclats détachés
- const gt=(()=>{const P=[],n=26,r=[];for(let i=0;i<n;i++)r.push(i%3==0?al(.75,1.15):al(.40,.62));for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283,x=r[i],y=r[(i+1)%n];P.push(0,0,0,Math.cos(b)*y,0,Math.sin(b)*y,Math.cos(a)*x,0,Math.sin(a)*x)}for(let k=0;k<7;k++){const a=al(0,6.28),d=al(1.1,1.7),e=al(.05,.14),X=Math.cos(a)*d,Y=Math.sin(a)*d;for(let i=0;i<6;i++){const p=i*1.047,q=p+1.047;P.push(X,0,Y,X+Math.cos(q)*e,0,Y+Math.sin(q)*e,X+Math.cos(p)*e,0,Y+Math.sin(p)*e)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));return g})();
- const ta=nul(new T.InstancedMesh(gt,mat('#ffffff',{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),nt),nt),A=Array.from({length:nt},()=>({t:99,p:V(),q:new T.Quaternion(),g:0,w:null}));for(let i=0;i<nt;i++)ta.setColorAt(i,c.set(R2));let it=0;
- // la gerbe : un éventail de crocs, tourné vers la caméra
- const GE=Array.from({length:7},()=>{const P=[],n=9,dents=(k,e0)=>{for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*al(1.15,1.45),l=al(.55,1.15)*(1-.35*Math.abs(i/(n-1)-.5)*2)*k,e=al(.045,.085)*e0,cx=Math.cos(a),sy=Math.sin(a),co=al(-.10,.10);P.push(cx*.05-sy*e,sy*.05+cx*e,0,cx*.05+sy*e,sy*.05-cx*e,0,cx*l*.6-sy*(e*.8+co),sy*l*.6+cx*(e*.8+co),0,cx*l*.6-sy*(e*.8+co),sy*l*.6+cx*(e*.8+co),0,cx*.05+sy*e,sy*.05-cx*e,0,cx*l*.6+sy*(e*.5-co),sy*l*.6-cx*(e*.5-co),0,cx*l*.6-sy*(e*.8+co),sy*l*.6+cx*(e*.8+co),0,cx*l*.6+sy*(e*.5-co),sy*l*.6-cx*(e*.5-co),0,cx*l-sy*co*1.6,sy*l+cx*co*1.6,0);
-   const d=l*al(1.08,1.3),r=al(.012,.035),X=cx*d,Y=sy*d;P.push(X-r,Y-r,0,X+r*1.8,Y,0,X-r,Y+r,0)}};dents(1,1);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));const o=new T.Group(),a=new T.Mesh(g,mat(R1)),b=new T.Mesh(g,mat(R2));b.scale.set(.74,.60,1);b.position.z=.012;o.add(a,b);o.visible=false;o.t=9;fx.add(o);return o});let ie=0;
- const JE=[]; // jets qui durent
- const tacher=(p,n,g,m=null)=>{const i=it++%nt,o=A[i];o.t=0;o.g=g;o.w=m;o.p.copy(p).addScaledVector(n,.018+.0003*i);o.q.setFromUnitVectors(HAUT,n).multiply(Q.setFromAxisAngle(HAUT,al(0,6.283)));o.k=al(.55,1);ta.setColorAt(i,c.set(Math.random()<.5?R2:'#740a13'));ta.instanceColor.needsUpdate=true};
- const gouttes=(p,d,n,g)=>{for(let k=0;k<n;k++){const i=ig++%ng,q=G[i];q.p.copy(p).add(u.set(al(-.07,.07),al(-.07,.07),al(-.07,.07)));q.v.copy(d).multiplyScalar(al(1.6,7.5)*(.6+.4*g)).add(u.set(al(-1.5,1.5),al(-.4,2.4),al(-1.5,1.5)));q.e=al(.010,.030)*(.8+.4*g)*(Math.random()<.12?1.8:1);q.t=0;q.o=1;go.setColorAt(i,c.set(Math.random()<.7?R1:R2))}go.instanceColor.needsUpdate=true};
+ const ng=520,nt=110,ns=22,M=new T.Matrix4(),Q=new T.Quaternion(),S=V(),u=V(),w=V(),c=new T.Color(),TONS=['#b80e1a','#cf1420','#950a14'],
+  nul=(o,n)=>{M.makeScale(0,0,0);for(let i=0;i<n;i++)o.setMatrixAt(i,M);o.frustumCulled=false;o.instanceMatrix.needsUpdate=true;return o};
+ // gouttelettes : quelques millimètres, étirées par leur vitesse
+ const gg=new T.SphereGeometry(1,5,4),go=nul(new T.InstancedMesh(gg,new T.MeshBasicMaterial({color:'#ffffff',transparent:true,depthWrite:false}),ng),ng),G=Array.from({length:ng},()=>({p:V(),v:V(),e:.004,t:9,o:0}));for(let i=0;i<ng;i++)go.setColorAt(i,c.set(TONS[i%3]));let ig=0,vives=0;
+ // gerbes : origine à 12 % du bord gauche de la case
+ const ge=nul(carres('../modeles/gerbe.webp',12,4,ns,new T.PlaneGeometry(1,1).translate(.38,0,0)),ns),E=Array.from({length:ns},()=>({t:9,p:V(),d:V()}));let ie=0;ge.renderOrder=6;ge.userData.repere='axe';ge.geometry.setAttribute('dv',new T.InstancedBufferAttribute(new Float32Array(ns*4),4));
+ // éclaboussures au sol et aux murs : 0-3 projetées, 4-5 tombées, 6-7 flaques
+ const ta=nul(carres('../modeles/tache.webp',4,2,nt,new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,color:new T.Color(1.15,1,1)}),nt),A=Array.from({length:nt},()=>({t:99,p:V(),q:new T.Quaternion(),g:0,w:null}));let it=0;
+ fx.add(go,ge,ta);const JE=[],PL=[]; // jets qui durent, taches à venir
+ /** Une tache ; `d` : le sens de la projection, sinon elle est simplement tombée. */
+ const tacher=(p,n,g,m=null,d=null,k=null)=>{const i=it++%nt,o=A[i];o.t=0;o.w=m;o.p.copy(p).addScaledVector(n,.018+.00025*i);o.q.setFromUnitVectors(HAUT,n);
+  if(d){u.copy(d).addScaledVector(n,-d.dot(n));if(u.lengthSq()>.001){w.copy(X).applyQuaternion(o.q);u.normalize();const a=Math.atan2(V().crossVectors(w,u).dot(n),w.dot(u));o.q.premultiply(Q.setFromAxisAngle(n,a));o.p.addScaledVector(u,g*.30)}}else o.q.multiply(Q.setFromAxisAngle(HAUT,al(0,6.283)));
+  o.c=k??(d?Math.random()*4|0:4+Math.random()*2|0);o.g=g;o.k=o.c>5?1:al(.75,1)};
+ const sol=(x,z,y)=>J.monde?.sol(x,z,y)??0;
+ /** Une projection sur le sol, si la place est plate. */
+ const auSol=(x,z,y,g,d,k)=>{const h=sol(x,z,y);if(h<-1)return;const r=g*.4;for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r]])if(Math.abs(sol(x+a,z+b,y)-h)>.05){if(g>.3)auSol(x,z,y,g*.5,d,k);return}tacher(V(x,h,z),HAUT,g,null,d,k)};
+ const gouttes=(p,d,n,g,ec=1)=>{for(let k=0;k<n;k++){const i=ig++%ng,q=G[i];q.p.copy(p).add(u.set(al(-.05,.05),al(-.05,.05),al(-.05,.05)));const f=Math.random();q.v.copy(d).multiplyScalar((1.2+7.5*f*f)*(.55+.45*g)).add(u.set(al(-1.3,1.3)*ec,al(-.8,1.9)*ec,al(-1.3,1.3)*ec));q.e=.0026+.0036*Math.random()**2+(Math.random()<.04?.0022:0);q.t=0;q.o=1;go.setColorAt(i,c.set(TONS[Math.random()*3|0]))}go.instanceColor.needsUpdate=true;vives=2.5};
+ const gerbe=(p,d,g,v)=>{const e=E[ie++%ns];e.p.copy(p);e.d.copy(d);e.g=Math.min(g,1.55);e.v=v;e.t=0;e.f=Math.random()<.5?1:-1;e.dur=.30+.12*g};
  const S_={
-  /** p : la plaie ; d : où il part ; g : force. La gerbe dure un éclair, les gouttes retombent, le mur derrière garde la marque. */
-  gicler(p,d,g=1,o={}){const n=d.clone();if(n.lengthSq()<.01)n.set(0,1,0);n.normalize();if(!o.sec){const e=GE[ie++%GE.length];e.position.copy(p);e.t=0;e.g=(.55+.60*g)*al(.85,1.15);e.d=n.clone();e.f=Math.random()<.5?1:-1;e.visible=true}
-   gouttes(p,n,Math.round(5+11*g),g);const mo=J.monde;if(g>.7&&mo){u.copy(n).setY(n.y*.3).normalize();const b=mo.barre(p,p.clone().addScaledVector(u,2.8));if(b&&!b.col){const m=mo.mur(b.p.clone().addScaledVector(u,-.25),.8);if(m)for(let k=0;k<4+3*g;k++){const s=V(-m.n.z,0,m.n.x),q=b.p.clone().addScaledVector(s,al(-.5,.5)*g).add(V(0,al(-.4,.5)*g,0));tacher(q,m.n,al(.05,.20)*(k?1:1.7),m.o)}}}},
+  /** p : la plaie ; d : où il part ; g : force. */
+  gicler(p,d,g=1,o={}){const n=d.clone();if(n.lengthSq()<.01)n.set(0,1,0);n.normalize();
+   if(!o.sec){const v=o.pointe?2:Math.random()*2|0;gerbe(p,n,(.95+.75*g)*al(.9,1.1),v);if(g>.55)gerbe(p,V(n.x+al(-.35,.35),n.y+al(-.15,.45),n.z+al(-.35,.35)).normalize(),(.75+.60*g)*al(.85,1.1),Math.random()<.5?1:0);if(g>1.15)gerbe(p,V(n.x*.4,n.y+.5,n.z*.4).normalize(),.85+.50*g,3)}
+   gouttes(p,n,Math.round((o.sec?6:26)+34*g),g);const mo=J.monde;if(!mo||o.sec)return;
+   // ce qui part retombe un peu plus loin, dans le même sens
+   for(let k=0;k<(g>.9?2:1);k++)PL.push({t:.20+.10*k,f:()=>{const l=al(.25,.75)*(.6+.7*g)+k*.35;auSol(p.x+n.x*l+al(-.15,.15),p.z+n.z*l+al(-.15,.15),p.y+.1,al(.75,1.15)*(.65+.55*g),n)}});
+   if(g>.6){u.copy(n).setY(n.y*.3).normalize();const D=u.clone(),b=mo.barre(p,p.clone().addScaledVector(D,2.6));if(b&&!b.col){const m=mo.mur(b.p.clone().addScaledVector(D,-.25),.8);if(m){const q=b.p.clone();PL.push({t:.09,f:()=>{tacher(q,m.n,al(.7,1.1)*(.6+.4*g),m.o,V(D.x,D.y+al(-.5,.6),D.z));tacher(q.clone().add(V(0,al(-.2,.2),0)),m.n,al(.6,.9)*g,m.o)}})}}}},
   /** Un jet qui suit la plaie pendant d secondes. */
-  jet(f,d,dir,g=1){if(JE.length<5)JE.push({f,t:0,d,dir,g,n:0})},tacher,
-  vider(){for(const q of G)q.o=0;for(const o of A)o.t=99;JE.length=0;for(const e of GE)e.visible=false;nul(go,ng);nul(ta,nt)},
-  maj(dt){for(let i=JE.length;i--;){const j=JE[i];j.t+=dt;j.n+=dt*70*j.g*(1-j.t/j.d);while(j.n>1){j.n--;gouttes(j.f(),j.dir(),1,j.g*(1-.5*j.t/j.d))}if(j.t>=j.d)JE.splice(i,1)}
-   for(let i=0;i<ng;i++){const q=G[i];if(!q.o)continue;q.t+=dt;q.v.y-=15*dt;q.p.addScaledVector(q.v,dt);const so=q.v.y<0?J.monde?.sol(q.p.x,q.p.z,q.p.y+.25)??0:-9;if(q.p.y<=so+.01||q.t>2.2){if(q.t<=2.2&&so>-1&&(q.e>.017||Math.random()<.35))tacher(w.set(q.p.x,so,q.p.z),HAUT,q.e*al(2.6,5.2));q.o=0;M.makeScale(0,0,0);go.setMatrixAt(i,M);continue}const v=q.v.length(),e=q.e;u.copy(q.v).normalize();M.compose(q.p,Q.setFromUnitVectors(Z,u),S.set(e*.8,e*.8,e*(1+Math.min(3.2,v*.42))));go.setMatrixAt(i,M)}go.instanceMatrix.needsUpdate=true;
-   for(let i=0;i<nt;i++){const o=A[i];if(o.t>20)continue;o.t+=dt;const v=o.t<20&&!(o.w&&(o.w.h<0||o.w.pv<=0||(o.w.vis??1)<.9)),k=o.g*Math.min(1,.35+o.t/.09)*Math.min(1,(20-o.t)/2);M.compose(o.p,o.q,v&&k>0?S.set(k,1,k*o.k):S.setScalar(0));ta.setMatrixAt(i,M)}ta.instanceMatrix.needsUpdate=true;
-   for(const e of GE){if(!e.visible)continue;e.t+=dt;const k=e.t/.20;if(k>=1){e.visible=false;continue}const f=V().subVectors(cam.position,e.position).normalize(),x=e.d.clone().addScaledVector(f,-e.d.dot(f));if(x.lengthSq()<.05)x.set(0,1,0).addScaledVector(f,-f.y);x.normalize();const y=V().crossVectors(f,x);M.makeBasis(x,y,f);e.quaternion.setFromRotationMatrix(M);const a=e.g*(k<.25?.35+.65*k/.25:1+.12*k),b=e.g*(k<.25?1:1-(k-.25)/.75);e.scale.set(a,b*e.f,1)}}};return S_}
+  jet(f,d,dir,g=1){if(JE.length<5)JE.push({f,t:0,d,dir,g,n:0,b:0,s:0})},
+  tacher(p,n,g,m){tacher(p,n,Math.max(.12,g*2.2),m)},
+  /** La flaque qui s'étend sous un corps. */
+  mare(p,g=.9){const h=sol(p.x,p.z,p.y+.3);if(h>-1){tacher(V(p.x,h,p.z),HAUT,g,null,null,6+Math.random()*2|0);A[(it-1)%nt].lent=1}},
+  vider(){for(const q of G)q.o=0;for(const o of A)o.t=99;for(const e of E)e.t=9;JE.length=PL.length=0;nul(go,ng);nul(ta,nt);nul(ge,ns)},
+  maj(dt){for(let i=PL.length;i--;)if((PL[i].t-=dt)<0){const f=PL[i].f;PL.splice(i,1);f()}
+   for(let i=JE.length;i--;){const j=JE[i],k=1-j.t/j.d,pu=.55+.45*Math.sin(j.t*17)**2;j.t+=dt;j.n+=dt*190*j.g*k*pu;const m=Math.min(14,j.n|0);if(m>0){j.n-=m;gouttes(j.f(),j.dir(),m,j.g*(1-.5*(1-k)),.55)}
+     if((j.b-=dt)<0&&k>.15){j.b=al(.075,.12);gerbe(j.f(),j.dir().clone().normalize(),(.60+.55*j.g)*(.5+.5*k),2)}if((j.s-=dt)<0){j.s=.22;const p=j.f(),d=j.dir();PL.push({t:.3,f:()=>auSol(p.x+d.x*.5+al(-.3,.3),p.z+d.z*.5+al(-.3,.3),p.y+.1,al(.35,.7),Math.random()<.6?d:null)})}if(j.t>=j.d)JE.splice(i,1)}
+   if(vives>0){vives-=dt;for(let i=0;i<ng;i++){const q=G[i];if(!q.o)continue;q.t+=dt;/* l'air freine d'abord les plus fines */const fr=Math.exp(-dt*(.010/q.e));q.v.multiplyScalar(fr);q.v.y-=12*dt;q.p.addScaledVector(q.v,dt);const so=q.v.y<0?sol(q.p.x,q.p.z,q.p.y+.25):-9;if(q.p.y<=so+.01||q.t>1.8){if(q.t<=1.8&&so>-1&&Math.random()<.035)tacher(w.set(q.p.x,so,q.p.z),HAUT,al(.16,.34));q.o=0;M.makeScale(0,0,0);go.setMatrixAt(i,M);continue}const v=q.v.length(),e=q.e*Math.min(1,q.p.distanceTo(cam.position)/4);u.copy(q.v).normalize();M.compose(q.p,Q.setFromUnitVectors(Z,u),S.set(e,e,e*(1+Math.min(7,v*1.1))));go.setMatrixAt(i,M)}go.instanceMatrix.needsUpdate=true}
+   const qa=ta.q_,qe=ge.q_,dv=ge.geometry.attributes.dv;let bt=0;
+   for(let i=0;i<nt;i++){const o=A[i];if(o.t>24)continue;o.t+=dt;const v=o.t<24&&!(o.w&&(o.w.h<0||o.w.pv<=0||(o.w.vis??1)<.9)),k=o.lent?o.g*(1-.85*Math.exp(-o.t*1.1)):o.g*Math.min(1,.55+o.t/.06);if(o.t>=24)o.lent=0;M.compose(o.p,o.q,v?S.set(k,1,k*o.k):S.setScalar(0));ta.setMatrixAt(i,M);qa.setXYZW(i,o.c,o.c,0,.94*Math.min(1,(24-o.t)/3));bt=1}if(bt)ta.instanceMatrix.needsUpdate=qa.needsUpdate=true;
+   bt=0;for(let i=0;i<ns;i++){const e=E[i];if(e.t>2)continue;e.t+=dt;bt=1;const k=e.t/e.dur;if(k>=1){e.t=9;M.makeScale(0,0,0);ge.setMatrixAt(i,M);continue}
+     const f=V().subVectors(cam.position,e.p),l=f.length();f.divideScalar(l||1);const x=e.d.clone().addScaledVector(f,-e.d.dot(f)*.85);if(x.lengthSq()<.05)x.set(0,1,0).addScaledVector(f,-f.y);const lo=Math.min(1,.45+.55*x.length());x.normalize();const y=V().crossVectors(f,x).normalize(),z=V().crossVectors(x,y);/* la chute, dessinée vers le bas de la planche, doit rester vers le bas du monde */const s=y.y>=0?1:-1;M.makeBasis(x,y,z);Q.setFromRotationMatrix(M);M.compose(w.copy(e.p).addScaledVector(f,Math.min(.16,l*.1)),Q,S.set(e.g*lo,e.g*s,1));ge.setMatrixAt(i,M);dv.setXYZW(i,e.d.x,e.d.y,e.d.z,e.g);
+     const im=Math.min(10.999,(1-(1-k)**1.5)*11.4),b=im|0;qe.setXYZW(i,e.v*12+b,e.v*12+b+1,im-b,Math.min(1,(1-k)*5))}if(bt)ge.instanceMatrix.needsUpdate=qe.needsUpdate=dv.needsUpdate=true}};return S_}

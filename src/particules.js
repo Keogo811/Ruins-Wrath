@@ -12,7 +12,7 @@ export function particules(s,fx,cam){
  // encre : gouttes noires qui s'écrasent au sol et y restent un moment
  const NI=170,EN=Array.from({length:NI},()=>({p:V(),v:V(),t:9,d:1,e:1,sol:0,r:0})),en=inst(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:'#050507'}),NI);let ii=0;
  // fumée grise qui monte
- const NF=36,FU=Array.from({length:NF},()=>({p:V(),v:V(),t:9,d:1,g:1})),fu=inst(new T.CircleGeometry(1,10),new T.MeshBasicMaterial({color:'#8b9096',transparent:true,opacity:.42,depthWrite:false}),NF);let iu=0;
+ const NF=36,FU=Array.from({length:NF},()=>({p:V(),v:V(),t:9,d:1,g:1})),fu=inst(new T.CircleGeometry(1,10),new T.MeshBasicMaterial({color:'#8b9096',transparent:true,opacity:.42,depthWrite:false}),NF);fu.userData.repere='face';let iu=0;
  // voile d'une chute planée
  const NV=40,VO=Array.from({length:NV},()=>({p:V(),v:V(),a:V(),r:V(),t:9,d:1,e:1})),vo=inst(new T.CircleGeometry(1,4),new T.MeshBasicMaterial({color:'#ffffff',side:T.DoubleSide}),NV),TV={brother:new T.Color('#cfe0ea'),kitsune:new T.Color('#d3202e'),cuman:HD('#ff9a3a')};for(let i=0;i<NV;i++)vo.setColorAt(i,TV.brother);let iv=0;
  // douilles

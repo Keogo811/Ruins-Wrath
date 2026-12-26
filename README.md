@@ -131,13 +131,13 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Phalange | Un mur de boucliers qui avance en cadence. Chaque rang pique à son tour : il faut dévier toutes les volées pour ouvrir la ligne. Au-dessus d'elle les lances se dressent, au loin les javelots partent, et prise de flanc elle fait face d'un bloc. Brisée, elle fuit puis reforme les rangs |
 | Marée | Des centaines de petites ombres, et d'autres qui sortent au bord. Elles mordent par meutes de plusieurs côtés, s'agrippent à qui s'arrête (un élan les arrache) et se dressent en une vague qui ne se pare pas |
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
-| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute |
+| Champion | Le duel, vagues 10 et 20. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute. Entre deux vies, une scène parmi trois : le poids (passer sous l'épée et lui grimper dans le dos), le marchepied (courir sur la lame plantée), l'estoc |
 
 La phalange, la marée, la grappe et le champion n'apparaissent que dans l'arène.
 
 ## Civils (prototype)
 
-Vagues 1, 4, 5, 7, 9 et 18. Ils fuient, se cachent, se figent. Les statues les chassent et les changent en pierre. Quand la phalange est là, elle se place entre eux et le danger.
+Vagues 1, 4, 5, 7, 9 et 18. Ils fuient, se cachent, se figent. Les statues les chassent et les changent en pierre. Quand la phalange est là, elle se place entre eux et le danger. Ce sont alors les Gardiens, des hommes et non des statues : capes bleues, plumets blancs, boucliers clairs au soleil bleu.
 
 - **Brother** et **Rogue Cuman** peuvent les abattre : la fureur et la peur montent, mais ceux qui les gardent chargent.
 - **Red Kitsune** ne les blesse jamais. La phalange se bat alors à ses côtés.
@@ -161,7 +161,7 @@ Tous parent une partie des balles ; Red Kitsune et le Cuman en renvoient. Chaque
 - **Brother** sort les armes de son dos : fusil d'assaut et fusil à pompe, dans deux attaques imparables (la rafale, la chevrotine), dans les contres, les exécutions et les scènes.
 - **Red Kitsune** tire son second sabre : attaques à deux lames, empalements, déplacements éclair autour de l'ennemi. Deux attaques imparables de plus (la toile rouge, jusqu'à la garde), et une scène à elle, l'éclair : huit traversées, puis toutes les coupures s'ouvrent quand la lame rentre au fourreau.
 - **Rogue Cuman** a sa grenade dans les scènes et les mises à mort. Le joueur ne peut pas la lancer lui-même.
-- **Sang** : entre combattants, chaque coup qui porte fait une gerbe, des gouttes et des taches au sol et aux murs. Les statues n'en ont pas.
+- **Sang** : entre combattants, chaque coup qui porte fait jaillir des filets fins qui se brisent en gouttelettes, et laisse des éclaboussures orientées au sol et aux murs. Le liquide est simulé d'avance par `atelier/sang/`. Les statues n'en ont pas.
 - **Fin** : l'adversaire vient achever le joueur vaincu ; sa propre chute a aussi sa scène.
 - **Attitudes** : quatre gestes par combattant, faits en marchant. Ce ne sont pas des ouvertures : il pare et reprend aussitôt.
 
@@ -175,11 +175,12 @@ Les coups lourds creusent la pierre, au sol et sur les murs : héros, Champion, 
 
 ## Enregistreur
 
-Le jeu se filme pendant qu'on joue, sans l'interface, et ne garde que les moments forts : scènes, exécutions, parades parfaites, attaques spéciales, chutes, terreur, géants. **V**, ou « Montage du combat » dans la pause, en fait une vidéo d'environ 45 secondes : coupes calées sur le tempo du thème, sons du combat, une seule musique, titre à la fin.
+Pendant qu'on joue, le jeu garde l'état de la scène trente fois par seconde autour des moments forts : scènes, exécutions, parades parfaites, attaques spéciales, chutes, terreur, géants. **V**, ou « Montage du combat » dans la pause, les rejoue en 3D sous de nouvelles caméras et en fait une vidéo d'environ 45 secondes : dix-sept sortes de plans, choisis selon ce qu'on y voit, coupes sur le tempo du thème, ralenti sur le coup le plus fort, mise au point, sons du combat, une seule musique, titre à la fin.
 
+- **Afficher l'interface** refait le même montage avec les jauges, en plein cadre. Sans elle, l'image est en format large.
 - **Télécharger le mp4** est la seule façon de garder la vidéo. Rien n'est écrit ni envoyé : fermer la page efface tout.
-- **Autre montage** choisit d'autres plans.
-- 1080p ou 720p selon l'écran, 30 images par seconde. Il faut Chrome ou Edge ; « Filmer les meilleurs moments », dans la pause, coupe l'enregistreur. Il est coupé d'office en qualité légère, et s'arrête seul si le jeu ralentit.
+- **Autre montage** choisit d'autres moments et d'autres plans.
+- 1080p, ou 720p en qualité légère, 30 images par seconde. Il faut Chrome ou Edge ; « Filmer les meilleurs moments », dans la pause, coupe l'enregistreur. Il est coupé d'office en qualité légère, et s'arrête seul si le jeu ralentit.
 
 ## Décors de l'arène
 
@@ -208,6 +209,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/champion.js` | Le Champion : garde, enchaînements, vies |
 | `src/gestes.js` | Écrire un coup par le poids, les appuis et la lame ; poignets, regard et pieds posés se déduisent |
 | `src/champion-gestes.js` | Les coups du Champion |
+| `src/roi.js` | Les trois scènes du Champion |
 | `src/imparables.js` | Les attaques imparables de chaque combattant |
 | `src/morgue.js`, `src/pieges.js` | Les provocations et les grenades du Cuman |
 | `src/civils.js` | Les civils, et les statues qui les chassent |
@@ -220,7 +222,10 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/assaut.js` | L'attaque du joueur lancée depuis un mur |
 | `src/scenes.js` | Scènes à deux des duels, mise à mort du joueur, chutes : distances, coups et caméra |
 | `src/partitions.js` | Poses et enchaînements des scènes : verrou, échange, mêlées |
-| `src/sang.js` | Gerbes, gouttes et taches des duels |
+| `src/sang.js`, `modeles/gerbe.webp`, `modeles/tache.webp` | Le sang : gerbes, gouttelettes, éclaboussures |
+| `src/bande.js` | Mémoire de la scène et rejeu en 3D |
+| `src/realisateur.js` | Choix et notation des plans du montage |
+| `src/habillage.js` | L'interface redessinée sur la vidéo |
 | `src/enregistreur.js`, `src/lib/mp4-muxer.js` | Montage des meilleurs moments et écriture du mp4 (mp4-muxer 5.2.1, licence MIT) |
 | `src/defaites.js` | Les neuf chutes |
 | `src/crateres.js` | Cratères au sol et sur les murs |

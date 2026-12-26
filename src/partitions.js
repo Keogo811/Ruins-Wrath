@@ -4,9 +4,9 @@ import{geste}from'./gestes.js';import{GARDES}from'./mouvements.js';import{compil
 const STYLE={brother:{s:-1,b:{main:'L',po:[.9,-.4,-.2],g:[.16,-.40,.40],gd:[-.38,0,.93],gL:[0,1,0],gp:[.9,-.4,-.4]},inc:14,bas:.06,lib:{g:[.34,-.50,-.10],gd:[-.1,-.6,.7]}},
  kitsune:{s:1,b:{po:[.9,-.4,-.3]},inc:0,bas:0,lib:{g:[.52,-.34,-.24],gL:[.6,.4,.5]}},
  cuman:{s:1,b:{po:[.8,-.4,-.4],g:[.46,-.46,-.10],gd:[.2,-.7,.6],gL:[.2,.7,.6],gp:[.9,-.1,-.5]},inc:-4,bas:.02,lib:{g:[.56,-.20,-.20],gd:[.5,-.4,.5],gL:[.2,.8,.4],gp:[.9,-.1,-.5]}}};
-const FA={G:[.13,.42,6],D:[-.15,-.42,30,0,34]},FB={G:[.15,-.42,-26,0,34],D:[-.13,.42,-4]},LARGE={G:[.22,.40,12],D:[-.22,-.46,40,0,22]};
+export const FA={G:[.13,.42,6],D:[-.15,-.42,30,0,34]},FB={G:[.15,-.42,-26,0,34],D:[-.13,.42,-4]},LARGE={G:[.22,.40,12],D:[-.22,-.46,40,0,22]};
 /** o : pose ; Q : appuis. Le style ajoute sa voussure et sa main libre. */
-const F=(n,o,Q={})=>{const S=STYLE[n],q={...o};q.y=(o.y||0)*S.s;if(o.hy)q.hy=o.hy*S.s;if(o.cote)q.cote=o.cote*S.s;if(o.cx)q.cx=o.cx*S.s;q.inc=(o.inc??6)+(o.dos?0:S.inc);q.bas=(o.bas??.12)+(o.haut?0:S.bas);delete q.dos;delete q.haut;if(o.lib){delete q.lib;Object.assign(q,S.lib)}
+export const F=(n,o,Q={})=>{const S=STYLE[n],q={...o};q.y=(o.y||0)*S.s;if(o.hy)q.hy=o.hy*S.s;if(o.cote)q.cote=o.cote*S.s;if(o.cx)q.cx=o.cx*S.s;q.inc=(o.inc??6)+(o.dos?0:S.inc);q.bas=(o.bas??.12)+(o.haut?0:S.bas);delete q.dos;delete q.haut;if(o.lib){delete q.lib;Object.assign(q,S.lib)}
  let{G,D}=Q;if(S.s<0&&G){const m=f=>[-f[0],f[1],-f[2],...f.slice(3)];[G,D]=[m(D),m(G)]}return{...q,...(G?{G,D}:{})}};
 const COURSE={y:-46,inc:34,bas:.20,m:[.46,-.34,-.40],L:[.60,-.20,-.77]},
  C1={y:4,inc:18,bas:.14,cz:.08,m:[-.08,.04,.80],L:[-.44,.62,.64]},W1={y:-54,inc:8,bas:.10,m:[.44,.44,-.12],L:[.30,.70,-.64]},
@@ -14,8 +14,8 @@ const COURSE={y:-46,inc:34,bas:.20,m:[.46,-.34,-.40],L:[.60,-.20,-.77]},
  W3={y:-10,inc:-14,bas:.02,hp:-6,m:[-.06,.84,-.04],L:[0,.30,-.95],po:[1,.3,-.1]},C3={y:0,inc:28,bas:.24,cz:.12,m:[-.12,.06,.82],L:[-.05,.56,.83]},
  W4={y:-58,inc:24,bas:.32,m:[.50,-.48,-.32],L:[.55,-.45,-.70]},C4={y:6,inc:16,bas:.26,cz:.08,m:[-.04,-.26,.84],L:[-.34,.34,.88]},
  GARDE_={y:-30,inc:8,bas:.14,m:[.22,-.30,.50],L:[-.10,.52,.85]};
-const LIBRE={brother:{lib:1},kitsune:{},cuman:{lib:1}};
-const clip=(n,k,ev=[],tr=[])=>{const c=geste(9,k,{base:{...STYLE[n].b,...F(n,GARDE_,FA),w:[0,0,0]},ev:ev.map(t=>[t]),tr});c.ev=[];c.lame=n=='brother'?'L':'R';compiler(c,GARDES);return c};
+export const LIBRE={brother:{lib:1},kitsune:{},cuman:{lib:1}};
+export const clip=(n,k,ev=[],tr=[])=>{const c=geste(9,k,{base:{...STYLE[n].b,...F(n,GARDE_,FA),w:[0,0,0]},ev:ev.map(t=>[t]),tr});c.ev=[];c.lame=n=='brother'?'L':'R';compiler(c,GARDES);return c};
 /** Le verrou : lames croisées, front contre front. dom : c'est lui qui écrase l'autre. */
 const verrou=(n,dom)=>{const f=o=>({...F(n,{...o,...LIBRE[n]},o.Q)}),main=n=='brother'?{g:[-.02,.16,.60],gd:[-.7,.3,.6],gL:[0,.4,.9]}:{},P=dom?{inc:30,bas:.10,cz:.16,m:[-.10,.12,.56],L:[-.52,.74,.42]}:{inc:-4,bas:.30,cz:-.02,hp:-8,m:[-.10,.22,.50],L:[-.52,.74,.42]},pr=(d,x={})=>({...F(n,{...P,y:4+d*4,inc:P.inc+d*3,bas:P.bas+(dom?-.01:.02)*d,m:[P.m[0]+.02*d,P.m[1]+(dom?.02:-.03)*d,P.m[2]],...x},LARGE),...main});
  return clip(n,[[0,f({...COURSE,Q:FA})],[.16,f({...COURSE,y:-54,Q:FB})],[.32,f({...W1,Q:FA})],[.42,{...F(n,C1,LARGE)}],[.52,pr(0)],[.78,pr(1)],[.98,pr(-.4)],[1.22,pr(1.6)],[1.42,pr(.6)],[1.52,pr(2.4)],
