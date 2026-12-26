@@ -65,7 +65,7 @@ Un clic net pendant le jaune pare. Marteler le bouton ne pare jamais, et un coup
 
 ## L'ouverture
 
-Suite de la bonne fin de Low Ruins. Quatre plans disent d'où vient Brother : son monde est mort changé en pierre, sa soeur avec, il suit son fantôme, il hait les ombres et l'oeil. L'oeil part ailleurs, il tombe avec, par hasard. La ville où il arrive est encore en vie, ses habitants aussi ; ils se figent derrière lui. Un seul chemin, huit étapes.
+Suite de la bonne fin de Low Ruins. L'ouverture commence sans un mot : Brother traverse son monde changé en pierre, derrière le fantôme de sa soeur, et ne s'arrête que pour les ombres et l'oeil. L'oeil s'enfuit, il s'y accroche. La ville où il arrive est encore en vie, ses habitants aussi ; ils se figent derrière lui. Un seul chemin, huit étapes.
 
 Chaque étape demande une seule chose nouvelle. Une consigne courte donne la touche, le geste et sa raison ; elle devient dorée quand c'est réussi.
 
@@ -95,7 +95,7 @@ Après l'ouverture, une cité antique : port, marché, agora, voie sacrée, temp
 | III. La voyageuse | Personne, tout se regarde | Quelques heures plus tôt, Kitsune débarque un jour de fête. L'oeil s'ouvre, la pierre remonte du large, un rocher tombe. Elle y trouve des soldats figés, un pistolet, et s'équipe |
 | III. Protège-les | Red Kitsune, trois combats | L'agora, le marché, le port. Les statues poursuivent les civils : une flèche rouge désigne celui qui va être rattrapé. S'ils tombent tous, le combat reprend au début. À la fin, elle voit Brother, et elle charge |
 
-Cette partie s'arrête quand les lames se touchent. Les combats que Kitsune livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
+Cette partie s'arrête quand les lames se touchent. Les scènes se comprennent sans dialogue : Brother respire, les civils ne parlent pas, Kitsune dit un mot. Les combats qu'elle livre avant de trouver le pistolet se jouent seuls, avec les vraies exécutions du jeu. Entrée passe une scène.
 
 ## Parcours
 
@@ -258,6 +258,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/poses.js` | Fondus, visée, saut, esquive |
 | `src/chapitre.js` | L'ouverture : étapes, mise en scène, gestes affichés, points de reprise |
 | `src/campagne.js` | Chapitres II et III : scènes, combats, enchaînements |
+| `src/plateau.js` | Mouvements de caméra, fondus et filés, communs à toutes les scènes |
 | `src/cite.js` | La cité antique, le navire, le rocher et sa grotte, l'onde de pierre |
 | `src/vie.js` | Les habitants : passants, marchands, danseurs, gardes, et ce qu'il en reste quand l'onde passe |
 | `src/ville.js` | La ville du chapitre I et sa pétrification |
@@ -276,7 +277,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/musique.js`, `musiques/` | Thèmes et fondus enchaînés ; `lycoris` est le thème de l'ouverture, en trois couches réglées par l'action |
 | `sons/`, `outils/montage.py` | Banque de sons, ses sources et son montage |
 | `outils/voix.py`, `outils/voix_kitsune.py` | Voix des combattants : masque à gaz, heaume, souffle |
-| `outils/campagne.py` | Voix, foule, mer et musique de fête de la campagne |
+| `outils/campagne.py` | Foule, mer et musique de fête de la campagne |
 | `outils/recit.py` | Ambiances et bruits de l'ouverture |
 | `atelier/` | Scripts Blender (Python) qui fabriquent les modèles, et leur optimisation |
 | `atelier/foule/` | Cuisson et allègement des poses de la foule |

@@ -395,53 +395,20 @@ Cascade|Cascade
 Descente au sabre|Sabre descent
 Attaque sur géant|Giant attack
 I. La chute|I. The fall
-Son monde est mort ainsi. Tout le monde y est devenu pierre.|This is how his world died. Everyone in it turned to stone.
-Sa sœur aussi. Il erre depuis, en suivant son fantôme.|His sister too. He has wandered ever since, following her ghost.
-Les ombres, et l’œil qui les envoie : il les hait.|The shadows, and the eye that sends them: he hates them.
-L’œil part vers un autre monde. Lui tombe avec, par hasard.|The eye moves on to another world. He falls in with it, by chance.
-Celui-ci est encore en vie.|This one is still alive.
 II. La bête|II. The beast
 III. La voyageuse|III. The traveller
-III. Protège-les|III. Protect them
+III. Red Kitsune|III. Red Kitsune
 Fin de cette partie de la campagne|End of this part of the campaign
 La bête|The beast
 La voyageuse|The traveller
-Il n’est pas venu aider|He is not here to help
 Quelques heures plus tôt|A few hours earlier
 À suivre|To be continued
-Lâche-toi|Let loose
-Statues, ombres, vivants : tout ce qui bouge|Statues, shadows, the living: anything that moves
-Des ombres|Shadows
-Pas une ne s’en va|Not one of them leaves
-Finis le travail|Finish the job
-Il en reste jusqu’à la mer|They go all the way to the sea
-Protège-les|Protect them
-Les statues vont vers les civils : coupe-leur la route|The statues go for the civilians: cut them off
-Le marché|The market
-Il en reste derrière les étals|More of them behind the stalls
-Le port|The harbour
-Tiens jusqu’au départ du navire|Hold until the ship sails
+Protège les civils|Protect the civilians
+La flèche rouge montre celui qu’on poursuit|The red arrow marks the one being chased
+Aucun survivant|No survivors
+Oh. Pardon.|Oh. Sorry.
+Filez !|Go!
 Civils en vie|Civilians alive
-Ils sont tous de pierre…|They are all stone…
-Le crieur|The crier
-Le marchand|The merchant
-Alors, c’est ça, la mer. On ne m’avait pas dit qu’elle faisait tant de bruit.|So this is the sea. It is louder than I was told.
-Tu es bien aimable.|You are kind.
-Le ciel… nous regarde.|The sky… is looking at us.
-Restez derrière moi.|Stay behind me.
-De la pierre. Et pourtant, elle a crié.|Stone. And yet, it screamed.
-C’est tombé de l’œil.|That fell from the eye.
-Des soldats. D’un autre monde.|Soldiers. From another world.
-Et toi, qu’est-ce que tu es ?|And what are you?
-Je vois.|I see.
-Vieille lame. Nouvelles manières.|Old blade. New manners.
-Courez. Ne vous retournez pas.|Run. Do not look back.
-Plus personne ne finira en pierre aujourd’hui.|No one else turns to stone today.
-Ils vivent. Cela suffit.|They live. That is enough.
-Il ne fait aucune différence entre eux.|He makes no difference between them.
-Non.|No.
-Le navire est là ! Bienvenue, voyageurs !|The ship is in! Welcome, travellers!
-Pour toi, voyageuse. C’est jour de fête !|For you, traveller. A gift. It is festival day!
 Pièce par pièce|Piece by piece
 À bout portant|Point blank
 Traversé|Straight through

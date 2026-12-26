@@ -9,11 +9,11 @@ nor=lambda x,p=.8:x/(np.abs(x).max()+1e-9)*p
 def salle(x,d=.9,m=.16):n=int(SR*d);h=R.randn(n)*np.exp(-np.arange(n)/SR*6/d);h=fl(h,300,5000);w=fftconvolve(np.r_[x,np.zeros(n)],h);w=w[:len(x)+n];return np.r_[x,np.zeros(n)]+nor(w,np.abs(x).max()*m*2)
 def voix(t,vit=.92,v='bf_emma'):x,sr=k.create(t,voice=v,speed=vit,lang='en-gb' if v[0]=='b' else 'en-us');return x
 # ---- Kitsune : claire tant qu'elle n'a pas de masque à gaz, étouffée ensuite
-L=dict(mer='So this is the sea. It is louder than I was told.',merci='You are kind.',ciel='The sky... is looking at us.',derriere='Stay behind me.',pierre='Stone. And yet, it screamed.',tombe='That fell from the eye.',soldats='Soldiers. From another world.',quoi='And what are you?',vois='I see.',prete='Old blade. New manners.',courez='Run. Do not look back.',assez='No one else turns to stone today.',merci2='They live. That is enough.',monstre='He makes no difference between them.',non='No.')
+L=dict(pardon='Oh. Sorry.',courez='Go!')
 for n,t in L.items():
-    x=voix(t,.90 if n!='non' else .8);
-    if n in('prete','courez','assez','merci2','monstre','non'):x=fl(x,240,3600,3);x=x+.25*np.tanh(x*4)*.3
-    B['k_'+n]=[nor(salle(fl(x,90,10500),.7,.10 if n not in('soldats','quoi','vois','tombe') else .30),.85)]
+    x=voix(t,.86)
+    if n=='courez':x=fl(x,240,3600,3);x=x+.25*np.tanh(x*4)*.3
+    B['k_'+n]=[nor(salle(fl(x,90,10500),.7,.28 if n=='pardon' else .10),.8)]
 # ---- la rumeur du marché : vingt voix qui parlent en même temps, de loin
 VO=['am_adam','am_michael','bm_george','bm_lewis','af_bella','af_sarah','bf_isabella','am_eric','am_onyx','af_nicole'];PH=['Fresh figs, sweet figs, two for a coin!','Mind the cart, mind the cart!','And then he told me, no, I said, never again.','Olives! Oil! The best oil on the coast!','Have you seen my brother? He went to the harbour.','That is far too much for a fish.','Come and dance, the music has started!','Wine from the islands, taste it, taste it.','The ship is in, the ship is in!','Look at that armour, look at that hair.']
 n=int(SR*14);foule=np.zeros(n)
@@ -26,7 +26,6 @@ cri=np.zeros(int(SR*3.2))
 for i in range(16):
     x=voix(['Look! Look at the sky!','Run! Run!','No, no, no!','What is that?'][i%4],R.uniform(1.1,1.4),VO[R.randint(10)]);x=nor(x,R.uniform(.2,.6));o=R.randint(int(SR*1.4));m=min(len(x),len(cri)-o);cri[o:o+m]+=x[:m]
 B['panique']=[nor(fl(cri,260,4200),.75)]
-for q,(t,v) in dict(crieur=('The ship is in! Welcome, travellers!','bm_george'),marchand=('For you, traveller. A gift. It is festival day!','bm_lewis')).items():B[q]=[nor(salle(fl(voix(t,1.0,v),110,8000),.6,.12),.8)]
 # ---- la mer contre le quai
 t=np.arange(int(SR*12))/SR;b=R.randn(len(t));env=.35+.65*np.clip(np.sin(2*np.pi*t/4),0,1)**2+.3*np.clip(np.sin(2*np.pi*t/3+1),0,1)**3;mer=fl(b,120,900)*env+.35*fl(b,900,5200)*env**2.2
 B['mer']=[nor(mer,.5)]

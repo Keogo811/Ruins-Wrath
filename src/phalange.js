@@ -13,7 +13,7 @@ export class Phalange{
  perdu(p,J){const i=this.M.indexOf(p);if(i>=0)this.M.splice(i,1);this.compacter()}
  compacter(){const col=Array.from({length:this.cols},()=>[]);for(const p of this.M)col[p.rang[0]].push(p);for(const c of col)c.sort((a,b)=>a.rang[1]-b.rang[1]).forEach((p,i)=>p.rang=[p.rang[0],i]);
   // une colonne vide se referme
-  const pl=col.filter(c=>c.length);if(pl.length<this.cols&&pl.length){pl.forEach((c,i)=>c.forEach(p=>p.rang=[i,p.rang[1]]));this.cols=pl.length}if(this.etat!='rompue'&&this.M.length&&this.M.length<=this.n0*(this.dur?.40:.45))this.rompre()}
+  const pl=col.filter(c=>c.length);if(pl.length<this.cols&&pl.length){pl.forEach((c,i)=>c.forEach(p=>p.rang=[i,p.rang[1]]));this.cols=pl.length}if(!this.allie&&this.etat!='rompue'&&this.M.length&&this.M.length<=this.n0*(this.dur?.40:.45))this.rompre()}
  /** Reste-t-il des volées à dévier avant que la ligne ne s'ouvre ? */
  get reste_(){return this.etat=='leve'&&this.volee<this.coups-1}
  /** Une volée déviée : le rang suivant pique déjà. À la dernière, si toutes ont été parées, la ligne cède. */
@@ -31,7 +31,7 @@ export class Phalange{
    if(!L.length||this.t>9&&!this.rallie||this.t>20)this.fin=true;return}
   if(!this.M.length){this.fin=true;return}
   if(!this.allie&&(J.tterr>0||J.effroi>=88&&(!this.dur||this.M.length<=this.n0*.6)&&this.etat!='surgit')){this.rompre();return}
-  if(this.abri&&this.garder(dt,J,h,v))return;
+  if((this.abri||this.allie)&&this.garder(dt,J,h,v))return;
   const[lx,lz]=this.local(h.pos),W=(this.cols-1)/2*EX,D=Math.hypot(h.pos.x-this.c.x,h.pos.z-this.c.z),/* un mur entre eux : elle le contourne, et ne pique pas à travers */vue=!J.monde.barre(V(this.c.x,1.1,this.c.z),V(h.pos.x,1.1,h.pos.z)),det=vue?null:J.monde.chemin(this.c,h.pos),cap=det?det.cap:Math.atan2(h.pos.x-this.c.x,h.pos.z-this.c.z),da=angle(this.cap,cap);let bouge=0;
   if(this.etat=='surgit'){const k=Math.min(1,this.t/1.5);for(const p of this.M){const q=this.place(p),u=Math.max(0,Math.min(1,k*1.6-p.rang[1]*.14));p.pos.set(q.x,-(1-u*(2-u))*1.95,q.z);p.cap=this.cap;p.pose='ferme';if(Math.random()<dt*2.5&&u<1)J.fx.poussiere(V(q.x,.05,q.z),1,.16)}if(k>=1){this.etat='marche';for(const p of this.M){p.absente=this.allie;p.pos.y=0}}return}
   if(this.etat=='part'){const k=Math.min(1,this.t/1.6);for(const p of this.M){p.pose='ferme';p.pos.y=-k*k*1.95;if(Math.random()<dt*2)J.fx.poussiere(V(p.pos.x,.05,p.pos.z),1,.14)}if(k>=1){for(const p of this.M){p.vivant=false;p.chef=null;p.rang=null}this.M=[];this.fin=true}return}
