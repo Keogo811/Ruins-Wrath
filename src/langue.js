@@ -19,7 +19,7 @@ La Fileuse tend ses fils|The Weaver strings her threads
 Arrache-lui le cœur, ou tire dessus|Rip out its heart, or shoot it
 Le ciel cassé|The broken sky
 Le miroir|The mirror
-L’œil|The eye
+Les Mains|The Hands
 Suis-la|Follow her
 Évite la lumière des yeux|Keep out of the eyes’ light
 La rue s’est renversée|The street has turned over
@@ -29,7 +29,7 @@ Pare les mains|Parry the hands
 Cercle jaune : clic droit au dernier moment|Yellow circle: right click at the last moment
 Elle se referme|It closes again
 Cours-lui dessus : clic gauche et droit|Run it over: left and right click
-Il en a encore|It has more
+Elles en ont encore|They have more
 Ligne de vie|Life line
 Cœur touché|Heart hit
 Cœur arraché|Heart ripped out

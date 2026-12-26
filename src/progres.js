@@ -33,13 +33,13 @@ export const EXPLOITS=[
 const RG=['rouge','rouge_peint','cordon_r','rouge_l','rouge_s','sangle_r','laniere2','galon','crin','cape','cuir_r','lueur'],TON0={};
 export const TEINTES=[
  {en:'Original',fr:'Origine',n:0},
- {en:'Ash',fr:'Cendre',n:3,v:'#cfcabd',t:['#ffffff','#a9adb3'],m:{capote:'#3a3c3f',drap:'#34373a',caftan:'#4a4c50',laque_n:'#26282b'}},
- {en:'Cobalt',fr:'Cobalt',n:6,v:'#2450d8',t:['#ffffff','#2f6bff'],m:{laniere:'#c89a3a',echarpe:'#e8e4da'}},
- {en:'Verdigris',fr:'Vert-de-gris',n:10,v:'#1f9a72',t:['#ffffff','#22c08a'],m:{caftan:'#2b2a22',echarpe:'#d8c9a0'}},
- {en:'Mourning',fr:'Deuil',n:14,v:'#1c1d21',t:['#ffffff','#3a3c44'],m:{blanc:'#2a2b30',blanc_s:'#303138',porcelaine:'#ece8df',capote:'#e6e1d5',casque:'#dcd7cb',caftan:'#e2ddd0',cheveux:'#17181b',lueur:'#ffffff'}},
- {en:'Gold seams',fr:'Coutures d’or',n:19,v:'#d99a1e',t:['#fffbe8','#ffb52e'],m:{acier:'#8a6a24',lamelle:'#9a7626',lame:'#e8c060',casque:'#17150f',blanc:'#f2ead2'}}];
+ {en:'Ash',fr:'Cendre',n:3,v:'#cfcabd',t:['#ffffff','#a9adb3'],m:{capote:'#7d8187',casque:'#8b8f94',drap:'#4a4e53',gilet:'#2b2e32',plaque:'#6d7177',caftan:'#4a4c50',laque_n:'#26282b'}},
+ {en:'Cobalt',fr:'Cobalt',n:6,v:'#2450d8',t:['#ffffff','#2f6bff'],m:{capote:'#1d3684',casque:'#2a4496',plaque:'#253f8c',drap:'#1c2233',laniere:'#c89a3a',echarpe:'#e8e4da',caftan:'#e2e0d8'}},
+ {en:'Verdigris',fr:'Vert-de-gris',n:10,v:'#1f9a72',t:['#ffffff','#22c08a'],m:{capote:'#1f5040',casque:'#3a7a64',plaque:'#2f6452',drap:'#232a22',gilet:'#1b211c',caftan:'#2b2a22',echarpe:'#d8c9a0'}},
+ {en:'Mourning',fr:'Deuil',n:14,v:'#1c1d21',t:['#ffffff','#3a3c44'],m:{blanc:'#2a2b30',blanc_s:'#303138',porcelaine:'#ece8df',capote:'#e6e1d5',casque:'#dcd7cb',plaque:'#cfcabe',caftan:'#e2ddd0',cheveux:'#17181b',lueur:'#ffffff'}},
+ {en:'Gold seams',fr:'Coutures d’or',n:19,v:'#d99a1e',t:['#fffbe8','#ffb52e'],m:{acier:'#8a6a24',lamelle:'#9a7626',lame:'#e8c060',casque:'#17150f',plaque:'#b08428',capote:'#241b0f',caftan:'#1b1813',blanc:'#f2ead2'}}];
 /** Applique la teinte choisie aux matières d'un modèle (elles sont partagées par tous ses clones). */
-export function teindre(nom,{x,brut},TON){const t=TEINTES[D.t[nom]||0]||TEINTES[0];TON0[nom]??=[...TON[nom]];const w=t.t||TON0[nom];TON[nom][0]=w[0];TON[nom][1]=w[1];const vu=new Set();x.traverse(o=>{const m=o.isMesh&&o.material;if(!m||!m.color||vu.has(m))return;vu.add(m);m.userData.c0??=m.color.clone();const n=brut[o.name]?.name,q=t.m?.[n]||(t.v&&RG.includes(n)?t.v:null);if(!q){m.color.copy(m.userData.c0);return}const z=m.userData.c0,b=Math.max(z.r,z.g,z.b);m.color.set(q);if(n=='lueur'){const k=Math.max(m.color.r,m.color.g,m.color.b)||1;m.color.multiplyScalar(Math.max(b,.5)/k*(t.m?.lueur?.8:1.1))}})}
+export function teindre(nom,{x,brut},TON){const t=TEINTES[D.t[nom]||0]||TEINTES[0];TON0[nom]??=[...TON[nom]];const w=t.t||TON0[nom];TON[nom][0]=w[0];TON[nom][1]=w[1];const vu=new Set();x.traverse(o=>{const m=o.isMesh&&o.material;if(!m||!m.color||vu.has(m))return;vu.add(m);m.userData.c0??=m.color.clone();const n=brut[o.name]?.name,q=t.m?.[n]||(t.v&&RG.includes(n)?t.v:null);if(m.emissive){m.userData.e0??=m.emissiveIntensity;m.emissiveIntensity=q?m.userData.e0*.1:m.userData.e0}if(!q){m.color.copy(m.userData.c0);return}const z=m.userData.c0,b=Math.max(z.r,z.g,z.b);m.color.set(q);if(n=='lueur'){const k=Math.max(m.color.r,m.color.g,m.color.b)||1;m.color.multiplyScalar(Math.max(b,.5)/k*(t.m?.lueur?.8:1.1))}})}
 const nbF=()=>EXPLOITS.filter(e=>D.f[e[0]]).length;
 const FILE=[];let montre=false;
 const suivant=()=>{/* jamais pendant une scène */if(FILE.length&&document.body.classList.contains('cine')){montre=true;setTimeout(suivant,800);return}const q=FILE.shift(),n=$('toast');if(!q){montre=false;return}montre=true;n.innerHTML=`<i>${q[0]}</i><b></b><span></span>`;n.children[1].textContent=q[1];n.children[2].textContent=q[2]||'';n.className='on';setTimeout(()=>{n.className='';setTimeout(suivant,350)},q[3]||3600)};

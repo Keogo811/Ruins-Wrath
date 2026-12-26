@@ -118,7 +118,7 @@ La campagne se durcit d'un chapitre à l'autre : coups plus rapides, fenêtres d
 | V. Un, deux, trois | Les deux, touche E | La chaussée du phare, sur une mer de pierre. L'oeil ferme les paupières, compte, les rouvre : ce qui bouge est frappé, et tout le monde se fige, ennemis compris. Au bout, le Champion |
 | VI. Le ciel cassé | Les deux | La petite soeur marche dans le vide, et des éclats de ciel montent sous ses pas. Là-haut, des yeux balaient les plateformes de lumière : s'y attarder blesse, y attirer un ennemi le pétrifie. L'un d'eux ne balaie pas, il suit |
 | VII. Le miroir | Red Kitsune, puis Brother | Une glace, et leurs reflets qui n'imitent pas très bien. Chacun affronte le sien, quatre vies |
-| VIII. L'oeil | Les deux | Ils sautent dans la pupille. Quatre vagues sur l'iris, puis les mains de l'oeil : poing, paume, balayage, pichenette, doigts, claque. Paré, un poing s'ouvre ; à terre, une main s'exécute. Il en repousse |
+| VIII. Les Mains | Les deux | Ils sautent dans la pupille. Quatre vagues sur l'iris, puis les mains de l'oeil : poing, paume, balayage, pichenette, doigts, claque. Paré, un poing s'ouvre ; à terre, une main s'exécute. Il en repousse |
 
 À deux, celui qu'on ne joue pas se bat seul et récupère ; si le joueur tombe, l'autre prend sa place. Achever un ennemi quand le partenaire est proche peut déclencher une exécution à deux.
 
