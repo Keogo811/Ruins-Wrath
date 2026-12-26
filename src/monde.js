@@ -30,4 +30,4 @@ export function monde(scene,fx,caches,th={}){const s=new T.Group();scene.add(s);
  const limite={hors:(x,z,m=0)=>Math.hypot(x,z)>RAYON-m,serrer(p){const l=Math.hypot(p.x,p.z);if(l>RAYON){p.x*=RAYON/l;p.z*=RAYON/l}}};
  const X=th.decor?.({s,mt,al,h,B,C,MU,ob,RAYON});
  percer(s);if(X?.fx)percer(X.fx);
- return Object.assign(terrain({s,fx,caches,B,C,MU,limite,mt,pierre:th.col}),{groupe:s,arene:true,extra:X?.fx||null,teintes:{sol:th.dalle||th.sol||'#454f57',mur:th.mur||'#66717a'},ambiance:th.ambiance||null})}
+ return Object.assign(terrain({s,fx,caches,B,C,MU,limite,mt,pierre:th.col}),{groupe:s,arene:true,extra:X?.fx||null,masques:X?.masques||null,teintes:{sol:th.dalle||th.sol||'#454f57',mur:th.mur||'#66717a'},ambiance:th.ambiance||null})}
