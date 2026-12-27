@@ -2,11 +2,11 @@
 from essai import *
 from PIL import Image
 import io as io_
-V={'T':("k.capT=Math.PI-.55;k.etat='rode'","3.4,1.5,-11.2,-.3,3.9,0,44"),
-'V':("k.capT=Math.PI-.5","5,1.6,-13,-.3,7.6,0,54"),
-'B':("k.capT=Math.PI-.15;k.etat='frappe';k.nomA='cri';k.t=.9;k.vt=0;k.IM=[];k.ncri=0;k.kcri=9","1.0,2.2,-7.2,0,5.2,0,46"),
-'S':("k.capT=Math.PI-.62;k.etat='rode';k.l=function(n,v){return n=='tp'?-6:n=='inc'?6:n=='an'?1.0:v}","2.4,1.6,-15.5,-.6,5.4,0,46"),
-'M':("k.capT=Math.PI-.55;k.debut();k.etat='frappe';k.nomA='tapis';k.t=1.0;k.vt=0;k.IM=[];k.dur=9","2.8,1.4,-8.6,.6,3.2,0,50")}
+V={'T':("k.capT=Math.PI-.55;k.etat='rode'","4.05,1.78,-13.33,-0.36,4.64,0.00,44.00"),
+'V':("k.capT=Math.PI-.5","6.10,1.95,-15.86,-0.37,9.27,0.00,54.00"),
+'B':("k.capT=Math.PI-.15;k.etat='frappe';k.nomA='cri';k.t=.9;k.vt=0;k.IM=[];k.ncri=0;k.kcri=9","1.62,3.56,-11.66,0.00,8.42,0.00,46.00"),
+'S':("k.capT=Math.PI-.62;k.etat='rode';k.l=function(n,v){return n=='tp'?-6:n=='inc'?6:n=='an'?1.0:v}","2.3,1.5,-13.2,-.7,5.4,0,54"),
+'M':("k.capT=Math.PI-.55;k.debut();k.etat='frappe';k.nomA='tapis';k.t=1.0;k.vt=0;k.IM=[];k.dur=9","4.06,2.03,-12.47,0.87,4.64,0.00,50.00")}
 def prise(g,n):
     b=g.screenshot(type='png');im=Image.open(io_.BytesIO(b)).convert('RGB');w,h=im.size;c=int(h*1.12);im=im.crop(((w-c)//2,0,(w+c)//2,h)).resize((627,560),Image.LANCZOS);im.save(f'jeu/img/b-{n}.webp',quality=86,method=6);im.save(f'out/b-{n}.png');return im
 R=[]

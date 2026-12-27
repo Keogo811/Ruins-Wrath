@@ -12,11 +12,13 @@ def grand(g,c,atts,n,nom,hero=(0,-7),z=6,js=''):
 Q=sys.argv[1:]
 with sync_playwright() as p:
     g=ouvrir(p,'kitsune' if 'k' in Q else 'brother',960,540);g.evaluate(PREP)
-    if 'voilee' in Q:grand(g,'B',['cercle','ouvre'],78,'voilee')
-    if 'saturne' in Q:grand(g,'S',['faux','horloge'],84,'saturne',(0,-6),5)
-    if 'temple' in Q:grand(g,'M',['mord','dresse'],84,'temple',(0,-6),4)
+    if 'voilee' in Q:grand(g,'B',['noces','passe'],96,'voilee')
+    if 'saturne' in Q:grand(g,'S',['ombres','moulin'],92,'saturne',(0,-7),5)
+    if 'temple' in Q:grand(g,'M',['dragon','plonge'],96,'temple',(0,-8),6)
     if 'victoire' in Q:grand(g,'V',['plumes'],60,'victoire',(0,-8),7)
     if 'taureau' in Q:grand(g,'T',['cornes','charge'],64,'taureau',(0,-6),6)
     if 'groupe' in Q:
         g.evaluate("""()=>{G.decor('cirque');for(const q of G.EN){q.vivant=false;q.g.visible=false;q.effacer?.()}const h=G.heros;h.pos.set(0,0,-6);h.cap=G.J.camCap=0;window.CAM=null;const L=['s','f','t'].map((c,i)=>{const k=G.naitre(c,[0,1.6,-1.7][i],-6+[1.8,2.4,2.2][i],false);k.sceau=0;return k});av(.05);for(const k of L){k.naissance=9;k.att=99}av(.4);for(const k of L)k.att=99;L[0].etat='faible';L[0].faible=9;Object.defineProperty(G.J,'temps',{configurable:true,value:1000});window.L_=L;window.nn=0;window.TIC=()=>{for(const k of L_)k.att=99;if(++nn==14)G.heros.executer(L_[0],G.J)}}""");clip(g,'groupe',66,'TIC();')
+    if 'escalade' in Q:
+        grand(g,'T',['charge','bondit'],1,'x',(0,-6),6);g.evaluate("()=>{const h=G.heros,k=K_;h.raz();h.pos.set(0,0,-3.5);h.cap=G.J.camCap=0;k.tp.set(0,0,4);k.capT=Math.PI;k.etat='rode';k.att=99;G.e.direction=()=>h.juche?[0,0,0]:[0,1,1];window.n_=0;window.TIC=()=>{n_++;h.pv=100;k.tmonte=0;if(!h.juche)G.J.camCap=Math.atan2(k.pos.x-h.pos.x,k.pos.z-h.pos.z);if(!h.juche&&n_%24==4)cmd('saut');if(h.juche&&n_%22==0)cmd('coup');if(n_==70)k.charge(G.J,k.capT);if(n_==330&&h.juche){h.fureur=100;cmd('special')}if(k.etat!='frappe')k.att=99}}");clip(g,'escalade',96,'TIC();')
     print(g.err[:2]);g.context.browser.close()

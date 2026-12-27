@@ -92,7 +92,7 @@ const rempart={nom:'rempart',titre:'Le rempart',graine:67,sol:'#8f9fb1',dalle:'#
   fx.add(pluie(U,520,'#ffffff',{vif:0,v:[2.0,-2.3,.9],e:.0085}));return{fx}}};
 const ruines={nom:'ruines',titre:'Les ruines'};
 // ================================================================ 6. le cirque : du vide au milieu, des gradins de statues autour. Fait pour ce qui est trop grand pour les autres
-const cirque={nom:'cirque',titre:'Le cirque',graine:41,sol:'#6b5f52',dalle:'#786a5b',caillou:'#8d7f6e',pf:'#857664',pfc:'#9b8b76',col:'#a5967f',mur:'#857664',chape:'#a5967f',B:[],M:[],
+const cirque={nom:'cirque',titre:'Le Colisée',graine:41,sol:'#6b5f52',dalle:'#786a5b',caillou:'#8d7f6e',pf:'#857664',pfc:'#9b8b76',col:'#a5967f',mur:'#857664',chape:'#a5967f',B:[],M:[],
  C:Array.from({length:18},(_,i)=>{const a=(i+.5)/18*6.283,r=i%2?25.5:17.5;return[Math.sin(a)*r,Math.cos(a)*r,i%2?7:5,i%2?1.25:1.05]}),
  ambiance:{ciel:[[.96,.70,.46],[.52,.34,.44],[.14,.11,.24]],astre:[1,.88,.66],dir:[.34,.24,.91],rayon:.962,etoiles:.3,brume:[[.82,.54,.38],[.42,.29,.36]],cle:['#ffe6c8',2.9],chaud:['#ffbe8a',1.5],froid:['#b4a0ee',1.1],voute:['#d6bcb8','#463836',1.6]},
  decor({s,mt,al,h,foule}){const D=fondeur(),p=D.poser,n=36;
@@ -109,7 +109,7 @@ const cirque={nom:'cirque',titre:'Le cirque',graine:41,sol:'#6b5f52',dalle:'#786
   // le public : il est en pierre depuis longtemps, et il regarde encore
   if(foule){const P=['assis0','assis1','joue0','ecoute','crie','tend','salue0','guet','m2','f3'].filter(q=>foule[q]),M=mt('#ffffff'),TE=['#b7a88e','#a4967f','#c3b59c','#94866f'].map(c=>new T.Color(c)),ob=new T.Object3D(),L=P.map(()=>[]);for(let k=0;k<230;k++){const a=al(0,6.283),i=Math.floor(a/6.283*n);if([11,12,25,26,27].includes(i))continue;const g=h()*7|0,r=34.9+g*2.1,j=h()<.6?h()*2|0:h()*P.length|0;L[j].push([Math.sin(a)*r,4.6+g*1.5,Math.cos(a)*r,a+PI+al(-.35,.35),al(1,1.18)])}L.forEach((l,j)=>{if(!l.length)return;const im=new T.InstancedMesh(foule[P[j]].g,M,l.length);l.forEach(([x,y,z,a,e],i)=>{ob.position.set(x,y,z);ob.rotation.set(0,a,0);ob.scale.setScalar(e);ob.updateMatrix();im.setMatrixAt(i,ob.matrix);im.setColorAt(i,TE[i%4])});im.castShadow=false;im.userData.plein=true;s.add(im)})}
   const fx=new T.Group();fx.add(pluie(U,130,'#ffb060',{vif:1,v:[.6,.7,.3],e:.0055}));return{fx}}};
-export const DECORS={lycoris,nef,rivage,rempart,ruines,cirque},ORDRE=['lycoris','rempart','nef','rivage','ruines'];
+export const DECORS={lycoris,nef,rivage,rempart,ruines,cirque},ORDRE=['lycoris','rempart','nef','rivage','ruines','cirque'];
 /** Bâtit un décor. `o` : uniformes du rendu, poses de la foule, colosse de l'horizon. */
 export function batir(nom,s,fx,caches,o){U=o.U;const th={...DECORS[nom]};if(th.decor){const d=th.decor;th.decor=x=>d({...x,foule:o.foule})}
  const mo=monde(s,fx,caches,th);mo.nom=nom;mo.titre=th.titre;if(nom=='ruines')o.colosse?.(mo.groupe);if(mo.extra)fx.groupe.add(mo.extra);mo.montrer=v=>{mo.groupe.visible=v;if(mo.extra)mo.extra.visible=v};mo.pied=p=>PIED.value.copy(p);return mo}

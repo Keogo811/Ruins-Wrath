@@ -14,8 +14,9 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 | ![La Fileuse relève deux morts, puis Brother lui arrache son lasso](docs/fileuse.webp) | ![Au loin, les phares se rallument, et le ciel ouvre les yeux](docs/phare.webp) |
 | ![De l'autre côté de la glace, leurs reflets obéissent, mal](docs/miroir.webp) | ![Red Kitsune court sur une main géante et la fend](docs/mains.webp) |
 | ![La Porcelaine éclate, son coeur reste en l'air](docs/porcelaine.webp) | ![Un, deux, trois : l'oeil s'ouvre](docs/un-deux-trois.webp) |
-| ![La Voilée : six épées en cercle, puis la robe s'ouvre](docs/voilee.webp) | ![Saturne fauche, puis l'heure tourne](docs/saturne.webp) |
-| ![Le Temple mord, se dresse et retombe](docs/temple.webp) | ![Red Kitsune, trois ennemis, un seul trait](docs/groupe.webp) |
+| ![La Voilée : douze épées se referment en cercle, puis elle passe au travers](docs/voilee.webp) | ![Les mains d'ombre de Saturne, puis sa faux tourne](docs/saturne.webp) |
+| ![Le Temple passe par-dessus Brother, puis sort de terre](docs/temple.webp) | ![Red Kitsune, trois ennemis, un seul trait](docs/groupe.webp) |
+| ![Brother monte sur le Taureau en pleine charge](docs/escalade.webp) | ![Le Temple déroule son tapis](docs/evolution/61-le-temple-invite.jpg) |
 
 **Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et **Chapters** ouvre n'importe lequel des huit chapitres. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose trente-cinq vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire mené par l'ordinateur, ou un combattant et l'un des sept maîtres du jeu. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
 
@@ -164,7 +165,7 @@ Vingt-quatre exploits, dont un sur le jardinage. Ils ouvrent cinq jeux de couleu
 - Sur ses épaules : quatre séries de coups à la suite. Les deux clics avec un cran de fureur ouvrent son dos de haut en bas.
 - À genoux : dix exécutions par combattant, tirées sans répétition, avec leurs propres plans de caméra. Le décor y participe : pilier arraché, bras retourné contre son géant, tête enfoncée dans le sol.
 - Les trois dernières font travailler le géant lui-même : il attrape Brother et le regrette, il applaudit Kitsune, qui n'est plus entre ses mains, il cogne du poing contre celui du Cuman.
-- Trois contres par le bras et trois assauts sur les épaules par combattant.
+- Six contres par le bras, sept assauts, sept séries sur la nuque et deux descentes par combattant.
 
 ## Projectiles
 
@@ -200,13 +201,18 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 
 Dans l'arène (vagues 15, 19, 24, 27 et 32) et en duel, dans un cirque sans mur, devant un public de pierre. Une marque au sol dit où le coup tombe : dorée, il se pare ; rouge, il s'esquive ou se saute. Parer use leur garde. À genoux, le combattant leur grimpe dessus et frappe là où ça compte.
 
+- **Grimper** : sauter contre eux suffit, même en plein combat. La montée se fait seule, de prise en prise. Là-haut, les coups font presque deux fois plus mal, et les deux clics avec un cran de fureur ouvrent le géant jusqu'en bas. Au bout de trois secondes, il se secoue : sauter avant, ou être jeté au sol.
+- **Remonter** : parer de face un coup final, et le combattant lui monte dessus dans la foulée. Un élan vers lui lance une passe courte, jamais deux fois la même.
+- **Caméra** : elle reste collée au joueur, descend et lève les yeux. Elle ne recule plus devant ce qui est grand.
+- **Plans** : chacun a son entrée, et sa scène quand il perd une vie ou patience. Une touche les passe.
+
 | | Vies | Façon de se battre |
 |---|---|---|
-| Le Taureau d'airain | 1 | Un four sur pattes. Charge, coups de cornes en deux temps, souffle, ruade. S'il charge une colonne, il s'assomme. Blessé, il brûle plus fort et enchaîne les charges |
-| La Victoire | 1 | Une statue sans tête sur une proue. Éperon, plumes qui tombent en cadence, bourrasque, coups de rames. Quatre archers sur le pont : leurs flèches se renvoient, une balle les abat, et le pont vide la fait chanceler |
-| La Voilée | 3 | Douze épées en auréole. Elles tombent une à une, encerclent, frappent à tour de rôle. La robe s'ouvre, ce qui est dedans se jette dehors. Elle se défait en encre et ses bras se referment dans le dos |
-| Saturne | 3 | Il rampe, entouré d'anneaux de ruines et de gens. Faux, poings, bond, côtes qui mordent. Il mange pour se soigner, sauf si on l'interrompt. Son horloge couvre l'arène de deux aiguilles à sauter |
-| Le Temple | 3 | Un temple qui marche comme un mille-pattes. Il mord avec ses portes, déroule son tapis, se dresse et retombe, tourne en anneau et fait pleuvoir ses braseros |
+| Le Taureau d'airain | 1 | Un four sur pattes. Charge, coups de cornes, souffle, ruade, volte qui balaie tout, bond de six tonnes, sillons ouverts du front. S'il charge une colonne, il s'assomme. Blessé, il brûle plus fort et enchaîne les charges |
+| La Victoire | 1 | Une statue sans tête sur une proue. Éperon, plumes qui tombent en cadence, bourrasque, coups de rames, toupie. Elle s'envole et retombe coque la première. Quatre archers courent d'un bord à l'autre : tirs à renvoyer, volées en cloche, trait qui traverse tout, puis ils sautent à terre. Une balle les abat, et le pont vide la fait chanceler |
+| La Voilée | 3 | Douze épées en auréole. Elles tombent une à une, encerclent, frappent à tour de rôle. La robe s'ouvre, ce qui est dedans se jette dehors. Elle se défait en encre et ses bras se referment dans le dos, ou elle passe au travers, trois à cinq fois. Des mains d'ombre percent le sol. Aux noces, les douze lames se resserrent autour de toi |
+| Saturne | 3 | Un dieu de pierre pâle, fendu de lave, entouré d'anneaux de ruines et de gens. Il court à quatre pattes. Faux, moulin, poings, bonds enchaînés, côtes qui mordent, anneau qui roule et revient, mains de son ombre. Il mange pour se soigner, sauf si on l'interrompt. Son horloge couvre l'arène de deux aiguilles à sauter |
+| Le Temple | 3 | Un temple qui marche comme un mille-pattes. Il mord avec ses portes, déroule son tapis, se dresse et retombe, tourne en anneau et fait pleuvoir ses braseros. Il bondit comme un dragon de fête, tout le corps derrière lui, ou s'enfonce et ressort sous les pieds |
 
 La marée et la grappe n'apparaissent pas dans l'ouverture ; la Grappe reste dans l'arène.
 
@@ -262,7 +268,7 @@ Pendant qu'on joue, le jeu garde l'état de la scène trente fois par seconde au
 
 ## Décors de l'arène
 
-Le champ de lycoris, le rempart sous la neige, la nef, la mer de sang, les ruines. Le décor change toutes les trois vagues, ou reste celui choisi dans la pause. Chacun a son plan : plateformes, colonnes, murs à courir, bancs à briser.
+Le champ de lycoris, le rempart sous la neige, la nef, la mer de sang, les ruines, le Colisée. Le décor change toutes les trois vagues, ou reste celui choisi dans la pause. Chacun a son plan : plateformes, colonnes, murs à courir, bancs à briser.
 
 Quatre difficultés dans la pause (Facile, Normale, Brutale, Impitoyable) : elles changent la vitesse, les ruses, le nombre d'attaquants et la durée du jaune.
 
@@ -328,6 +334,7 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/voute.js`, `src/yeux.js` | Le ciel cassé : plateformes, glace, iris ; les yeux et leurs faisceaux |
 | `src/paume.js`, `src/mains.js` | Les Mains : chacune ses coups, et ce qu'elles font à deux avec la roue de mains noires |
 | `src/titan.js`, `src/titans.js` | Les cinq grands : la base commune (marques au sol, garde, vies, mise à mort), puis le corps et les coups de chacun |
+| `src/epopee.js`, `src/epopee-trajets.js` | L'escalade en plein combat, les suites de coups sur les géants, le poids des impacts, les mains d'ombre et les plans |
 | `src/rig.js` | Squelettes qui ne sont pas humains, avec leur cinématique inverse |
 | `src/halo.js` | L'aura de flamme noire et les lambeaux du Champion, des maîtres et des élites |
 | `src/groupe.js` | Les exécutions à deux ou trois ennemis |
@@ -466,6 +473,14 @@ Les cinq propositions ont toutes été retenues. Elles ont été remodelées ave
 <img src="docs/evolution/56-grands-en-jeu.jpg" alt="Les entrées des cinq grands, dans le jeu" width="98%">
 <img src="docs/evolution/57-duels-maitres.jpg" alt="L'écran de duel et ses dix adversaires" width="48%"> <img src="docs/evolution/58-mains-roue.jpg" alt="Les Mains et leur roue noire" width="48%">
 <img src="docs/evolution/59-six-bras.jpg" alt="La Porcelaine à six bras" width="48%"> <img src="docs/evolution/60-veuve.jpg" alt="La Fileuse devenue la Veuve" width="48%">
+
+### 27 décembre : tout petit
+
+Les cinq grands ne donnaient pas l'impression d'être grands : la caméra reculait. Elle reste maintenant au ras du sol. Ils ont grandi, ils bougent deux fois plus, on leur grimpe dessus en plein combat, et chacun a son entrée.
+
+<img src="docs/evolution/61-le-temple-invite.jpg" alt="Le Temple déroule son tapis, puis ouvre la bouche" width="98%">
+<img src="docs/evolution/62-petit-devant.jpg" alt="Brother devant la Voilée, Saturne, le Temple et le Taureau" width="98%">
+<img src="docs/evolution/63-une-vie-prise.jpg" alt="Les plans quand un maître perd une vie" width="98%">
 
 
 ## Auteurs

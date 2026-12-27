@@ -200,7 +200,38 @@ La Victoire|Victory
 La Voilée|The Veiled One
 Le Temple|The Temple
 Saturne|Saturn
-Le cirque|The arena of stone
+Le Colisée|The Colosseum
+Clic droit : frapper. Espace : sauter|Right click: strike. Space: jump off
+Il se secoue : saute !|He’s shaking you off: jump!
+Ils sautent à terre|They’re jumping ship
+Il perd patience|He’s losing patience
+Prise d’appui|Foothold
+Remonter le courant|Upstream
+Passage à gué|Stepping stones
+Harcèlement|Harassment
+Tout le long|All the way down
+Colimaçon|Spiral staircase
+Par la face nord|North face
+Tout le chargeur|The whole magazine
+Au coude|Elbow room
+Trop tard|Too late
+Sillage|Wake
+Ciseaux|Scissors
+Lune rousse|Blood moon
+Moulin|Windmill
+Sans élan|Standing start
+Coup de feu|Gunshot
+Par-dessus|Over the top
+D’un mur à l’autre|Wall to wall
+Deux balles|Two bullets
+Contre-courant|Countercurrent
+Brisants|Breakers
+Lame de fond|Ground swell
+Embruns|Sea spray
+Moulin à vent|Tilting at windmills
+Danse|Dance
+Bûcheron|Lumberjack
+Revers de fortune|Reversal of fortune
 À genoux ! Clic gauche et droit|On its knees! Left and right click
 Il n’a plus rien à perdre|It has nothing left to lose
 Il titube : frappe|It staggers: strike
