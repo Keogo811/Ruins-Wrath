@@ -1,6 +1,6 @@
 // Les cinq grands : le Taureau d'airain et la Victoire, des géants ; la Voilée, Saturne et le Temple, des maîtres à trois vies.
 // Chacun a son corps, son pas, sa façon de tuer. Ce qu'ils partagent est dans titan.js.
-import * as T from 'three';import{Titan,Marques,Onde,V,PI,cl,al,io,pas01,dirDe,HD,HAUT,lisse,angle,son,bruit,parler,jouer,TON,fracas,plans}from'./titan.js';import{Ombres,claqueZoom}from'./epopee.js';import{ENNEMI}from'./mouvements.js';import{Ennemi}from'./ennemi.js';import{direct}from'./corps.js';import{GARDES}from'./mouvements.js';import{Rig}from'./rig.js';import{jeuMat}from'./rendu.js';import{Mains,Roue}from'./mains.js';
+import * as T from 'three';import{percer}from'./percer.js';import{Titan,Marques,Onde,V,PI,cl,al,io,pas01,dirDe,HD,HAUT,lisse,angle,son,bruit,parler,jouer,TON,fracas,plans}from'./titan.js';import{Ombres,claqueZoom,cadrer}from'./epopee.js';import{ENNEMI}from'./mouvements.js';import{Ennemi}from'./ennemi.js';import{direct}from'./corps.js';import{GARDES}from'./mouvements.js';import{Rig}from'./rig.js';import{jeuMat}from'./rendu.js';import{Mains,Roue}from'./mains.js';
 const Q=()=>new T.Quaternion(),D=PI/180,sg=()=>Math.random()<.5?1:-1,un=L=>L[Math.random()*L.length|0],E_=(x,y,z)=>Q().setFromEuler(new T.Euler(x*D,y*D,z*D,'YXZ')),MORT_=V(0,-60,0);
 const gm=new T.DataTexture(new Uint8Array([112,112,184,255]),4,1,T.RedFormat);gm.needsUpdate=true;
 /** Un os placé dans le monde : position, orientation, taille. */
@@ -18,14 +18,14 @@ export class Taureau extends Titan{
  entrer(dt,J,u){const h=J.heros,t=this.t;this.capT=Math.atan2(h.pos.x-this.tp.x,h.pos.z-this.tp.z);const sab=k=>{if((this.gr_||0)<k&&t>[0,.35,.95,1.45][k]){this.gr_=k;const p=this.loc(.21,0,.40).setY(.05);J.fx.poussiere(p,12,.5,4);J.fx.debris(p,dirDe(this.capT).multiplyScalar(-7).setY(4),12,.05,.2,3,3);J.part.etincelles(p,HAUT,30,'#ff8a1a',1.8);son('sol',{h:.45});son('gros',{v:.5,h:.7});J.secouer(.012)}};sab(1);sab(2);sab(3);if(t>3.0&&!this.pr_){this.pr_=1;son('geant',{h:.5});son('geant',{h:.75,v:.6});bruit('cielbrise',{v:.4})}if(t>4.05&&this.pr_<2){this.pr_=2;const p=this.loc(0,0,.75).setY(0);this.ruer(J);fracas(J,p,2,{c:'#ff8a1a'});J.creuser(p.clone(),2.6);J.part.fissure(p,8)}}
  /** Le sabot, les naseaux, puis tout le corps debout contre le soleil. */
  plansEntree(J){const S=()=>this.loc(.21,.05,.45),M=()=>this.rig.os('tete',V(),0,-.10,.42);return[
-  {d:1.75,f:(t,u)=>({p:S().addScaledVector(dirDe(this.capT+.9),2.0-.3*u).setY(.28),r:S().setY(.55+.5*u),f:46,ro:.05})},
-  {d:1.25,debut:()=>{son('recharge',{h:.35,v:.8})},f:(t,u)=>{const m=M(),d=dirDe(this.capT+.22);if(Math.random()<.35)J.part.etincelles(m,d.clone().multiplyScalar(1.5).setY(-.3),2,'#ff6a10',1.6);return{p:m.clone().addScaledVector(d,3.1-.5*u).add(V(0,-.9,0)),r:m.clone().add(V(0,.35,0)),f:claqueZoom(t-.5,52,30),ro:-.05}}},
-  {d:1.05,f:(t,u)=>({p:this.cA(.18+.1*u,7.2,.25),r:this.ancre(1).lerp(this.ancre(2),.55).add(V(0,.3,0)),f:70-6*u,ro:-.04})},
-  {d:1.55,on:[[.05,()=>J.carte('Le Taureau d’airain')]],f:(t,u)=>({p:this.cA(.55,9.5+1.5*u,.35),r:this.ancre(1).setY(2.4+.6*(1-u)),f:60-6*u+14*Math.exp(-t*5),ro:.06})}]}
+  {d:1.75,f:(t,u)=>({p:S().addScaledVector(dirDe(this.capT+.95),6.2-.9*u).setY(.42),r:S().setY(1.5+.9*u),f:50,ro:.05})},
+  {d:1.25,debut:()=>{son('recharge',{h:.35,v:.8})},f:(t,u)=>{const m=M(),d=dirDe(this.capT+.30);if(Math.random()<.35)J.part.etincelles(m,d.clone().multiplyScalar(1.5).setY(-.3),2,'#ff6a10',1.6);return{p:m.clone().addScaledVector(d,6.4-.7*u).add(V(0,-1.9,0)),r:m.clone().add(V(0,.55,0)),f:claqueZoom(t-.5,56,38),ro:-.05}}},
+  {d:1.05,f:(t,u)=>this.G(.42,{z:1.06-.06*u,ro:-.04})},
+  {d:1.55,on:[[.05,()=>J.carte('Le Taureau d’airain')]],f:(t,u)=>{const g=this.GH(-.27,{z:1+.10*u,ro:.05});g.f+=9*Math.exp(-t*6);return g}}]}
  plansEveil(J){return[
-  {d:.85,f:(t,u)=>({p:this.loc(.55,.06,1.35).setY(.3),r:this.ancre(2).add(V(0,.4,0)),f:66-14*u,ro:.12})},
-  {d:.75,f:(t,u)=>({p:this.cA(2.6,8.5,.3),r:this.ancre(1),f:60+14*Math.exp(-t*7),ro:-.08})},
-  {d:1.1,f:(t,u)=>({p:this.cH(3.6-.8*u,1.1,.32),r:this.ancre(1).lerp(this.ancre(2),.5),f:56+14*Math.exp(-t*4)})}]}
+  {d:.95,f:(t,u)=>this.G(.75,{z:1.12-.12*u,ro:.08})},
+  {d:.75,f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT-.45),7.5-.6*u).add(V(0,-1.8,0)),r:m,f:48+12*Math.exp(-t*7),ro:-.06}}},
+  {d:1.1,f:(t,u)=>this.GH(.38,{z:1.08-.08*u})}]}
  ruer(J){const p=this.ancre(2);son('geant',{h:.62});son('geant',{h:.9,v:.6});J.fx.onde(this.tp.clone().setY(.05),16,.8);J.trembler?.(.7);J.secouer(.03);for(let i=0;i<30;i++)J.part.etincelles(p.clone().add(V(al(-1,1),al(-.5,1),al(-1,1))),HAUT,2,'#ff8a1a',2.2)}
  roder(dt,J,Dd,cap){/* il tourne au pas, puis se met en ligne */const d=Dd-9;this.tourner_(cap+(Dd<15?cl((15-Dd)/15)*1.0*(this.cote_||1):0),1.7,dt);const v=(Dd>9?6.4:3.0)*(this.rage?1.25:1)*J.dif.v;this.tp.addScaledVector(dirDe(this.capT),v*dt);this.v=v;if(Math.random()<dt*.3)this.cote_=-(this.cote_||1)}
  choisir(J,Dd,cap){const a=Math.abs(angle(this.capT,cap));let L;if(a>1.9&&Dd<10)L=['ruade','volte'];else if(a>.9){this.att=.10;this.tourner_(cap,4,.1);return}else L=Dd>12?['charge','charge','bondit','souffle','laboure']:Dd>7?['souffle','pietine','charge','cornes','bondit','laboure']:['cornes','cornes','pietine','volte'];if(this.rage)L.push('bondit','volte');let n=un(L);if(n==this.dern)n=un(L.filter(q=>q!=n))||n;this[n](J,cap)}
@@ -102,14 +102,15 @@ export class Victoire extends Titan{
  entrer(dt,J,u){const h=J.heros,t=this.t,a=Math.atan2(h.pos.x-this.tp.x,h.pos.z-this.tp.z);this.capT=a;this.v=t<3.4?5:0;if(!this.gr_&&t>.2){this.gr_=1;son('geant',{h:.42});bruit('bois',{v:.9})}if(t>2.0&&t<3.4&&Math.random()<dt*40)J.fx.poussiere(this.loc(al(-.4,.4),0,1.1).setY(.1),3,.7,3);for(const[k,q]of this.AR.entries()){q.vise=t>2.1+k*.22&&t<5.6?1:0}if(t>3.75&&this.gr_<2){this.gr_=2;son('geant',{h:.6});son('esquive',{h:.3});bruit('cielbrise',{v:.6});J.enc=.10;J.fx.onde(this.tp.clone().setY(.05),30,.9);J.trembler?.(.9);for(let i=0;i<18;i++)J.fx.trait(this.ancre(1).add(V(al(-9,9),al(-2,6),al(-3,3))),al(3,7))}}
  /** Une étrave passe au-dessus de toi. Le reste suit. */
  plansEntree(J){return[
-  {d:2.0,f:(t,u)=>{const q=this.loc(.10,0,1.25).setY(.24);return{p:q,r:this.loc(-.05,.55,.55+.25*(1-u)).add(V(0,1.2,0)),f:78,ro:.10}}},
-  {d:1.35,f:(t,u)=>{const a=this.loc(.95,.98,1.0-1.1*u);return{p:a,r:this.loc(.16,.98,.30-.95*u),f:50,ro:-.04}}},
-  {d:1.55,on:[[.45,()=>J.carte('La Victoire')]],f:(t,u)=>{const f=dirDe(this.capT);return{p:this.J.heros.pos.clone().addScaledVector(f,4.2+.6*u).add(V(f.z,0,-f.x).multiplyScalar(1.6)).setY(.32),r:this.ancre(1).lerp(this.J.heros.pos.clone().setY(1.6),.30).add(V(0,1.0,0)),f:t<.38?74:claqueZoom(t-.38,74,50,.16)}}},
-  {d:1.5,f:(t,u)=>({p:this.cA(.42-.22*u,15,.4),r:this.ancre(2).add(V(0,-1.5*u,0)),f:46-6*u,ro:.05})}]}
+  {d:2.0,f:(t,u)=>this.GH(.95-.30*u,{z:1.10-.06*u,fov:54,ro:.05})},
+  {d:1.35,f:(t,u)=>({p:this.loc(1.55-.15*u,.95,1.55-1.2*u),r:this.loc(.10,.92,.10-.75*u),f:54,ro:-.04})},
+  {d:1.55,on:[[.45,()=>J.carte('La Victoire')]],f:(t,u)=>{const g=this.GH(-.30,{z:1.02});g.f=t<.38?g.f+16:claqueZoom(t-.38,g.f+16,g.f,.16);return g}},
+  {d:1.5,f:(t,u)=>this.G(.55-.2*u,{z:1.12-.12*u,ro:.04})}]}
+ env(){const L=super.env();for(const s of[-1,1])L.push(this.loc(.55*s,1.25,-.1),this.loc(.45*s,.1,.2));return L}
  plansEveil(J){return[
-  {d:.85,f:(t,u)=>({p:this.loc(.42,.10,1.25).setY(.3),r:this.ancre(2),f:72-10*u,ro:.12})},
-  {d:.80,f:(t,u)=>({p:this.ancre(2).addScaledVector(dirDe(this.capT+.35),13-2*u).add(V(0,-7,0)),r:this.ancre(2),f:46+16*Math.exp(-t*6),ro:-.06})},
-  {d:1.05,f:(t,u)=>({p:this.cH(4.6-u,1.2,.32),r:this.ancre(1).lerp(this.ancre(2),.4),f:60+12*Math.exp(-t*4)})}]}
+  {d:.95,f:(t,u)=>this.G(.8,{z:1.10-.10*u,ro:.08})},
+  {d:.80,f:(t,u)=>({p:this.ancre(2).addScaledVector(dirDe(this.capT+.35),15-2*u).add(V(0,-6.4,0)),r:this.ancre(2).add(V(0,-.6,0)),f:44+12*Math.exp(-t*6),ro:-.05})},
+  {d:1.05,f:(t,u)=>this.GH(.34,{z:1.08-.08*u})}]}
  roder(dt,J,Dd,cap){/* elle navigue : le flanc offert, puis la proue */const w=cap+(Dd<17?1.15*(this.cote_||1):0);this.tourner_(w,1.15,dt);const v=(this.pv<this.pv0*.5?8.4:6.6)*J.dif.v;this.v=v;this.tp.addScaledVector(dirDe(this.capT),v*dt);const l=Math.hypot(this.tp.x,this.tp.z);if(l>21){const c=Math.atan2(-this.tp.x,-this.tp.z);this.tourner_(c,1.6,dt)}if(Math.random()<dt*.12)this.cote_=-(this.cote_||1);if(Math.random()<dt*14)J.fx.poussiere(this.loc(al(-.4,.4),0,al(-1,1)).setY(.05),2,.45,2)}
  choisir(J,Dd,cap){const a=Math.abs(angle(this.capT,cap)),fl=a>.7&&a<2.4,f=this.pv<this.pv0*.55;let L=Dd<9.5&&fl?['rames','rames','tourbillon']:Dd<8?['bourrasque','plumes','tourbillon','envol']:['eperon','plumes','plumes','bourrasque','envol'];if(f)L.push('envol','tourbillon');if(a>1.1)L=L.filter(q=>q!='eperon');let n=un(L);if(n==this.dern)n=un(L.filter(q=>q!=n))||'plumes';this[n](J,cap)}
  /** Elle quitte le sol, coque et rames, et retombe sur toi. */
@@ -170,15 +171,15 @@ export class Voilee extends Titan{
   if(t>3.45&&!this.g2_){this.g2_=1;son('geant',{h:1.3,v:.6});son('lame',{h:.5});bruit('cielbrise',{v:.7});J.enc=.12;J.fx.onde(this.tp.clone().setY(.05),26,1);J.trembler?.(.6);for(let k=0;k<7;k++)J.part.encre(this.tp.clone().setY(1+k*1.3),24,1.8,HAUT)}}
  /** Un ourlet qui glisse. Des mains qui l'attendent. Puis douze épées, d'un coup. */
  plansEntree(J){return[
-  {d:1.9,f:(t,u)=>{const f=dirDe(this.capT),s=V(f.z,0,-f.x);return{p:this.tp.clone().addScaledVector(f,5.5-.5*u).addScaledVector(s,5.6).setY(.26),r:this.tp.clone().addScaledVector(s,.6).setY(1.5+.7*u),f:44,ro:-.05}}},
-  {d:1.35,f:(t,u)=>{const a=this.cA(.62,8.6,.30);return{p:a,r:this.tp.clone().setY(2.6+2.0*u),f:64,ro:.07}}},
-  {d:1.65,on:[[.35,()=>J.carte('La Voilée')]],f:(t,u)=>{const k=t<.2?0:io((t-.2)/.14);return{p:this.cH(6.4-1.4*u,1.2,.34),r:this.ancre(2).lerp(this.J.heros.pos.clone().setY(1.4),.42),f:72-28*k}}},
-  {d:.85,debut:()=>{son('alerte',{h:.5})},f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT+.12),6).add(V(0,-1.6,0)),r:m,f:claqueZoom(t-.08,50,20),ro:.04}}},
-  {d:.85,f:(t,u)=>({p:this.cH(2.6,1.0,.45),r:this.ancre(1).lerp(this.ancre(2),.35),f:52-3*u})}]}
+  {d:1.9,f:(t,u)=>{const f=dirDe(this.capT),s=V(f.z,0,-f.x);return{p:this.tp.clone().addScaledVector(f,8.6-.8*u).addScaledVector(s,6.8).setY(.34),r:this.tp.clone().addScaledVector(s,.4).setY(2.3+1.0*u),f:52,ro:-.05}}},
+  {d:1.35,f:(t,u)=>this.G(.62,{z:1.14-.10*u,ro:.06})},
+  {d:1.65,on:[[.35,()=>J.carte('La Voilée')]],f:(t,u)=>{const g=this.GH(.26,{z:1.10-.08*u,fov:46});g.f+=20*(t<.2?1:1-io((t-.2)/.14));return g}},
+  {d:.85,debut:()=>{son('alerte',{h:.5})},f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT+.14),9.5).add(V(0,-2.4,0)),r:m,f:claqueZoom(t-.08,52,27),ro:.04}}},
+  {d:.85,f:(t,u)=>this.GH(-.24,{z:1.02})}]}
  plansEveil(J){return[
-  {d:.80,f:(t,u)=>({p:this.J.heros.pos.clone().addScaledVector(dirDe(this.capT),-2.6).setY(.35).add(V(1.2,0,0)),r:this.J.heros.os('spine03').add(V(0,.3,0)),f:48,ro:.10})},
-  {d:.75,debut:()=>{const p=this.tp;for(let k=0;k<10;k++){const a=k/10*6.28;this.OM.lever(p.clone().addScaledVector(dirDe(a),3.4),a,1.9,1.4)}},f:(t,u)=>({p:this.cA(.35,5.4,.3),r:this.ancre(2),f:76-6*u+14*Math.exp(-t*7),ro:-.12})},
-  {d:1.15,f:(t,u)=>({p:this.cH(7-1.5*u,1.4,.4),r:this.ancre(2).lerp(this.ancre(1),.5),f:44+18*Math.exp(-t*4)})}]}
+  {d:.80,f:(t,u)=>this.G(.55,{z:1.14-.12*u,ro:.08})},
+  {d:.85,debut:()=>{const p=this.tp;for(let k=0;k<10;k++){const a=k/10*6.28;this.OM.lever(p.clone().addScaledVector(dirDe(a),3.4),a,1.3,1.4)}},f:(t,u)=>{const g=this.G(-.35,{z:1.18-.08*u,ro:-.07,bas:.9});g.f+=10*Math.exp(-t*7);return g}},
+  {d:1.15,f:(t,u)=>this.GH(.26,{z:1.10-.10*u})}]}
  roder(dt,J,Dd,cap){/* elle glisse, sans un pas, toujours tournée vers toi ; parfois elle n'est plus où tu regardes */this.tourner_(cap,4.6,dt);const f=dirDe(cap),s=V(f.z,0,-f.x).multiplyScalar(this.cote_||1),d=Dd-8.5;this.elan=(this.elan||0)*Math.exp(-3.2*dt);const v=V().addScaledVector(s,4.6+11*this.elan).addScaledVector(f,cl(d*1.4,-5.5,8.5)).multiplyScalar(J.dif.v*(1+.14*this.phase));this.tp.addScaledVector(v,dt);if(Math.random()<dt*.55){this.cote_=-(this.cote_||1);this.elan=1;for(let k=0;k<4;k++)J.part.encre(this.tp.clone().setY(k*2),10,1.3,HAUT);son('esquive',{v:.4,h:.5})}}
  choisir(J,Dd,cap){const p=this.phase,L=Dd<6.5?['manche','manche','etreinte','cercle','mains']:Dd>13?['ouvre','pluie','passe','mains','etreinte']:['pluie','ouvre','etreinte','manche','mains','passe'];if(p>=1)L.push('cri','passe','noces');if(p>=2)L.push('noces','ouvre','mains','passe');let n=un(L);if(n==this.dern)n=un(L.filter(q=>q!=n));this[n](J,cap)}
  /** Le sol n'est plus à toi : des mains le percent là où tu passes, puis deux géantes se referment. */
@@ -247,15 +248,16 @@ export class Saturne extends Titan{
  entrer(dt,J,u){const h=J.heros,t=this.t;this.capT=Math.atan2(h.pos.x-this.tp.x,h.pos.z-this.tp.z);if(!this.gr_){this.gr_=1;this.pas0=this.tp.clone().addScaledVector(dirDe(this.capT),-9);son('geant',{h:.36})}this.tp.copy(this.pas0).addScaledVector(dirDe(this.capT),9*pas01(.2,3.0,t));const pose=(k,g)=>{if((this.g3_||0)<k){this.g3_=k;const p=this.loc(g?.50:-.42,0,.82).setY(0);fracas(J,p,1.1,{c:'#ff6a1a'});J.creuser(p.clone(),1.5);J.part.fissure(p,4);son('pasgeant')}};if(t>.55)pose(1,1);if(t>1.35)pose(2,0);if(t>2.15)pose(3,1);if(t>4.35&&!this.g2_){this.g2_=1;this.croquer(J);J.enc=.06;/* un morceau roule jusqu'à toi */const q=this.ancre(2),b=h.pos.clone().addScaledVector(dirDe(this.capT+PI),1.6).setY(.3);for(let k=0;k<3;k++)J.fx.debris(q,b.clone().sub(q).multiplyScalar(.9).setY(2+k),1,.16,.26,1,3)}if(t>5.55&&this.g2_<2){this.g2_=2;son('geant',{h:.5});son('geant',{h:.8});bruit('cielbrise',{v:.6});J.trembler?.(1);J.secouer(.035);J.enc=.12;J.fx.onde(this.tp.clone().setY(.05),32,1);J.part.fissure(this.loc(0,0,.8).setY(0),7)}}
  /** Une main. L'autre. Puis ce qu'il tient dans la seconde. */
  plansEntree(J){return[
-  {d:1.75,f:(t,u)=>{const f=dirDe(this.capT),p=this.pas0?this.pas0.clone().addScaledVector(f,11.5):this.tp;return{p:p.clone().add(V(f.z,0,-f.x).multiplyScalar(1.2)).setY(.28),r:this.loc(.30,.10+.25*u,.70),f:56,ro:.06}}},
-  {d:1.35,f:(t,u)=>({p:this.cH(1.5,-1.0,.30),r:this.ancre(2).lerp(this.ancre(1),.3),f:66,ro:-.05})},
-  {d:1.65,f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT+.55),6.2-.8*u).add(V(0,-1.9,0)),r:m.clone().add(V(0,-.2,0)),f:t<1.25?44:claqueZoom(t-1.25,44,26),ro:.05}}},
-  {d:.65,f:(t,u)=>({p:this.J.heros.pos.clone().addScaledVector(dirDe(this.capT+PI),1.9).add(V(.6,0,0)).setY(.55),r:this.J.heros.os('spine01').add(V(0,.3,0)),f:46})},
-  {d:1.8,on:[[.18,()=>J.carte('Saturne')]],f:(t,u)=>({p:this.cH(4.6+1.5*u,.7,.28),r:this.ancre(2).lerp(this.ancre(1),.4),f:74-26*io((t-.12)/.16),ro:-.04*Math.sin(t*22)*Math.exp(-t*2)})}]}
+  {d:1.75,f:(t,u)=>this.G(.85-.25*u,{z:1.16-.10*u,ro:.05})},
+  {d:1.35,f:(t,u)=>this.GH(-.30,{z:1.06-.06*u,fov:44,ro:-.04})},
+  {d:1.65,f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT+.55),9.2-.8*u).add(V(0,-2.3,0)),r:m.clone().add(V(0,-.3,0)),f:t<1.25?50:claqueZoom(t-1.25,50,33),ro:.05}}},
+  {d:.65,pres:1,f:(t,u)=>({p:this.J.heros.pos.clone().addScaledVector(dirDe(this.capT+PI),2.6).add(V(.7,0,0)).setY(.55),r:this.J.heros.os('spine01').add(V(0,.25,0)),f:46})},
+  {d:1.8,on:[[.18,()=>J.carte('Saturne')]],f:(t,u)=>{const g=this.GH(.24,{z:1+.10*u,ro:-.03*Math.sin(t*22)*Math.exp(-t*2)});g.f+=18*(1-io((t-.12)/.16));return g}}]}
+ env(){const L=super.env();L.push(this.ancre(2).add(V(0,2.6,0)));return L}
  plansEveil(J){return[
-  {d:.85,f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT-.4),5.5).setY(.5),r:m,f:50-12*u,ro:.08}}},
-  {d:.75,debut:()=>{for(let k=0;k<12;k++){const a=k/12*6.28;this.OM.lever(this.tp.clone().addScaledVector(dirDe(a),5+(k%2)*1.6),a,2.0,1.3)}},f:(t,u)=>({p:this.cA(PI*.82,13,.4),r:this.ancre(1).add(V(0,1.5,0)),f:64+12*Math.exp(-t*6),ro:-.06})},
-  {d:1.1,f:(t,u)=>({p:this.cH(5.4-1.2*u,1.2,.32),r:this.ancre(2).lerp(this.ancre(1),.4),f:52+16*Math.exp(-t*4)})}]}
+  {d:.90,f:(t,u)=>{const m=this.ancre(2);return{p:m.clone().addScaledVector(dirDe(this.capT-.45),9.5).add(V(0,-2.2,0)),r:m.clone().add(V(0,.3,0)),f:54-10*u,ro:.07}}},
+  {d:.85,debut:()=>{for(let k=0;k<12;k++){const a=k/12*6.28;this.OM.lever(this.tp.clone().addScaledVector(dirDe(a),5+(k%2)*1.6),a,1.35,1.3)}},f:(t,u)=>{const g=this.G(.45,{z:1.16-.06*u,ro:-.06,bas:.9});g.f+=9*Math.exp(-t*6);return g}},
+  {d:1.1,f:(t,u)=>this.GH(.26,{z:1.10-.10*u})}]}
  croquer(J){const p=this.ancre(2);son('brise',{h:.7});son('gros',{h:.7});J.fx.debris(p,V(0,2,0).addScaledVector(dirDe(this.capT),2),26,.05,.24,3,4);J.part.etincelles(p,HAUT,20,'#ff6a1a',1.6)}
  roder(dt,J,Dd,cap){/* il tourne autour de toi à quatre pattes, par à-coups, comme une araignée */this.tourner_(cap+.55*(this.cote_||1)*cl((13-Dd)/8),2.6+.4*this.phase,dt);if(Math.random()<dt*.5)this.cote_=-(this.cote_||1);const f=dirDe(cap),s=V(f.z,0,-f.x).multiplyScalar(this.cote_||1),sac=.45+.9*Math.max(0,Math.sin(this.pose_*3.1)),v=V().addScaledVector(f,cl((Dd-9)*1.3,-5,10)).addScaledVector(s,5.2).multiplyScalar(J.dif.v*sac*(1+.12*this.phase));this.tp.addScaledVector(v,dt);this.v=v.length()}
  choisir(J,Dd,cap){const p=this.phase;if(Math.abs(angle(this.capT,cap))>1.0){this.att=.1;this.tourner_(cap,4,.1);return}const L=Dd>13?['bond','bond','eboulis','rampe','ombres','cerceau']:Dd<7?['cage','faux','poings','moulin','bond']:['faux','poings','cage','rampe','ombres','moulin','bond','cerceau'];if(this.pv<this.pv0*.6&&this.mange<1+p)L.push('devore');if(p>=1&&this.horl<=0)L.push('horloge','horloge');if(p>=1)L.push('ombres','rampe','moulin');let n=un(L);if(n==this.dern)n=un(L.filter(q=>q!=n));this[n](J,cap)}
@@ -331,14 +333,14 @@ export class Temple extends Titan{
   if(t>3.55&&this.gr_<2){this.gr_=2;son('esquive',{h:.6});son('sol',{h:1.3})}if(t>5.35&&!this.g2_){this.g2_=1;son('geant',{h:.5});son('geant',{h:.8,v:.7});son('brise',{h:.5});bruit('cielbrise',{v:.6});J.enc=.12;J.trembler?.(1);J.secouer(.035);J.fx.onde(this.tp.clone().setY(.05),30,.9)}}
  /** Des colonnes défilent. Puis un temple, bien tranquille, qui déroule son tapis. Il ne faut pas entrer. */
  plansEntree(J){return[
-  {d:3.0,f:(t,u)=>{const h=this.J.heros,a=(this.a0_??=this.capT)+t*.55;return{p:h.pos.clone().addScaledVector(dirDe(a),2.6).setY(.34),r:h.pos.clone().setY(2.1+.6*u),f:66,ro:.05*Math.sin(t*2)}}},
-  {d:2.05,f:(t,u)=>({p:this.cH(3.6-.4*u,-1.1,.7),r:this.tp.clone().setY(3.8+.3*u),f:t<1.2?58:claqueZoom(t-1.2,58,44)})},
-  {d:1.15,on:[[.42,()=>J.carte('Le Temple')]],f:(t,u)=>({p:this.cH(1.2,-1.0,.26),r:this.ancre(2).add(V(0,.4,0)),f:t<.30?78:claqueZoom(t-.30,78,52,.15),ro:-.05})},
-  {d:1.2,f:(t,u)=>({p:this.cA(.8-.25*u,13,.35),r:this.ancre(2).lerp(this.ancre(1),.25),f:52-6*u,ro:.06})}]}
+  {d:3.0,debut:()=>{this.a0_=null},f:(t,u)=>{const a=(this.a0_??=this.capT)+t*.40;return cadrer(J,this.m.cam,[...this.env(),this.J.heros.pos.clone(),this.J.heros.pos.clone().add(V(0,2.1,0))],dirDe(a+.6),{fov:60,min:7,bas:.6,ro:.04*Math.sin(t*2)})}},
+  {d:2.05,f:(t,u)=>{const g=this.GH(-.24,{z:1.06-.04*u,bas:.8});if(t>1.2)g.f=claqueZoom(t-1.2,g.f,g.f*.80);return g}},
+  {d:1.15,on:[[.42,()=>J.carte('Le Temple')]],f:(t,u)=>{const g=this.GH(.30,{z:1,ro:-.04});g.f+=18*(1-io((t-.30)/.15));return g}},
+  {d:1.2,f:(t,u)=>this.G(.7-.2*u,{z:1.12-.10*u,ro:.05})}]}
  plansEveil(J){return[
-  {d:.85,f:(t,u)=>({p:this.tp.clone().addScaledVector(dirDe(this.capT+.5),6).setY(.3),r:this.ancre(2),f:62-12*u,ro:.10})},
-  {d:.80,f:(t,u)=>({p:this.cH(1.7,-1.5,.26),r:this.ancre(2).add(V(0,.8,0)),f:70+12*Math.exp(-t*6),ro:-.08})},
-  {d:1.05,f:(t,u)=>({p:this.cA(1.1,17-2*u,.4),r:this.ancre(1).lerp(this.ancre(2),.5),f:50})}]}
+  {d:.95,f:(t,u)=>this.G(.6,{z:1.12-.12*u,ro:.08})},
+  {d:.80,f:(t,u)=>{const g=this.G(-.45,{z:1.02-.06*u,ro:-.06});g.f+=10*Math.exp(-t*6);return g}},
+  {d:1.05,f:(t,u)=>this.GH(.36,{z:1.10-.10*u})}]}
  tourner2(c,w,dt){this.tourner_(c,w,dt)}
  avancer(dt,v){this.tp.addScaledVector(dirDe(this.capT),v*dt);this.v=v;const l=Math.hypot(this.tp.x,this.tp.z);if(l>26)this.tourner_(Math.atan2(-this.tp.x,-this.tp.z),4,dt)}
  roder(dt,J,Dd,cap){/* il ne s'arrête jamais : il tourne autour de toi, et son corps suit */const R=13-1.5*this.phase,w=cap+(Dd<R+3?1.35-.5*cl((Dd-R)/3):.30)*this.orb+.45*Math.sin(this.pose_*3.4);this.tourner_(w,3.8,dt);this.avancer(dt,(14+2.2*this.phase)*(1+.25*Math.sin(this.pose_*2.3))*J.dif.v);if(Math.random()<dt*.16)this.orb*=-1}
@@ -414,4 +416,4 @@ export const estTitan=c=>c in TITANS;
 export function titans(J,{s,fxg,m,fx,charger,cloner,st,EN,TROUPE,chauffe}){const mk=new Marques(fxg),ombres=new Ombres(fxg),ON=Array.from({length:5},()=>new Onde(fxg)),P={};
  const statue=()=>{const X=cloner(st.x);return X},vide=()=>{const X=statue(),L=[];X.traverse(o=>o.isMesh&&L.push(o));for(const o of L)o.parent.remove(o);return X};
  const archers=()=>Array.from({length:4},()=>{const X=statue(),a=new Archer(X,st.infos,s);a.fen0=a.fen;a.vis=1;a.mat=[];X.traverse(o=>{if(o.isMesh){const b=st.brut[o.name];o.material=jeuMat(b.clone());fx.matieres.set(o.material,b);a.mat.push(o.material)}});s.add(a.g);a.g.visible=false;EN.push(a);return a});
- return{mains(a,b){const r=new Roue(vide(),st.infos,{s,fxg,m,mk,ondes:ON},s,fxg);r.fen0=r.fen;r.vis=1;r.J=J;s.add(r.g);r.g.visible=false;EN.push(r);return new Mains(J,a,b,r)},/** Construit le monstre une fois pour toutes. */prendre:c=>P[c]??=(async()=>{const d=TITANS[c],x=await charger(d.n),rig=new Rig(x,cloner,d.e),k=new d.K(vide(),st.infos,{rig,s,fxg,m,mk,ondes:ON,archers,ombres});k.code=c;k.fen0=k.fen;k.vis=1;k.mat=[...rig.mats,...rig.feu];k.lot={g:rig.g};k.amb=d.amb;s.add(k.g);k.g.visible=false;k.J=J;EN.push(k);TROUPE[c]=[k];await chauffe?.(rig.g);return k})(),ranger(){mk.zero();ombres.vider();for(const o of ON){o.on=false;o.o.visible=false}for(const c in TROUPE)if(estTitan(c))for(const k of TROUPE[c])if(k.etat!='mort'){k.effacer();k.scene=null}J.boss=null}}}
+ return{mains(a,b){const r=new Roue(vide(),st.infos,{s,fxg,m,mk,ondes:ON},s,fxg);r.fen0=r.fen;r.vis=1;r.J=J;s.add(r.g);r.g.visible=false;EN.push(r);return new Mains(J,a,b,r)},/** Construit le monstre une fois pour toutes. */prendre:c=>P[c]??=(async()=>{const d=TITANS[c],x=await charger(d.n),rig=new Rig(x,cloner,d.e),k=new d.K(vide(),st.infos,{rig,s,fxg,m,mk,ondes:ON,archers,ombres});k.code=c;k.fen0=k.fen;k.vis=1;k.mat=[...rig.mats,...rig.feu];k.lot={g:rig.g};k.amb=d.amb;s.add(k.g);k.g.visible=false;k.J=J;percer(rig.g,2);k.troue=1;EN.push(k);TROUPE[c]=[k];await chauffe?.(rig.g);return k})(),ranger(){mk.zero();ombres.vider();for(const o of ON){o.on=false;o.o.visible=false}for(const c in TROUPE)if(estTitan(c))for(const k of TROUPE[c])if(k.etat!='mort'){k.effacer();k.scene=null}J.boss=null}}}

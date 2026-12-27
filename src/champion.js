@@ -66,7 +66,7 @@ export class Champion extends Ennemi{
   if(D<11.5&&r<.62)return r<.34?(f>1?['bond','taille','revers']:['bond']):f>1?['traine','tour','revers']:['traine','revers'];return f&&r<.95?(f>1?['onde','onde2','onde']:['onde','onde2']):[]}
  /** Il se tient au-dessus de l'instant : il salue, il invite. Le toucher pendant ce temps est une faute. */
  braver(J,n){this.morgue=n;this.t=0;this.passer(n+J.n++,.16)}
- agir(dt,J,h,D,cap){const f=this.phase;if(this.halo){this.halo.but=.72+.24*f+(this.etat=='eveil'?.5:0);if(this.rouge)this.halo.fort=Math.max(this.halo.fort,.8)}this.dH=D;if(D<12&&h.etat!='exec')J.recul=Math.max(J.recul,.85);this.majOndes(dt,J,h);this.allonge=this.vagueD?40:4.8;this.loin=this.vagueD?34:12;
+ agir(dt,J,h,D,cap){const f=this.phase;if(this.halo){this.halo.but=.26+.07*f+(this.etat=='eveil'?.7:0);if(this.rouge)this.halo.fort=Math.max(this.halo.fort,.35)}this.dH=D;if(D<12&&h.etat!='exec')J.recul=Math.max(J.recul,.85);this.majOndes(dt,J,h);this.allonge=this.vagueD?40:4.8;this.loin=this.vagueD?34:12;
   // la lame reste chaude d'une vie à l'autre
   if(f>0&&this.etat!='faible'&&Math.random()<dt*(f>1?26:11)){const p=this.lame();if(p)J.part.etincelles(p[0].lerp(p[1],Math.random()),V(0,.5,0),1,'#ff3a2a',.8)}
   if(this.etat=='eveil'){this.t+=dt;return this.renaitre(dt,J,h)}const v=J.dif.v*(1+.07*f)*(this.pv<this.pv0*.45?1.06:1);this.t+=dt;this.ouvert-=dt;if((this.tg_=(this.tg_||0)-dt)<0&&this.etat=='marche')this.garde=Math.max(0,this.garde-dt*(5+7*this.pv/this.pv0));
