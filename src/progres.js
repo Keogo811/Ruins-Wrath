@@ -15,7 +15,7 @@ export const EXPLOITS=[
  ['goliath',()=>c('geants')>=8,['Goliath, again','Bring down 8 giants'],['Goliath, encore','Abats 8 géants'],()=>[c('geants'),8]],
  ['roi',()=>c('champion')>=1,['Dethroned','Defeat the Champion'],['Détrôné','Bats le Champion']],
  ['trois',()=>['brother','kitsune','cuman'].every(n=>D.c['duel_'+n]),['All three','Win a duel against each fighter'],['Les trois','Gagne un duel contre chaque combattant'],()=>[['brother','kitsune','cuman'].filter(n=>D.c['duel_'+n]).length,3]],
- ['tous',()=>['k','B','S','M','H','T','V'].every(n=>D.c['duel_'+n]),['Nothing above me','Beat all seven masters in a duel'],['Rien au-dessus','Bats les sept maîtres en duel'],()=>[['k','B','S','M','H','T','V'].filter(n=>D.c['duel_'+n]).length,7]],
+ ['tous',()=>['P','k','B','S','M','H','T','V'].every(n=>D.c['duel_'+n]),['Nothing above me','Beat all eight masters in a duel'],['Rien au-dessus','Bats les huit maîtres en duel'],()=>[['P','k','B','S','M','H','T','V'].filter(n=>D.c['duel_'+n]).length,8]],
  ['cour',()=>c('groupes')>=10,['Two birds, three birds','10 group executions'],['D’une pierre trois coups','10 exécutions de groupe'],()=>[c('groupes'),10]],
  ['biblio',()=>Object.values(D.ex).some(L=>L.length>=15),['Repertoire','15 different executions with one fighter'],['Répertoire','15 exécutions différentes avec un même combattant'],()=>[Math.max(0,...Object.values(D.ex).map(L=>L.length)),15]],
  ['mille',()=>c('tues')>=1000,['One man army','Bring down 1,000 enemies'],['Une armée à lui seul','Abats 1 000 ennemis'],()=>[c('tues'),1000]],

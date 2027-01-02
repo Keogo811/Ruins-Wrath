@@ -1,6 +1,6 @@
 // Chapitre I, « La chute » : l'ouverture jouable. Une règle à la fois : la situation la réclame, une consigne courte la nomme,
 // le temps s'arrête la première fois, ralentit la deuxième, puis plus rien n'aide. Deux échecs de suite, et l'aide revient.
-import * as T from 'three';import{ville,Z}from'./ville.js';import{soeur,mouler,oiseaux,traversee}from'./spectres.js';import{Acteur,angle}from'./acteur.js';import{direct}from'./corps.js';import{GARDES,ENNEMI,M,O,garde}from'./mouvements.js';import{mix,lisse,enLair,plongeon}from'./poses.js';import{son,parler,bruit,ambiance,silence,chargerRecit}from'./sons.js';import{jouer,intensite,preparerLycoris}from'./musique.js';import{lycoris}from'./lycoris.js';import{ARTS}from'./arts.js';import{peuple}from'./vie.js';import{plateau}from'./plateau.js';
+import * as T from 'three';import{ville,Z}from'./ville.js';import{soeur,mouler,oiseaux,traversee}from'./spectres.js';import{Acteur,angle}from'./acteur.js';import{direct}from'./corps.js';import{GARDES,ENNEMI,M,O,garde}from'./mouvements.js';import{mix,lisse,enLair,plongeon}from'./poses.js';import{son,parler,bruit,ambiance,silence,chargerRecit}from'./sons.js';import{jouer,intensite,preparerLycoris}from'./musique.js';import{lycoris}from'./lycoris.js';import{ARTS}from'./arts.js';import{peuple}from'./vie.js';import{plateau}from'./plateau.js';import{matin}from'./matin.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),al=(a,b)=>a+(b-a)*Math.random(),PI=Math.PI;
 /** L'oeil : bas sur l'horizon de la ville, puis levé au-dessus de la cathédrale. */
 const BAS=new T.Vector3(.10,.43,.88).normalize(),HAUT=new T.Vector3(.03,.74,.67).normalize();
@@ -124,13 +124,15 @@ export async function chapitre({J,s,cam,m,fx,part,EN,TROUPE,naitre,ui,entrees:e,
  const plan=(d,f,fin)=>({d,f,fin}),scene=(L,fin,o={})=>{R.cine={L,i:0,t:0,fin,...o};L[0].debut?.();ui.bandes(true)},vue=(p,c,fov=46,r=0)=>{cam.position.copy(p);cam.up.set(0,1,0);cam.lookAt(c);if(r)cam.rotateZ(r);if(Math.abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix()}};
  const tenir=(p,x,y,z,cap,rx,dt,rz=0)=>{const h=H();h.pos.set(x,y,z);h.cap=cap;h.piv.rotation.set(rx,0,rz);h.piv.position.y=h.hh;h.tr.maj(null,false,dt);h.afficher(p,dt)};
  const plat=plateau(m,fx,ui,()=>H().pos);const secoue=(a,t)=>V(Math.sin(t*61)*a,Math.cos(t*53)*a,Math.sin(t*47+1)*a);
- function finir(){const c=R.cine;R.cine=null;ui.file(0);ui.bandes(false);ui.noir(0,.35);tv.g.visible=false;tv.regler(0);H().piv.rotation.set(0,0,0);H().g.visible=true;H().tr.h=[];c?.fin?.()}
+ function finir(){const c=R.cine;R.cine=null;matin_?.ranger();ui.file(0);ui.bandes(false);ui.noir(0,.35);tv.g.visible=false;tv.regler(0);H().piv.rotation.set(0,0,0);H().g.visible=true;H().tr.h=[];c?.fin?.()}
+ let matin_=null;
  function ouverture(){const h=H(),Y=300,R0=tv.R;tv.g.position.set(0,Y,0);tv.g.visible=true;tv.oe.rotation.set(-.12,0,0);h.corps.vent=5;const sur=(a=.12)=>V(0,Y+R0*Math.cos(a)-.05,R0*Math.sin(a)),B=h.nom=='brother'?'L':'R';let brise=0,imp=0;
   /* son monde à lui, mort de la même façon. Personne ne l'explique */const x0=-1.2;let om=null,gx=0;
   const mort=()=>{U.recit.value=1;U.vie.value=0;U.casse.value=1;U.front.value=999;front(999,1);U.od.value.copy(HAUT);U.oR.value=.42;U.pup.value=.14;tv.g.visible=false;tv.regler(0);m.ambiance({cle:['#ffcfa0',1.5],chaud:['#ff9a5e',.8],froid:['#7a86c8',.7],voute:['#7a6a78','#2c2428',.8]})},VB=2*O.marcheB.S/(O.marcheB.appui*O.marcheB.T);
   const pas=(z,dt,v)=>{const T0=O.marcheB.T;h.phase+=v*dt/(VB*h.corps.U*T0);return direct(M.marcheB(((h.phase%1)+1)%1*T0),'L')},zoom=(t,a,b,d=.15)=>a+(b-a)*(t<=0?0:t<d?1-Math.pow(1-t/d,3):1),oeil=V(0,70,190),DZ=1.12;
   const S1=[[2.0,198.4,'recule'],[2.0,205.4,'ciel2'],[2.0,208.4,'terre'],[-3.9,199.4,'crie'],[-3.3,203.2,'ciel'],[-4.4,206.2,'tend'],[-3.2,209.2,'f3'],[-6.2,201.8,'terre'],[-6.6,207.6,'ciel2'],[-5.4,211.6,'recule'],[2.8,212.4,'f5']];
-  scene([
+  const aube=h.nom=='brother'?matin_??=matin({m,U,fx,fa,cam,H,tenir,vue,ui}):null;if(aube){ui.noir(1,0)}
+  scene([...(aube?.plans||[]),
    // il la suit. Les statues, il ne les regarde plus. Les ombres, si
    {d:10.6,K:[[0,[4.6,1.5,197.6],[-1.0,1.35,199.3],44],[5.6,[4.3,1.4,203.8],[-1.2,1.35,204.4],42],[10.6,[3.4,1.3,208.9],[-1.0,1.4,208.9],42]],debut(){mort();for(const[x,z,q]of S1)gens.ajouter({k:gens.liste.length%6,x,z,cap:al(-2,2),cyc:[q]});gens.neuf=1;ui.noir(1,0);plus(()=>ui.noir(0,1.4),.1);ambiance('vent',.7,.6);om=naitre('o',-3.1,203.1,false);if(om){om.dt0=0;om.naissance=1;om.absente=false;om.mo='arme';om.etat='marche';om.cap=1.2}gx=0},f(t,k,dt){const z=197.6+t*DZ,g=z+2.7;fa.montrer('marche',V(-.7,0,g),0,true);
      // cachée derrière une statue, elle passe la tête, le voit, et le regrette

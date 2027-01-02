@@ -16,6 +16,7 @@ Jeu d'action 3D à la troisième personne, dans le navigateur. Trois combattants
 | ![La Porcelaine éclate, son coeur reste en l'air](docs/porcelaine.webp) | ![Un, deux, trois : l'oeil s'ouvre](docs/un-deux-trois.webp) |
 | ![La Voilée : douze épées se referment en cercle, puis elle passe au travers](docs/voilee.webp) | ![Les mains d'ombre de Saturne, puis sa faux tourne](docs/saturne.webp) |
 | ![Le Temple passe par-dessus Brother, puis sort de terre](docs/temple.webp) | ![Red Kitsune, trois ennemis, un seul trait](docs/groupe.webp) |
+| ![Stone Brother relève la tête](docs/stone-brother.webp) | ![Le matin, puis l'éclat de verre : dedans, il est seul](docs/matin.webp) |
 | ![Brother monte sur le Taureau en pleine charge](docs/escalade.webp) | ![Le Temple déroule son tapis](docs/evolution/61-le-temple-invite.jpg) |
 
 **Start** lance l'ouverture, puis la campagne ; elle reprend à la dernière étape atteinte (**Continue**), et **Chapters** ouvre n'importe lequel des huit chapitres. **The Crossing** (la Traversée) se joue avec une seule vie : un pacte à signer toutes les deux vagues, un score, un bilan. **Arena** propose trente-cinq vagues d'ennemis avec les trois combattants, sans enjeu. **Duel** oppose deux combattants, l'adversaire mené par l'ordinateur, ou un combattant et l'un des sept maîtres du jeu. **Feats** liste les exploits et les couleurs qu'ils ouvrent. **Trailer** montre le jeu en une minute et demie, filmée avec le moteur du jeu. Le jeu est en anglais ; un bouton du menu le passe en français.
@@ -197,6 +198,20 @@ La **terreur** est un palier au-dessus, dans l'arène seulement. Quand la peur e
 | Grappe | Un géant fait de corps fusionnés. Chaque blessure en arrache, elle en lance, et les détachés reviennent s'agripper si on ne les achève pas |
 | Champion | Le duel, vagues 14 et 33, et la fin du chapitre V. Trois vies (deux en Facile, quatre en Impitoyable). Il faut dévier chaque coup de ses enchaînements : le dernier seulement l'ébranle. Marteler sa garde le fait riposter. Chaque vie prise le rend plus rapide, allonge ses enchaînements et ajoute des vagues d'épée, à trancher, sauter ou esquiver. Il change de garde, frappe du pommeau et du pied, salue et provoque ; quatre attaques rouges, dont la faux, qui se saute. Entre deux vies, une scène parmi trois : le poids (passer sous l'épée et lui grimper dans le dos), le marchepied (courir sur la lame plantée), l'estoc |
 
+## Stone Brother
+
+Le dernier adversaire de [Low Ruins Remastered](https://github.com/Keogo811/low-ruins-remastered), dans les duels et aux vagues 16 et 34 de l'arène. Le même uniforme que Brother, en pierre, et rien de sa façon de se battre : il ne se met pas en garde, il chasse. Trois vies en duel, une dans l'arène.
+
+| | |
+|---|---|
+| Poursuite | Il change sans cesse d'allure. Quand il ralentit, il va se jeter. Hors de vue, il court plus vite. Aux deux dernières vies, il galope à quatre pattes |
+| Murs et colonnes | Il passe au travers, en courant ou en chargeant |
+| Surprises | Il fait la statue, yeux éteints ; il plonge dans le sol et ressort dessous, par un mur ou par le ciel ; quatre statues de lui entourent le joueur, une seule respire |
+| Coups | Lame à la place du couteau, poing de roche, épaule, talon, fauchage au ras du sol, martèlement, bloc arraché du sol |
+| Prises | Trois : fracassé contre le sol, jeté à travers un mur, coups de tête. Cinq clics pour se dégager |
+| Ouvertures | L'esquiver dans une charge, le laisser s'assommer, ou briser sa garde à coups de parades |
+| Dernière vie | Il casse sa propre lame et continue à mains nues. Brother a pour lui une fin à part, sans arme |
+
 ## Les cinq grands
 
 Dans l'arène (vagues 15, 19, 24, 27 et 32) et en duel, dans un cirque sans mur, devant un public de pierre. Une marque au sol dit où le coup tombe : dorée, il se pare ; rouge, il s'esquive ou se saute. Parer use leur garde. À genoux, le combattant leur grimpe dessus et frappe là où ça compte.
@@ -337,6 +352,9 @@ Les combattants redescendent en planant : la chute se stabilise à 4,6 m/s. Le p
 | `src/epopee.js`, `src/epopee-trajets.js` | L'escalade en plein combat, les suites de coups sur les géants, le poids des impacts, les mains d'ombre et les plans |
 | `src/rig.js` | Squelettes qui ne sont pas humains, avec leur cinématique inverse |
 | `src/halo.js` | L'aura de flamme noire et les lambeaux du Champion, des maîtres et des élites |
+| `src/stone.js` | Stone Brother : corps, poursuite, coups, prises, statues, fin |
+| `src/sursaut.js` | Encore un souffle : la pierre monte sur le combattant, puis éclate |
+| `src/matin.js` | Le matin d'avant la chute, et l'éclat de verre |
 | `src/groupe.js` | Les exécutions à deux ou trois ennemis |
 | `src/elites.js` | Les dernières formes de la Porcelaine et de la Fileuse |
 | `src/accueil.js` | L'accueil : boucles filmées, pan d'encre, particules |
@@ -482,6 +500,22 @@ Les cinq grands ne donnaient pas l'impression d'être grands : la caméra recula
 <img src="docs/evolution/62-petit-devant.jpg" alt="Brother devant la Voilée, Saturne, le Temple et le Taureau" width="98%">
 <img src="docs/evolution/63-une-vie-prise.jpg" alt="Les plans quand un maître perd une vie" width="98%">
 
+
+### 2 janvier : l'autre Brother
+
+Low Ruins Remastered se termine dans le désert, la petite soeur sur les épaules de Brother. Ruins Wrath commence maintenant là : le même matin, un éclat de verre dans le sable, et dans l'éclat personne sur ses épaules. Une paupière s'ouvre derrière lui, puis l'ouverture reprend, inchangée.
+
+Stone Brother arrive en duel et dans l'arène, avec ses propres attaques.
+
+Dans la Traversée, « Encore un souffle » se voit enfin : la pierre monte sur le combattant comme sur tous les autres, puis éclate, et il repart en Terreur.
+
+![La pierre monte, puis éclate](docs/encore-un-souffle.webp)
+
+Les ombres portent la moitié d'un visage de statue, qui casse quand on les achève.
+
+![Les ombres et leur demi-masque](docs/masques.webp)
+
+Si la carte graphique décroche, le jeu le dit, garde la progression et repart en qualité légère.
 
 ## Auteurs
 

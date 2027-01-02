@@ -264,6 +264,19 @@ Douze épées, et ce qu’elle cache dessous.|Twelve swords, and what she hides 
 Il a mangé ses enfants. Il a encore faim.|He ate his children. He is still hungry.
 Il marche. Il mord. Il a un tapis rouge.|It walks. It bites. It has a red carpet.
 Elles sont deux. Puis beaucoup plus.|There are two. Then many more.
+La carte graphique a décroché|The graphics card gave up
+Ta progression est gardée. Le jeu repart avec des images plus légères ; tu pourras remonter la qualité dans la pause.|Your progress is safe. The game restarts with lighter graphics; you can raise the quality again in the pause menu.
+Ça arrive encore en qualité légère. Ferme les autres onglets et les autres jeux, puis relance.|It still happens in Light quality. Close your other tabs and games, then restart.
+Relancer|Restart
+Ton uniforme. Ta colère. Plus rien dedans.|Your uniform. Your rage. Nobody inside.
+Une statue de trop|One statue too many
+Débats-toi : clique !|Struggle: click!
+Libre : frappe !|Free: strike!
+Il est sonné : frappe|He is stunned: strike
+La pierre cède : les deux clics|The stone gives: both clicks
+Il est à genoux : achève-le|He is on his knees: finish him
+Il n’a plus de lame. Il n’en a pas besoin|No blade left. He does not need one
+Laquelle ?|Which one?
 Fais-lui charger une colonne.|Make it charge a column.
 Elle a perdu la tête, pas ses archers.|She lost her head, not her archers.
 Mise à mort|The kill
