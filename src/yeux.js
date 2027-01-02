@@ -1,0 +1,24 @@
+// Les yeux du ciel, et leur regard : un pinceau de lumière qui balaie le sol. Qui s'y attarde se change en pierre, le joueur comme les autres.
+import * as T from 'three';import{son,bruit}from'./sons.js';
+const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),H=V(0,1,0);
+const amande=(w,h)=>{const s=new T.Shape();s.moveTo(-w,0);s.quadraticCurveTo(0,h*2,w,0);s.quadraticCurveTo(0,-h*2,-w,0);return new T.ShapeGeometry(s,14)},ma=(c,k=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),fog:false});
+/** Un oeil en l'air, tourné vers `vers`. ouvrir(k, t), viser(p) : l'iris suit ce point. */
+export function oeil(p,e,vers){const o=new T.Group(),ta=e*7,f=(geo,mt,z)=>{const q=new T.Mesh(geo,mt);q.position.z=z;o.add(q);return q};o.position.copy(p);o.lookAt(vers);o.scale.setScalar(e);
+ const pa=f(amande(1.16,.60),ma('#232838'),0),li=f(amande(1.02,.03),ma('#ffc24a',1.6),.02),bl=f(amande(1,.48),ma('#f3e3c2',1.1),.04),ir=f(new T.CircleGeometry(.36,28),ma('#e0361c',2.2),.06),an=f(new T.RingGeometry(.33,.38,28),ma('#5a0d08'),.07),pu=f(new T.CircleGeometry(.15,20),ma('#0a0306'),.08);const L=V();let k_=0;
+ const r={o,e,get k(){return k_},ouvrir(k,t=0){k_=k;const q=Math.max(.001,k);pa.scale.y=.35+.65*q;bl.scale.y=q;bl.visible=ir.visible=an.visible=pu.visible=k>.02;const s=Math.min(1,.48*q/.36*1.02);for(const w of[ir,an])w.scale.set(1,s,1);pu.scale.set(.5,s*(1+.1*Math.sin(t*9+e)),1);li.visible=k<.98},
+  viser(p){L.copy(p);o.worldToLocal(L);const l=Math.hypot(L.x,L.y,L.z)||1,x=cl(L.x/l*1.1,-.42,.42),y=cl(L.y/l*.6,-.14,.14);for(const w of[ir,an,pu]){w.position.x=x;w.position.y=y}}};r.ouvrir(0);return r}
+/** Les pinceaux de lumière. */
+export class Faisceaux{
+ constructor(s,fx,U,cam){this.cam=cam;this.s=s;this.fx=fx;this.U=U;this.L=[];this.libres=[]}
+ neuf(){const q=this.libres.pop();if(q)return q;const g=new T.CylinderGeometry(.05,1,1,22,1,true).translate(0,-.5,0),n=g.attributes.position.count,k=new Float32Array(n*3);for(let i=0;i<n;i++){const f=g.attributes.position.getY(i)<-.5?.10:.30;k.set([f*.95,f*.30,f*.14],i*3)}g.setAttribute('color',new T.BufferAttribute(k,3));const ad={transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,depthWrite:false,side:T.DoubleSide,fog:false};
+  const c=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,...ad})),d=new T.Mesh(new T.CircleGeometry(1,40).rotateX(-PI/2),new T.MeshBasicMaterial({color:'#4a140a',...ad})),r=new T.Mesh(new T.RingGeometry(.93,1,44).rotateX(-PI/2),new T.MeshBasicMaterial({color:new T.Color('#ff3a1c').multiplyScalar(9),side:T.DoubleSide,transparent:true,depthWrite:false}));for(const o of[c,d,r]){o.frustumCulled=false;this.fx.groupe.add(o)}return{c,d,r}}
+ /** o : {de, r, chemin(t) → [x, z], oeil} */
+ ajouter(o){const m=this.neuf();const q={...o,...m,t:o.t0||0,k:0};this.L.push(q);return q}
+ vider(){for(const q of this.L){q.c.visible=q.d.visible=q.r.visible=false;this.libres.push({c:q.c,d:q.d,r:q.r})}this.L=[];this.x=0}
+ /** Rend l'exposition du joueur, de 0 à 1 ; `pris` est appelé quand elle déborde. */
+ maj(dt,J,pris){const h=J.heros,p=V(),d=V(),tenue=.62/J.dif.v;let vu=0;for(const q of this.L){q.t+=dt;q.tp=(q.tp||0)-dt;q.k=Math.min(1,q.k+dt*1.4);const[x,z]=q.chemin(q.t,q),r=q.r0*q.k;p.set(x,.05,z);d.subVectors(p,q.de);const l=d.length();q.c.visible=q.d.visible=q.r.visible=true;q.c.position.copy(q.de);q.c.quaternion.setFromUnitVectors(V(0,-1,0),d.divideScalar(l));q.c.scale.set(r,l,r);/* la caméra dans la lumière n'en est pas aveuglée */{const cp=this.cam,ax=cp?V().subVectors(cp.position,q.de):null;let f=1;if(ax){const a=ax.dot(d),e=ax.addScaledVector(d,-a).length(),R_=r*cl(a/l)+.1;f=a>0?cl((e-R_*.7)/(R_*.9),.10,1):1}q.c.material.color.setScalar(f)}q.d.position.copy(p);q.r.position.copy(p).setY(.07);q.d.scale.setScalar(r);q.r.scale.setScalar(r*(1+.03*Math.sin(q.t*9)));q.oeil?.viser(p);
+   if(h.vivant&&h.etat!='exec'&&!(h.inv>0)&&h.pos.y<2.4&&Math.hypot(h.pos.x-x,h.pos.z-z)<r)vu=1;
+   // la lumière ne choisit pas : un ennemi attiré dedans se fige, et casse au premier coup
+   for(const e of J.ennemis){if(!e.vivant||e.scene||e.absente||e.geant||e.fier||e.type=='maree'||e.naissance<(e.dt0||0)+.2)continue;const dd=Math.hypot(e.pos.x-x,e.pos.z-z)<r;e.expo=cl((e.expo||0)+(dd&&!(q.tp>0)?dt/.8:-dt));if(e.expo>=1&&!(e.gele>0)){e.expo=0;e.lache?.();e.duo=null;e.etat='sonne';e.sonne=.3;e.gele=2.4;q.tp=8;e.pv=Math.min(e.pv,e.pv0*.30);if(e.type=='porcelaine')e.recolle=true;const c=e.centre();J.fx.eclat(c,1.1,['#ffffff','#ff5a2a'],.18);J.fx.debris(c,V(0,1,0),12,.015,.05);bruit('petrifie',{v:.5});if(!J.vuL){J.vuL=1;J.message('Pétrifié : un coup le brise','parfait')}}}}
+  this.x=cl((this.x||0)+(vu?dt/tenue:-dt*1.8));if(vu&&!this.vu)son('alerte',{v:.5,h:.6});this.vu=vu;if(this.x>=1){this.x=0;pris?.()}return this.x}
+}
